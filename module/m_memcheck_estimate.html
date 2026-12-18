@@ -1,0 +1,2961 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="x3d2 is the current codename for what is to become Xcompact3d version 2.0.">
+    <meta name="author" content="Xcompact3d Team" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>m_memcheck_estimate &ndash; x3d2</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">x3d2 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/namelists.html">Namelists</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>m_memcheck_estimate
+      <small>Module</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.7% of total for modules and submodules.">174 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/estimate.f90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/estimate.f90.html'>estimate.f90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">m_memcheck_estimate</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#variable-n_halo~15">n_halo</a>
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#variable-basis_measured">basis_measured</a>
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#variable-basis_extrapolated">basis_extrapolated</a>
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#variable-basis_formula">basis_formula</a>
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#variable-basis_predicted">basis_predicted</a>
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#variable-basis_name">basis_name</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#funcs-0"
+         aria-expanded="false" aria-controls="funcs-0">
+         <h4 class="card-header bg-primary text-white">Functions</h4>
+      </a>
+      <div id="funcs-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#proc-to_gib">to_gib</a>
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#proc-classify">classify</a>
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#proc-num_gpus_unsupported_reason">num_gpus_unsupported_reason</a>
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#proc-requested_unsupported_reason">requested_unsupported_reason</a>
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#proc-fields_plus_halo_bytes_n">fields_plus_halo_bytes_n</a>
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#proc-spectral_plus_mirror_bytes">spectral_plus_mirror_bytes</a>
+        </div>
+      </div>
+    </div>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#subs-0"
+         aria-expanded="false" aria-controls="subs-0">
+         <h4 class="card-header bg-primary text-white">Subroutines</h4>
+      </a>
+      <div id="subs-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#proc-prepare_probe">prepare_probe</a>
+            <a class="list-group-item" href="../module/m_memcheck_estimate.html#proc-estimate_for_num_gpus">estimate_for_num_gpus</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+      <p>The per-GPU memory estimate of x3d2-memcheck.</p>
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='m_common.html'>m_common</a></li>
+                  <li class="list-inline-item"><a href='m_cuda_poisson_fft.html'>m_cuda_poisson_fft</a></li>
+                  <li class="list-inline-item"><a href='m_memory_estimate.html'>m_memory_estimate</a></li>
+                  <li class="list-inline-item"><a href='m_memcheck_context.html'>m_memcheck_context</a></li>
+                  <li class="list-inline-item"><a href='m_logger.html'>m_logger</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: module~~m_memcheck_estimate~~UsesGraph Pages: 1 -->
+<svg id="modulem_memcheck_estimateUsesGraph" width="641pt" height="742pt"
+ viewBox="0.00 0.00 641.00 742.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~m_memcheck_estimate~~UsesGraph" class="graph" transform="scale(0.232847 0.232847) rotate(0) translate(4 3181.67)">
+<title>module~~m_memcheck_estimate~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-3181.67 2748.88,-3181.67 2748.88,4 -4,4"/>
+<!-- module~m_memcheck_estimate -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node1" class="node">
+<title>module~m_memcheck_estimate</title>
+<polygon fill="none" stroke="black" points="2744.88,-2338.14 2606.61,-2338.14 2606.61,-2313.86 2744.88,-2313.86 2744.88,-2338.14"/>
+<text xml:space="preserve" text-anchor="middle" x="2675.74" y="-2322.4" font-family="Helvetica,sans-Serif" font-size="10.50">m_memcheck_estimate</text>
+</g>
+<!-- module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node2" class="node">
+<title>module~m_common</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node2"><a xlink:href="../module/m_common.html" xlink:title="m_common">
+<polygon fill="#337ab7" stroke="#337ab7" points="301.56,-1507.13 227.04,-1507.13 227.04,-1482.87 301.56,-1482.87 301.56,-1507.13"/>
+<text xml:space="preserve" text-anchor="middle" x="264.3" y="-1491.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_common</text>
+</a>
+</g>
+</g>
+<!-- module~m_memcheck_estimate&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge1" class="edge">
+<title>module~m_memcheck_estimate&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1869.39,-3071C1700.14,-3061.07 1659.26,-3108 1489.72,-3108 1489.72,-3108 1489.72,-3108 1384.08,-3108 1036.57,-3108 925.41,-3163.3 606.6,-3025 457.13,-2960.16 396.63,-2927.84 337.56,-2776 290.28,-2654.48 269.04,-1683.6 265.76,-1518.75"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="269.26,-1518.98 265.57,-1509.05 262.26,-1519.11 269.26,-1518.98"/>
+</g>
+<!-- module~m_cuda_poisson_fft -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node3" class="node">
+<title>module~m_cuda_poisson_fft</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node3"><a xlink:href="../module/m_cuda_poisson_fft.html" xlink:title="m_cuda_poisson_fft">
+<polygon fill="#337ab7" stroke="#337ab7" points="1002.66,-2505.14 886.89,-2505.14 886.89,-2480.86 1002.66,-2480.86 1002.66,-2505.14"/>
+<text xml:space="preserve" text-anchor="middle" x="944.77" y="-2489.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_cuda_poisson_fft</text>
+</a>
+</g>
+</g>
+<!-- module~m_memcheck_estimate&#45;&gt;module~m_cuda_poisson_fft -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge2" class="edge">
+<title>module~m_memcheck_estimate&#45;&gt;module~m_cuda_poisson_fft</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M2323.58,-3071C2123.35,-3053.71 2071.07,-3093.76 1871.39,-3071"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1869.39,-3071C1624.64,-3038.31 1551.37,-3023.76 1344.45,-2889 1171.44,-2776.32 1012.02,-2579.31 961.96,-2514.4"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="964.9,-2512.5 956.05,-2506.68 959.35,-2516.75 964.9,-2512.5"/>
+</g>
+<!-- module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node4" class="node">
+<title>module~m_logger</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node4"><a xlink:href="../module/m_logger.html" xlink:title="m_logger">
+<polygon fill="#337ab7" stroke="#337ab7" points="191.04,-1237.13 129.27,-1237.13 129.27,-1212.87 191.04,-1212.87 191.04,-1237.13"/>
+<text xml:space="preserve" text-anchor="middle" x="160.16" y="-1221.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_logger</text>
+</a>
+</g>
+</g>
+<!-- module~m_memcheck_estimate&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge3" class="edge">
+<title>module~m_memcheck_estimate&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M2674.25,-2313.49C2666.88,-2130.4 2575.69,0 2325.58,0 2325.58,0 2325.58,0 387.69,0 223.37,0 269.54,-174.27 227.04,-333 181.32,-503.77 164.81,-1076.4 161.72,-1200.96"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="158.22,-1200.86 161.47,-1210.94 165.22,-1201.03 158.22,-1200.86"/>
+</g>
+<!-- module~m_memcheck_context -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node5" class="node">
+<title>module~m_memcheck_context</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node5"><a xlink:href="../module/m_memcheck_context.html" xlink:title="m_memcheck_context">
+<polygon fill="#337ab7" stroke="#337ab7" points="2570.61,-2338.14 2439.84,-2338.14 2439.84,-2313.86 2570.61,-2313.86 2570.61,-2338.14"/>
+<text xml:space="preserve" text-anchor="middle" x="2505.22" y="-2322.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_memcheck_context</text>
+</a>
+</g>
+</g>
+<!-- module~m_memcheck_estimate&#45;&gt;module~m_memcheck_context -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge4" class="edge">
+<title>module~m_memcheck_estimate&#45;&gt;module~m_memcheck_context</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M2606.2,-2326C2598.27,-2326 2590.15,-2326 2582.13,-2326"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="2582.41,-2322.5 2572.41,-2326 2582.41,-2329.5 2582.41,-2322.5"/>
+</g>
+<!-- module~m_memory_estimate -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node6" class="node">
+<title>module~m_memory_estimate</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node6"><a xlink:href="../module/m_memory_estimate.html" xlink:title="m_memory_estimate">
+<polygon fill="#337ab7" stroke="#337ab7" points="1308.45,-1739.13 1184.43,-1739.13 1184.43,-1714.87 1308.45,-1714.87 1308.45,-1739.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1246.44" y="-1723.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_memory_estimate</text>
+</a>
+</g>
+</g>
+<!-- module~m_memcheck_estimate&#45;&gt;module~m_memory_estimate -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge5" class="edge">
+<title>module~m_memcheck_estimate&#45;&gt;module~m_memory_estimate</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M2674.61,-2338.38C2672.9,-2443.06 2649.33,-3173.56 2325.58,-3071"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M2323.58,-3071C2142.36,-3048 2158.72,-2898.06 2103.3,-2724 2055.51,-2573.89 2135.44,-2158.04 2067.3,-2016 2034.62,-1947.87 2003.7,-1944.07 1940.28,-1903 1754.38,-1782.6 1675.91,-1820.39 1461.72,-1764 1427.48,-1754.99 1420.64,-1746.73 1386.08,-1739"/>
+</g>
+<!-- module~m_common&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge7" class="edge">
+<title>module~m_common&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M255.28,-1482.65C247.35,-1470.04 235.23,-1449.72 227.04,-1431 199.06,-1367.06 176.98,-1287.36 166.98,-1248.51"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="170.38,-1247.7 164.54,-1238.86 163.6,-1249.42 170.38,-1247.7"/>
+</g>
+<!-- m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node12" class="node">
+<title>m_mpi</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="73.63,-1390.13 19.63,-1390.13 19.63,-1365.87 73.63,-1365.87 73.63,-1390.13"/>
+<text xml:space="preserve" text-anchor="middle" x="46.63" y="-1374.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_mpi</text>
+</g>
+<!-- module~m_common&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge6" class="edge">
+<title>module~m_common&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M226.76,-1490.66C204.01,-1485.89 176.27,-1475.91 161.16,-1455"/>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge13" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M903.74,-2480.38C874.77,-2471.63 834.53,-2460.3 798.5,-2453"/>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge19" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M939.03,-2480.59C926.12,-2447.14 888.76,-2352.53 850.89,-2277 808.34,-2192.14 779.16,-2180.23 744.12,-2092 718.5,-2027.48 732.27,-2005.09 708.12,-1940 674,-1848.02 633.51,-1838.34 606.6,-1744 550.11,-1545.94 647.07,-1473.23 570.6,-1282 558.47,-1251.67 544.36,-1250.71 524.21,-1225"/>
+</g>
+<!-- cudafor -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node7" class="node">
+<title>cudafor</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="550.21,-2737.14 496.21,-2737.14 496.21,-2712.86 550.21,-2712.86 550.21,-2737.14"/>
+<text xml:space="preserve" text-anchor="middle" x="523.21" y="-2721.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cudafor</text>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;cudafor -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge8" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;cudafor</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M796.5,-2685C776.07,-2699 765.7,-2691.84 744.12,-2704 703.37,-2726.96 704.33,-2756.38 658.36,-2765"/>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M656.36,-2765C620.59,-2771.71 580.76,-2756.39 554.27,-2742.81"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="556.27,-2739.91 545.81,-2738.26 552.96,-2746.08 556.27,-2739.91"/>
+</g>
+<!-- cufft -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node8" class="node">
+<title>cufft</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="824.5,-2737.14 770.5,-2737.14 770.5,-2712.86 824.5,-2712.86 824.5,-2737.14"/>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-2721.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cufft</text>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;cufft -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge9" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;cufft</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M907.1,-2505.58C899.45,-2509.74 892.12,-2515.12 886.89,-2522 838.31,-2585.91 899.82,-2635.35 850.89,-2699 846.73,-2704.41 841.14,-2708.78 835.15,-2712.27"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="833.66,-2709.1 826.26,-2716.68 836.77,-2715.38 833.66,-2709.1"/>
+</g>
+<!-- cufftXt -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node9" class="node">
+<title>cufftXt</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="824.5,-1965.13 770.5,-1965.13 770.5,-1940.87 824.5,-1940.87 824.5,-1965.13"/>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-1949.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cufftXt</text>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;cufftXt -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge10" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;cufftXt</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M942.19,-2480.45C932.66,-2405.69 882.35,-2020.87 850.89,-1979 846.79,-1973.54 841.22,-1969.15 835.25,-1965.66"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="836.87,-1962.55 826.35,-1961.24 833.76,-1968.82 836.87,-1962.55"/>
+</g>
+<!-- iso_c_binding -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node10" class="node">
+<title>iso_c_binding</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node10"><a xlink:href="http://fortranwiki.org/fortran/show/iso_c_binding" xlink:title="iso_c_binding">
+<polygon fill="#337ab7" stroke="#337ab7" points="430.08,-2275.14 347.31,-2275.14 347.31,-2250.86 430.08,-2250.86 430.08,-2275.14"/>
+<text xml:space="preserve" text-anchor="middle" x="388.69" y="-2259.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_c_binding</text>
+</a>
+</g>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;iso_c_binding -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge11" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;iso_c_binding</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M926.63,-2480.38C859.74,-2431.65 615.49,-2258.7 524.21,-2263"/>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge12" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M656.36,-2765C529.67,-2788.75 510.83,-2834.97 389.69,-2879"/>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M387.69,-2879C332.71,-2893.86 303.98,-2958.81 265.3,-2917"/>
+</g>
+<!-- module~m_cuda_allocator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node15" class="node">
+<title>module~m_cuda_allocator</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node15"><a xlink:href="../module/m_cuda_allocator.html" xlink:title="m_cuda_allocator">
+<polygon fill="#337ab7" stroke="#337ab7" points="850.51,-2083.14 744.49,-2083.14 744.49,-2058.86 850.51,-2058.86 850.51,-2083.14"/>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-2067.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_cuda_allocator</text>
+</a>
+</g>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;module~m_cuda_allocator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge14" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;module~m_cuda_allocator</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M937.63,-2480.59C925.98,-2456.56 900.63,-2401.73 886.89,-2353 860.24,-2258.48 891.36,-2224.47 850.89,-2135 843.53,-2118.74 830.97,-2103.18 819.99,-2091.47"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="822.57,-2089.1 813.07,-2084.41 817.57,-2094 822.57,-2089.1"/>
+</g>
+<!-- module~m_cuda_errors -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node16" class="node">
+<title>module~m_cuda_errors</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node16"><a xlink:href="../module/m_cuda_errors.html" xlink:title="m_cuda_errors">
+<polygon fill="#337ab7" stroke="#337ab7" points="702.49,-2543.14 612.22,-2543.14 612.22,-2518.86 702.49,-2518.86 702.49,-2543.14"/>
+<text xml:space="preserve" text-anchor="middle" x="657.36" y="-2527.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_cuda_errors</text>
+</a>
+</g>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;module~m_cuda_errors -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge15" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;module~m_cuda_errors</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M886.7,-2500.6C836.45,-2507.29 763.7,-2516.97 713.91,-2523.6"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="713.66,-2520.11 704.21,-2524.9 714.58,-2527.05 713.66,-2520.11"/>
+</g>
+<!-- module~m_cuda_sendrecv -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node18" class="node">
+<title>module~m_cuda_sendrecv</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node18"><a xlink:href="../module/m_cuda_sendrecv.html" xlink:title="m_cuda_sendrecv">
+<polygon fill="#337ab7" stroke="#337ab7" points="850.89,-2619.14 744.12,-2619.14 744.12,-2594.86 850.89,-2594.86 850.89,-2619.14"/>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-2603.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_cuda_sendrecv</text>
+</a>
+</g>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;module~m_cuda_sendrecv -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge16" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;module~m_cuda_sendrecv</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M911.68,-2505.51C903,-2509.87 894.05,-2515.37 886.89,-2522 864.36,-2542.88 873.54,-2560.25 850.89,-2581 847.83,-2583.81 844.41,-2586.38 840.82,-2588.72"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="839.27,-2585.58 832.38,-2593.63 842.78,-2591.63 839.27,-2585.58"/>
+</g>
+<!-- module~m_cuda_spectral -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node19" class="node">
+<title>module~m_cuda_spectral</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node19"><a xlink:href="../module/m_cuda_spectral.html" xlink:title="m_cuda_spectral">
+<polygon fill="#337ab7" stroke="#337ab7" points="708.12,-2699.14 606.6,-2699.14 606.6,-2674.86 708.12,-2674.86 708.12,-2699.14"/>
+<text xml:space="preserve" text-anchor="middle" x="657.36" y="-2683.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_cuda_spectral</text>
+</a>
+</g>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;module~m_cuda_spectral -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge17" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;module~m_cuda_spectral</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M907.66,-2505.63C899.89,-2509.79 892.37,-2515.17 886.89,-2522 846.94,-2571.77 891.87,-2612.08 850.89,-2661 834.44,-2680.63 819.63,-2670.53 798.5,-2685"/>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M796.5,-2685C774.44,-2700.11 745.39,-2702.44 719.62,-2700.25"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="720.26,-2696.8 709.94,-2699.18 719.49,-2703.76 720.26,-2696.8"/>
+</g>
+<!-- module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node20" class="node">
+<title>module~m_field</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node20"><a xlink:href="../module/m_field.html" xlink:title="m_field">
+<polygon fill="#337ab7" stroke="#337ab7" points="550.21,-1813.13 496.21,-1813.13 496.21,-1788.87 550.21,-1788.87 550.21,-1813.13"/>
+<text xml:space="preserve" text-anchor="middle" x="523.21" y="-1797.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_field</text>
+</a>
+</g>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge18" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M931.53,-2480.81C899.44,-2448.65 810.78,-2358.38 744.12,-2277 678.06,-2196.36 652.27,-2180.71 606.6,-2087 561.94,-1995.36 537.19,-1875.12 528.18,-1824.77"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="531.65,-1824.29 526.49,-1815.03 524.75,-1825.48 531.65,-1824.29"/>
+</g>
+<!-- module~m_mesh -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node21" class="node">
+<title>module~m_mesh</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node21"><a xlink:href="../module/m_mesh.html" xlink:title="m_mesh">
+<polygon fill="#337ab7" stroke="#337ab7" points="685.62,-1243.13 629.1,-1243.13 629.1,-1218.87 685.62,-1218.87 685.62,-1243.13"/>
+<text xml:space="preserve" text-anchor="middle" x="657.36" y="-1227.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_mesh</text>
+</a>
+</g>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;module~m_mesh -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge20" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;module~m_mesh</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M944.31,-2480.5C946.11,-2424.97 947.06,-2196.96 850.89,-2050 819,-2001.26 772.43,-2024.91 744.12,-1974 682.12,-1862.49 730.18,-1526.66 708.12,-1401 698.7,-1347.32 678.47,-1286.48 666.92,-1254.13"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="670.3,-1253.2 663.6,-1244.99 663.72,-1255.58 670.3,-1253.2"/>
+</g>
+<!-- module~m_poisson_fft -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node22" class="node">
+<title>module~m_poisson_fft</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node22"><a xlink:href="../module/m_poisson_fft.html" xlink:title="m_poisson_fft">
+<polygon fill="#337ab7" stroke="#337ab7" points="839.64,-1543.13 755.37,-1543.13 755.37,-1518.87 839.64,-1518.87 839.64,-1543.13"/>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-1527.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_poisson_fft</text>
+</a>
+</g>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;module~m_poisson_fft -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge21" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;module~m_poisson_fft</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M943.06,-2480.6C937.62,-2387.91 901.63,-1802.39 850.89,-1633 842.17,-1603.9 825.24,-1573.26 812.98,-1553.24"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="815.98,-1551.45 807.7,-1544.84 810.05,-1555.17 815.98,-1551.45"/>
+</g>
+<!-- module~m_tdsops -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node23" class="node">
+<title>module~m_tdsops</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node23"><a xlink:href="../module/m_tdsops.html" xlink:title="m_tdsops">
+<polygon fill="#337ab7" stroke="#337ab7" points="688.24,-1201.13 626.47,-1201.13 626.47,-1176.87 688.24,-1176.87 688.24,-1201.13"/>
+<text xml:space="preserve" text-anchor="middle" x="657.36" y="-1185.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_tdsops</text>
+</a>
+</g>
+</g>
+<!-- module~m_cuda_poisson_fft&#45;&gt;module~m_tdsops -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge22" class="edge">
+<title>module~m_cuda_poisson_fft&#45;&gt;module~m_tdsops</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M943.26,-2480.46C939.03,-2379.97 908.76,-1704.49 850.89,-1510 821.82,-1412.29 785.67,-1400.09 744.12,-1307 725.38,-1265.01 739.91,-1243.22 708.12,-1210 705.38,-1207.14 702.19,-1204.64 698.77,-1202.48"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="700.53,-1199.46 690.05,-1197.92 697.28,-1205.66 700.53,-1199.46"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node11" class="node">
+<title>iso_fortran_env</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node11"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="93.27,-1046.13 0,-1046.13 0,-1021.87 93.27,-1021.87 93.27,-1046.13"/>
+<text xml:space="preserve" text-anchor="middle" x="46.63" y="-1030.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~m_logger&#45;&gt;iso_fortran_env -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge23" class="edge">
+<title>module~m_logger&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#00ff66" stroke-dasharray="5,2" d="M151.84,-1212.47C133.28,-1180.69 84.2,-1096.63 60.63,-1056.26"/>
+<polygon fill="#00ff66" stroke="#00ff66" points="63.66,-1054.51 55.6,-1047.64 57.62,-1058.04 63.66,-1054.51"/>
+</g>
+<!-- module~m_logger&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge24" class="edge">
+<title>module~m_logger&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#00ff66" stroke-dasharray="5,2" d="M150.03,-1237.52C130.98,-1263.65 86.82,-1324.24 63.2,-1356.65"/>
+<polygon fill="#00ff66" stroke="#00ff66" points="60.53,-1354.37 57.47,-1364.51 66.19,-1358.49 60.53,-1354.37"/>
+</g>
+<!-- module~m_memcheck_context&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge25" class="edge">
+<title>module~m_memcheck_context&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M2504.11,-2338.57C2502.51,-2433.43 2479.64,-3033 2157.31,-3033 2157.31,-3033 2157.31,-3033 1869.39,-3033 1784.62,-3033 1574.49,-3070 1489.72,-3070 1489.72,-3070 1489.72,-3070 1092.54,-3070 713.85,-3070 490.81,-3021.3 337.56,-2675 289.09,-2565.47 268.93,-1674.59 265.76,-1518.35"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="269.26,-1518.74 265.57,-1508.81 262.27,-1518.88 269.26,-1518.74"/>
+</g>
+<!-- module~m_memcheck_context&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge28" class="edge">
+<title>module~m_memcheck_context&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M2503.77,-2313.43C2498.01,-2159.26 2435.58,-631.57 2209.32,-252 2156.52,-163.42 2125.52,-122.95 2022.79,-114"/>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M2020.79,-114C1837.83,-46.83 1762.9,-26.27 1582.48,-100"/>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M1580.48,-100C1540.07,-116.7 1533.45,-137.34 1489.72,-138"/>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M1487.72,-138C936.6,-146.31 602.58,88.94 265.3,-347"/>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M263.3,-347C166.54,-492.9 161.12,-1076.17 161.08,-1201.29"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="157.58,-1201.01 161.09,-1211.01 164.58,-1201.01 157.58,-1201.01"/>
+</g>
+<!-- module~m_config -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node14" class="node">
+<title>module~m_config</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node14"><a xlink:href="../module/m_config.html" xlink:title="m_config">
+<polygon fill="#337ab7" stroke="#337ab7" points="974.91,-399.13 914.64,-399.13 914.64,-374.87 974.91,-374.87 974.91,-399.13"/>
+<text xml:space="preserve" text-anchor="middle" x="944.77" y="-383.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_config</text>
+</a>
+</g>
+</g>
+<!-- module~m_memcheck_context&#45;&gt;module~m_config -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge26" class="edge">
+<title>module~m_memcheck_context&#45;&gt;module~m_config</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M1580.48,-100C1547.68,-116.93 1547.76,-133.67 1515.72,-152 1318.87,-264.6 1236.37,-221.93 1038.66,-333 1020.99,-342.93 1019.99,-350.49 1002.66,-361 997.32,-364.24 991.51,-367.33 985.71,-370.18"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="984.31,-366.97 976.75,-374.39 987.29,-373.31 984.31,-366.97"/>
+</g>
+<!-- module~m_cuda_memcheck_device -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node17" class="node">
+<title>module~m_cuda_memcheck_device</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node17"><a xlink:href="../module/m_cuda_memcheck_device.html" xlink:title="m_cuda_memcheck_device">
+<polygon fill="#337ab7" stroke="#337ab7" points="2403.84,-2338.14 2245.32,-2338.14 2245.32,-2313.86 2403.84,-2313.86 2403.84,-2338.14"/>
+<text xml:space="preserve" text-anchor="middle" x="2324.58" y="-2322.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_cuda_memcheck_device</text>
+</a>
+</g>
+</g>
+<!-- module~m_memcheck_context&#45;&gt;module~m_cuda_memcheck_device -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge27" class="edge">
+<title>module~m_memcheck_context&#45;&gt;module~m_cuda_memcheck_device</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M2439.48,-2326C2431.67,-2326 2423.6,-2326 2415.51,-2326"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="2415.62,-2322.5 2405.62,-2326 2415.62,-2329.5 2415.62,-2322.5"/>
+</g>
+<!-- module~m_memcheck_context&#45;&gt;module~m_mesh -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge29" class="edge">
+<title>module~m_memcheck_context&#45;&gt;module~m_mesh</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M2020.79,-114C1905.44,-99.75 1879.32,-147.96 1764.51,-166 1508.23,-206.28 1438.06,-176.48 1184.43,-231 1113.44,-246.26 927.97,-306.13 886.89,-366 829.1,-450.23 879.67,-494.99 850.89,-593 817.65,-706.19 773.87,-721.85 744.12,-836 723.06,-916.8 757.56,-1142.72 708.12,-1210 704.92,-1214.35 700.64,-1217.81 695.94,-1220.55"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="694.83,-1217.21 687.24,-1224.6 697.78,-1223.55 694.83,-1217.21"/>
+</g>
+<!-- module~m_memory_estimate&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge31" class="edge">
+<title>module~m_memory_estimate&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M1241.33,-1739.53C1225.3,-1788.09 1167.02,-1962.01 1148.43,-1980 1111.33,-2015.9 1070.11,-1977.06 1038.66,-2018 971.34,-2105.64 1071.36,-2427.44 1002.66,-2514 969.16,-2556.21 922.64,-2509.69 886.89,-2550 828.13,-2616.27 910.11,-2680.14 850.89,-2746 791.23,-2812.36 747.6,-2803 658.36,-2803 658.36,-2803 658.36,-2803 522.21,-2803 489.11,-2803 416.97,-2776.38 337.56,-2567 261.31,-2365.95 263.79,-1657.56 265.04,-1518.71"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="268.54,-1518.95 265.14,-1508.92 261.54,-1518.88 268.54,-1518.95"/>
+</g>
+<!-- module~m_allocator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node13" class="node">
+<title>module~m_allocator</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node13"><a xlink:href="../module/m_allocator.html" xlink:title="m_allocator">
+<polygon fill="#337ab7" stroke="#337ab7" points="694.62,-1735.13 620.1,-1735.13 620.1,-1710.87 694.62,-1710.87 694.62,-1735.13"/>
+<text xml:space="preserve" text-anchor="middle" x="657.36" y="-1719.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_allocator</text>
+</a>
+</g>
+</g>
+<!-- module~m_memory_estimate&#45;&gt;module~m_allocator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge30" class="edge">
+<title>module~m_memory_estimate&#45;&gt;module~m_allocator</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M1183.94,-1715.5C1122.28,-1706.42 1025.32,-1698.88 945.77,-1723"/>
+</g>
+<!-- module~m_memory_estimate&#45;&gt;module~m_config -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge32" class="edge">
+<title>module~m_memory_estimate&#45;&gt;module~m_config</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M1227.93,-1714.53C1213.35,-1703.01 1193.55,-1684.48 1184.43,-1663 1108.82,-1484.88 1196.71,-980.38 1148.43,-793 1107.82,-635.39 1000.77,-467.75 960.97,-408.92"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="963.94,-407.06 955.41,-400.77 958.15,-411 963.94,-407.06"/>
+</g>
+<!-- module~m_time_integrator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node24" class="node">
+<title>module~m_time_integrator</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node24"><a xlink:href="../module/m_time_integrator.html" xlink:title="m_time_integrator">
+<polygon fill="#337ab7" stroke="#337ab7" points="1148.43,-1625.13 1038.66,-1625.13 1038.66,-1600.87 1148.43,-1600.87 1148.43,-1625.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1093.54" y="-1609.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_time_integrator</text>
+</a>
+</g>
+</g>
+<!-- module~m_memory_estimate&#45;&gt;module~m_time_integrator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge33" class="edge">
+<title>module~m_memory_estimate&#45;&gt;module~m_time_integrator</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M1229,-1714.58C1202.7,-1694.71 1150.95,-1655.61 1119.89,-1632.14"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="1122.26,-1629.55 1112.17,-1626.31 1118.04,-1635.13 1122.26,-1629.55"/>
+</g>
+<!-- module~m_allocator&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge34" class="edge">
+<title>module~m_allocator&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M647.67,-1710.76C626.48,-1682.47 570.51,-1617.05 524.21,-1645"/>
+</g>
+<!-- module~m_allocator&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge35" class="edge">
+<title>module~m_allocator&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M631.34,-1735.57C623.36,-1739.71 614.54,-1744.43 606.6,-1749 588.15,-1759.62 567.92,-1772.37 552.13,-1782.58"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="550.67,-1779.36 544.19,-1787.75 554.48,-1785.23 550.67,-1779.36"/>
+</g>
+<!-- module~m_config&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge37" class="edge">
+<title>module~m_config&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#00ff55" stroke-dasharray="5,2" d="M939.66,-399.22C928.32,-432.09 894.52,-524.51 850.89,-593 811.81,-654.34 780.2,-653.86 744.12,-717 719.44,-760.2 724.76,-776.11 708.12,-823 664.67,-945.39 639.49,-971.37 606.6,-1097 580.73,-1195.82 634.01,-1243.91 570.6,-1324 556.77,-1341.47 538.38,-1325.81 524.21,-1343"/>
+<path fill="none" stroke="#00ff55" stroke-dasharray="5,2" d="M522.21,-1343C504.17,-1365.35 495.38,-1366.96 475.83,-1388 458.86,-1406.26 460.22,-1416.67 439.83,-1431 401.3,-1458.08 350,-1475.08 313,-1484.69"/>
+<polygon fill="#00ff55" stroke="#00ff55" points="312.32,-1481.26 303.47,-1487.08 314.02,-1488.05 312.32,-1481.26"/>
+</g>
+<!-- module~m_config&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge38" class="edge">
+<title>module~m_config&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#00ff55" stroke-dasharray="5,2" d="M656.36,-347C597.77,-342.87 582.93,-345.61 524.21,-347"/>
+</g>
+<!-- module~m_config&#45;&gt;iso_fortran_env -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge36" class="edge">
+<title>module~m_config&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#00ff55" stroke-dasharray="5,2" d="M914.33,-381.51C862.72,-372.18 752.44,-353.63 658.36,-347"/>
+<path fill="none" stroke="#00ff55" stroke-dasharray="5,2" d="M656.36,-347C466.99,-322.8 384.55,-225.12 227.04,-333 160.19,-378.79 201.12,-432.51 161.16,-503"/>
+<path fill="none" stroke="#00ff55" stroke-dasharray="5,2" d="M159.16,-503C58.57,-677.79 48.23,-931.58 47.54,-1010.01"/>
+<polygon fill="#00ff55" stroke="#00ff55" points="44.04,-1009.91 47.5,-1019.92 51.04,-1009.93 44.04,-1009.91"/>
+</g>
+<!-- module~m_cuda_allocator&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge40" class="edge">
+<title>module~m_cuda_allocator&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#00ffa9" stroke-dasharray="5,2" d="M656.36,-2073C591.8,-2052.44 580.1,-2187.31 524.21,-2149"/>
+<path fill="none" stroke="#00ffa9" stroke-dasharray="5,2" d="M522.21,-2149C385.71,-2055.42 503.28,-1921.37 389.69,-1801"/>
+</g>
+<!-- module~m_cuda_allocator&#45;&gt;module~m_allocator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge39" class="edge">
+<title>module~m_cuda_allocator&#45;&gt;module~m_allocator</title>
+<path fill="none" stroke="#00ffa9" stroke-dasharray="5,2" d="M760.03,-2058.4C753.97,-2054.89 748.31,-2050.49 744.12,-2045 694.04,-1979.49 729.99,-1942.5 708.12,-1863 696.57,-1821 678.6,-1773.49 667.71,-1746.01"/>
+<polygon fill="#00ffa9" stroke="#00ffa9" points="671.05,-1744.93 664.08,-1736.95 664.55,-1747.53 671.05,-1744.93"/>
+</g>
+<!-- module~m_cuda_allocator&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge41" class="edge">
+<title>module~m_cuda_allocator&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#00ffa9" stroke-dasharray="5,2" d="M744.19,-2079.49C717.85,-2081.84 685.79,-2081.73 658.36,-2073"/>
+<path fill="none" stroke="#00ffa9" stroke-dasharray="5,2" d="M656.36,-2073C553.61,-2040.28 530.67,-1884.98 525.62,-1824.85"/>
+<polygon fill="#00ffa9" stroke="#00ffa9" points="529.12,-1824.77 524.9,-1815.05 522.14,-1825.28 529.12,-1824.77"/>
+</g>
+<!-- module~m_cuda_allocator&#45;&gt;module~m_mesh -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge42" class="edge">
+<title>module~m_cuda_allocator&#45;&gt;module~m_mesh</title>
+<path fill="none" stroke="#00ffa9" stroke-dasharray="5,2" d="M758.6,-2058.38C752.92,-2054.9 747.75,-2050.51 744.12,-2045 704.67,-1985.17 720.27,-1471.63 708.12,-1401 698.88,-1347.28 678.59,-1286.46 666.97,-1254.12"/>
+<polygon fill="#00ffa9" stroke="#00ffa9" points="670.35,-1253.18 663.64,-1244.98 663.77,-1255.58 670.35,-1253.18"/>
+</g>
+<!-- module~m_cuda_errors&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge44" class="edge">
+<title>module~m_cuda_errors&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M623.92,-2543.56C540.14,-2575.01 319.36,-2651.43 265.3,-2605"/>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M263.3,-2605C176.27,-2508.99 203.94,-1569.94 191.04,-1441 184.03,-1370.98 171.45,-1288.76 165.08,-1248.98"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="168.53,-1248.43 163.48,-1239.11 161.62,-1249.54 168.53,-1248.43"/>
+</g>
+<!-- module~m_cuda_errors&#45;&gt;cudafor -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge43" class="edge">
+<title>module~m_cuda_errors&#45;&gt;cudafor</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M647.89,-2543.43C625.94,-2575.66 566.98,-2662.22 539.15,-2703.08"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="536.37,-2700.94 533.63,-2711.17 542.16,-2704.88 536.37,-2700.94"/>
+</g>
+<!-- module~m_cuda_memcheck_device&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge50" class="edge">
+<title>module~m_cuda_memcheck_device&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2155.31,-2710C2079.35,-2715.32 2122.34,-2804.38 2067.3,-2857 2051.05,-2872.53 2043.9,-2873.27 2022.79,-2881"/>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2020.79,-2881C1953.39,-2905.67 1778.65,-2805 1706.87,-2805 1706.87,-2805 1706.87,-2805 1487.72,-2805 1156.19,-2805 1003.82,-2952.08 744.12,-2746 702.83,-2713.24 742.76,-2672.73 708.12,-2633 686.42,-2608.1 470.76,-2516.6 439.83,-2505 418.17,-2496.88 406.77,-2506.61 389.69,-2491"/>
+</g>
+<!-- module~m_cuda_memcheck_device&#45;&gt;module~m_cuda_poisson_fft -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge52" class="edge">
+<title>module~m_cuda_memcheck_device&#45;&gt;module~m_cuda_poisson_fft</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2155.31,-2710C2096.56,-2714.12 2081.01,-2718.92 2022.79,-2710"/>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2020.79,-2710C1878.34,-2688.18 1530.19,-2577 1386.08,-2577 1386.08,-2577 1386.08,-2577 1245.44,-2577 1152.92,-2577 1125.74,-2584.25 1038.66,-2553 1012.81,-2543.72 986.84,-2526.08 968.96,-2512.31"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="971.6,-2509.93 961.58,-2506.47 967.25,-2515.42 971.6,-2509.93"/>
+</g>
+<!-- module~m_cuda_memcheck_device&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge53" class="edge">
+<title>module~m_cuda_memcheck_device&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2323.29,-2313.56C2319.45,-2151.12 2276.4,-449.37 2157.31,-266"/>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2155.31,-266C2043.3,-93.54 1910.8,-178.55 1706.87,-152"/>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M1704.87,-152C1611.84,-129.04 1585.54,-137.01 1489.72,-138"/>
+</g>
+<!-- module~m_cuda_memcheck_device&#45;&gt;module~m_memory_estimate -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge54" class="edge">
+<title>module~m_cuda_memcheck_device&#45;&gt;module~m_memory_estimate</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2323.98,-2338.36C2325.34,-2402.87 2322.54,-2698.43 2157.31,-2710"/>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2155.31,-2710C1992.73,-2721.39 2122.15,-2508.89 2103.3,-2347 2082.6,-2169.26 2130.33,-2113.47 2067.3,-1946 2055.48,-1914.59 2043.2,-1911.64 2022.79,-1885"/>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2020.79,-1885C1987.74,-1841.87 1988.61,-1817.83 1940.28,-1793 1720.15,-1679.93 1629.78,-1782.11 1386.08,-1739"/>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M1384.08,-1739C1363.59,-1734.42 1341.01,-1731.57 1320.2,-1729.8"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="1320.6,-1726.32 1310.36,-1729.04 1320.06,-1733.3 1320.6,-1726.32"/>
+</g>
+<!-- module~m_cuda_memcheck_device&#45;&gt;cudafor -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge45" class="edge">
+<title>module~m_cuda_memcheck_device&#45;&gt;cudafor</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2323.59,-2338.6C2322.98,-2427.54 2307.38,-2957 2022.79,-2957 2022.79,-2957 2022.79,-2957 1869.39,-2957 1524.65,-2957 1439.29,-2993 1094.54,-2993 1094.54,-2993 1094.54,-2993 943.77,-2993 760.85,-2993 593.63,-2809.84 541.17,-2746.36"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="543.99,-2744.28 534.96,-2738.74 538.57,-2748.7 543.99,-2744.28"/>
+</g>
+<!-- module~m_cuda_memcheck_device&#45;&gt;cufft -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge46" class="edge">
+<title>module~m_cuda_memcheck_device&#45;&gt;cufft</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2020.79,-2881C1888.76,-2926.1 1846.39,-2881 1706.87,-2881 1706.87,-2881 1706.87,-2881 1487.72,-2881 1232.89,-2881 937.85,-2778.3 835.62,-2739.56"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="836.95,-2736.32 826.36,-2736.02 834.45,-2742.86 836.95,-2736.32"/>
+</g>
+<!-- module~m_cuda_memcheck_device&#45;&gt;cufftXt -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge47" class="edge">
+<title>module~m_cuda_memcheck_device&#45;&gt;cufftXt</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2020.79,-1885C1991.47,-1848.94 1230.56,-1899.29 1184.43,-1905 1118.51,-1913.17 1087.72,-1893.21 1038.66,-1938 1000.36,-1972.97 1044.61,-2018.5 1002.66,-2049 961.04,-2079.25 930.81,-2075.8 886.89,-2049 857.03,-2030.78 875.8,-2003.56 850.89,-1979 846.21,-1974.39 840.55,-1970.45 834.71,-1967.13"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="836.68,-1964.21 826.18,-1962.82 833.52,-1970.46 836.68,-1964.21"/>
+</g>
+<!-- module~m_cuda_memcheck_device&#45;&gt;iso_c_binding -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge48" class="edge">
+<title>module~m_cuda_memcheck_device&#45;&gt;iso_c_binding</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2020.79,-2710C1583.46,-2686.02 1451.53,-2775.19 1038.66,-2629 897.83,-2579.13 874.32,-2540.27 744.12,-2467 624.22,-2399.53 482.75,-2317.31 421.07,-2281.33"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="422.9,-2278.35 412.49,-2276.33 419.37,-2284.39 422.9,-2278.35"/>
+</g>
+<!-- module~m_cuda_memcheck_device&#45;&gt;module~m_mesh -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge55" class="edge">
+<title>module~m_cuda_memcheck_device&#45;&gt;module~m_mesh</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2155.31,-266C2081.4,-163.72 1997.58,-266 1871.39,-266 1871.39,-266 1871.39,-266 1704.87,-266 1438.47,-266 873.11,-749.91 744.12,-983 694.66,-1072.38 771.1,-1129.58 708.12,-1210 704.91,-1214.1 700.76,-1217.4 696.21,-1220.07"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="694.79,-1216.87 687.24,-1224.3 697.78,-1223.2 694.79,-1216.87"/>
+</g>
+<!-- module~m_base_case -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node26" class="node">
+<title>module~m_base_case</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node26"><a xlink:href="../module/m_base_case.html" xlink:title="m_base_case">
+<polygon fill="#337ab7" stroke="#337ab7" points="2197.69,-2338.14 2114.92,-2338.14 2114.92,-2313.86 2197.69,-2313.86 2197.69,-2338.14"/>
+<text xml:space="preserve" text-anchor="middle" x="2156.31" y="-2322.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_base_case</text>
+</a>
+</g>
+</g>
+<!-- module~m_cuda_memcheck_device&#45;&gt;module~m_base_case -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge49" class="edge">
+<title>module~m_cuda_memcheck_device&#45;&gt;module~m_base_case</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2244.83,-2326C2232.74,-2326 2220.53,-2326 2209.22,-2326"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="2209.32,-2322.5 2199.32,-2326 2209.32,-2329.5 2209.32,-2322.5"/>
+</g>
+<!-- module~m_cuda_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node27" class="node">
+<title>module~m_cuda_common</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node27"><a xlink:href="../module/m_cuda_common.html" xlink:title="m_cuda_common">
+<polygon fill="#337ab7" stroke="#337ab7" points="2209.32,-2296.14 2103.3,-2296.14 2103.3,-2271.86 2209.32,-2271.86 2209.32,-2296.14"/>
+<text xml:space="preserve" text-anchor="middle" x="2156.31" y="-2280.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_cuda_common</text>
+</a>
+</g>
+</g>
+<!-- module~m_cuda_memcheck_device&#45;&gt;module~m_cuda_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge51" class="edge">
+<title>module~m_cuda_memcheck_device&#45;&gt;module~m_cuda_common</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M2273.69,-2313.4C2256.27,-2309 2236.51,-2304 2218.28,-2299.4"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="2219.18,-2296.02 2208.63,-2296.96 2217.47,-2302.81 2219.18,-2296.02"/>
+</g>
+<!-- module~m_cuda_sendrecv&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge58" class="edge">
+<title>module~m_cuda_sendrecv&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#0054ff" stroke-dasharray="5,2" d="M786.38,-2594.52C767.3,-2571.23 726.29,-2522.38 708.12,-2510 688.56,-2496.67 681.58,-2495.61 658.36,-2491"/>
+</g>
+<!-- module~m_cuda_sendrecv&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge60" class="edge">
+<title>module~m_cuda_sendrecv&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#0054ff" stroke-dasharray="5,2" d="M743.91,-2614.97C658.32,-2626.61 483.74,-2644.86 337.56,-2625 304.54,-2620.51 287.68,-2629.69 265.3,-2605"/>
+</g>
+<!-- module~m_cuda_sendrecv&#45;&gt;cudafor -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge56" class="edge">
+<title>module~m_cuda_sendrecv&#45;&gt;cudafor</title>
+<path fill="none" stroke="#0054ff" stroke-dasharray="5,2" d="M786.53,-2619.4C765.65,-2645.2 718.39,-2702.76 708.12,-2708 661.92,-2731.59 600.68,-2732.15 561.85,-2729.37"/>
+<polygon fill="#0054ff" stroke="#0054ff" points="562.32,-2725.9 552.07,-2728.55 561.74,-2732.88 562.32,-2725.9"/>
+</g>
+<!-- module~m_cuda_sendrecv&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge57" class="edge">
+<title>module~m_cuda_sendrecv&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#0054ff" stroke-dasharray="5,2" d="M759.09,-2619.59C731.53,-2628.44 692.97,-2639.91 658.36,-2647"/>
+<path fill="none" stroke="#0054ff" stroke-dasharray="5,2" d="M656.36,-2647C573.93,-2663.88 547.63,-2660.13 475.83,-2704 447.44,-2721.35 289.7,-2939.63 265.3,-2917"/>
+<path fill="none" stroke="#0054ff" stroke-dasharray="5,2" d="M263.3,-2917C42.12,-2677.95 351.55,-1719.23 161.16,-1455"/>
+</g>
+<!-- module~m_cuda_sendrecv&#45;&gt;module~m_cuda_errors -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge59" class="edge">
+<title>module~m_cuda_sendrecv&#45;&gt;module~m_cuda_errors</title>
+<path fill="none" stroke="#0054ff" stroke-dasharray="5,2" d="M769.51,-2594.42C761.25,-2590.35 752.21,-2585.68 744.12,-2581 727.47,-2571.37 724.67,-2566.8 708.12,-2557 703.49,-2554.26 698.54,-2551.49 693.63,-2548.83"/>
+<polygon fill="#0054ff" stroke="#0054ff" points="695.52,-2545.87 685.04,-2544.29 692.24,-2552.06 695.52,-2545.87"/>
+</g>
+<!-- module~m_cuda_spectral&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge62" class="edge">
+<title>module~m_cuda_spectral&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#0000ff" stroke-dasharray="5,2" d="M606.13,-2674.43C532.93,-2653.18 399,-2602.63 337.56,-2505 283.42,-2418.98 268.13,-1664.09 265.68,-1519.05"/>
+<polygon fill="#0000ff" stroke="#0000ff" points="269.18,-1519.07 265.51,-1509.13 262.18,-1519.18 269.18,-1519.07"/>
+</g>
+<!-- module~m_cuda_spectral&#45;&gt;cudafor -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge61" class="edge">
+<title>module~m_cuda_spectral&#45;&gt;cudafor</title>
+<path fill="none" stroke="#0000ff" stroke-dasharray="5,2" d="M612.72,-2699.55C596.15,-2704.31 577.44,-2709.7 561.5,-2714.28"/>
+<polygon fill="#0000ff" stroke="#0000ff" points="560.55,-2710.91 551.91,-2717.04 562.49,-2717.64 560.55,-2710.91"/>
+</g>
+<!-- module~m_field&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge64" class="edge">
+<title>module~m_field&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#5400ff" stroke-dasharray="5,2" d="M495.95,-1810.8C465.59,-1820.22 416.38,-1829.28 389.69,-1801"/>
+</g>
+<!-- module~m_field&#45;&gt;iso_c_binding -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge63" class="edge">
+<title>module~m_field&#45;&gt;iso_c_binding</title>
+<path fill="none" stroke="#5400ff" stroke-dasharray="5,2" d="M518.67,-1813.36C500.78,-1875.73 420.32,-2156.22 396.42,-2239.57"/>
+<polygon fill="#5400ff" stroke="#5400ff" points="393.12,-2238.36 393.73,-2248.93 399.85,-2240.29 393.12,-2238.36"/>
+</g>
+<!-- module~m_mesh&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge66" class="edge">
+<title>module~m_mesh&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#aa00ff" stroke-dasharray="5,2" d="M387.69,-1495C363.25,-1493.05 335.98,-1492.86 313.39,-1493.23"/>
+<polygon fill="#aa00ff" stroke="#aa00ff" points="313.48,-1489.73 303.56,-1493.44 313.63,-1496.73 313.48,-1489.73"/>
+</g>
+<!-- module~m_mesh&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge68" class="edge">
+<title>module~m_mesh&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#aa00ff" stroke-dasharray="5,2" d="M628.69,-1223.41C620.85,-1220.24 612.78,-1215.89 606.6,-1210 579.83,-1184.49 596.35,-1161.53 570.6,-1135 554.43,-1118.34 544.31,-1122.63 524.21,-1111"/>
+</g>
+<!-- module~m_mesh&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge65" class="edge">
+<title>module~m_mesh&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#aa00ff" stroke-dasharray="5,2" d="M651.43,-1243.61C629.38,-1297.66 534.51,-1506.57 389.69,-1495"/>
+<path fill="none" stroke="#aa00ff" stroke-dasharray="5,2" d="M387.69,-1495C348.67,-1500.42 340.28,-1481.32 301.56,-1474 270.62,-1468.15 179.6,-1480.52 161.16,-1455"/>
+</g>
+<!-- module~m_mesh&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge67" class="edge">
+<title>module~m_mesh&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#aa00ff" stroke-dasharray="5,2" d="M654.43,-1243.38C646.29,-1294.83 613.22,-1496.64 570.6,-1659 559.42,-1701.58 542.67,-1750.13 532.66,-1778.01"/>
+<polygon fill="#aa00ff" stroke="#aa00ff" points="529.45,-1776.59 529.33,-1787.19 536.03,-1778.98 529.45,-1776.59"/>
+</g>
+<!-- module~m_mesh_content -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node29" class="node">
+<title>module~m_mesh_content</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node29"><a xlink:href="../module/m_mesh_content.html" xlink:title="m_mesh_content">
+<polygon fill="#337ab7" stroke="#337ab7" points="439.83,-1238.13 337.56,-1238.13 337.56,-1213.87 439.83,-1213.87 439.83,-1238.13"/>
+<text xml:space="preserve" text-anchor="middle" x="388.69" y="-1222.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_mesh_content</text>
+</a>
+</g>
+</g>
+<!-- module~m_mesh&#45;&gt;module~m_mesh_content -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge69" class="edge">
+<title>module~m_mesh&#45;&gt;module~m_mesh_content</title>
+<path fill="none" stroke="#aa00ff" stroke-dasharray="5,2" d="M628.98,-1234.21C612.17,-1236.02 590.17,-1238.09 570.6,-1239 528.53,-1240.96 517.83,-1242.15 475.83,-1239 467.85,-1238.4 459.48,-1237.49 451.23,-1236.43"/>
+<polygon fill="#aa00ff" stroke="#aa00ff" points="451.99,-1233 441.61,-1235.11 451.04,-1239.94 451.99,-1233"/>
+</g>
+<!-- module~m_poisson_fft&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge70" class="edge">
+<title>module~m_poisson_fft&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#ff00ff" stroke-dasharray="5,2" d="M656.36,-1531C610.98,-1516.44 551.98,-1628.24 524.21,-1645"/>
+</g>
+<!-- module~m_poisson_fft&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge72" class="edge">
+<title>module~m_poisson_fft&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#ff00ff" stroke-dasharray="5,2" d="M754.99,-1537.51C727.01,-1540.34 689.65,-1541.04 658.36,-1531"/>
+<path fill="none" stroke="#ff00ff" stroke-dasharray="5,2" d="M656.36,-1531C544.91,-1495.23 627.47,-1384.3 570.6,-1282 554.73,-1253.45 544.36,-1250.71 524.21,-1225"/>
+<path fill="none" stroke="#ff00ff" stroke-dasharray="5,2" d="M522.21,-1225C480.33,-1171.56 456.53,-1137.04 389.69,-1149"/>
+</g>
+<!-- module~m_poisson_fft&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge71" class="edge">
+<title>module~m_poisson_fft&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#ff00ff" stroke-dasharray="5,2" d="M768.41,-1543.51C760.36,-1547.47 751.72,-1552.11 744.12,-1557 677.85,-1599.68 658.73,-1609.88 606.6,-1669 576.14,-1703.55 549.71,-1750.63 535.45,-1778.23"/>
+<polygon fill="#ff00ff" stroke="#ff00ff" points="532.36,-1776.59 530.96,-1787.09 538.6,-1779.75 532.36,-1776.59"/>
+</g>
+<!-- module~m_poisson_fft&#45;&gt;module~m_mesh -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge73" class="edge">
+<title>module~m_poisson_fft&#45;&gt;module~m_mesh</title>
+<path fill="none" stroke="#ff00ff" stroke-dasharray="5,2" d="M761.31,-1518.48C754.91,-1514.92 748.8,-1510.48 744.12,-1505 735.66,-1495.1 683.84,-1318.69 665.11,-1254.29"/>
+<polygon fill="#ff00ff" stroke="#ff00ff" points="668.49,-1253.39 662.34,-1244.76 661.77,-1255.34 668.49,-1253.39"/>
+</g>
+<!-- module~m_poisson_fft&#45;&gt;module~m_tdsops -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge74" class="edge">
+<title>module~m_poisson_fft&#45;&gt;module~m_tdsops</title>
+<path fill="none" stroke="#ff00ff" stroke-dasharray="5,2" d="M759.43,-1518.49C753.51,-1514.98 748.05,-1510.55 744.12,-1505 667.83,-1397.18 787.68,-1315.43 708.12,-1210 705.54,-1206.58 702.3,-1203.71 698.71,-1201.31"/>
+<polygon fill="#ff00ff" stroke="#ff00ff" points="700.43,-1198.26 689.96,-1196.68 697.16,-1204.45 700.43,-1198.26"/>
+</g>
+<!-- module~m_tdsops&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge75" class="edge">
+<title>module~m_tdsops&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M626.08,-1196.93C618.91,-1200.02 611.84,-1204.25 606.6,-1210 570.83,-1249.28 606.58,-1284.9 570.6,-1324 555.51,-1340.39 538.38,-1325.81 524.21,-1343"/>
+</g>
+<!-- module~m_tdsops&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge77" class="edge">
+<title>module~m_tdsops&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M637.57,-1176.52C620.38,-1165.26 594.12,-1148.46 570.6,-1135 550.45,-1123.47 544.31,-1122.63 524.21,-1111"/>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M522.21,-1111C466.41,-1078.71 444.52,-1018.07 389.69,-1052"/>
+</g>
+<!-- module~m_dist_reduced -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node28" class="node">
+<title>module~m_dist_reduced</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node28"><a xlink:href="../module/m_dist_reduced.html" xlink:title="m_dist_reduced">
+<polygon fill="#337ab7" stroke="#337ab7" points="570.6,-1315.13 475.83,-1315.13 475.83,-1290.87 570.6,-1290.87 570.6,-1315.13"/>
+<text xml:space="preserve" text-anchor="middle" x="523.21" y="-1299.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_dist_reduced</text>
+</a>
+</g>
+</g>
+<!-- module~m_tdsops&#45;&gt;module~m_dist_reduced -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge76" class="edge">
+<title>module~m_tdsops&#45;&gt;module~m_dist_reduced</title>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M626,-1199.27C619.3,-1202.21 612.47,-1205.79 606.6,-1210 578.89,-1229.89 553.98,-1260.69 538.98,-1281.33"/>
+<polygon fill="#ff00aa" stroke="#ff00aa" points="536.25,-1279.14 533.32,-1289.33 541.96,-1283.19 536.25,-1279.14"/>
+</g>
+<!-- module~m_tdsops&#45;&gt;module~m_mesh_content -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge78" class="edge">
+<title>module~m_tdsops&#45;&gt;module~m_mesh_content</title>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M626.03,-1193.21C583.72,-1199.08 506.02,-1209.86 451.29,-1217.45"/>
+<polygon fill="#ff00aa" stroke="#ff00aa" points="450.91,-1213.97 441.48,-1218.81 451.87,-1220.91 450.91,-1213.97"/>
+</g>
+<!-- module~m_time_integrator&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge81" class="edge">
+<title>module~m_time_integrator&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#ff0055" stroke-dasharray="5,2" d="M1091.68,-1625.62C1087.95,-1673.73 1070.14,-1849.11 1002.66,-1973 1001.92,-1974.35 852.21,-2134.21 850.89,-2135 830.21,-2147.38 821.62,-2142.19 798.5,-2149"/>
+<path fill="none" stroke="#ff0055" stroke-dasharray="5,2" d="M796.5,-2149C678.93,-2177.65 624.03,-2217.43 524.21,-2149"/>
+</g>
+<!-- module~m_time_integrator&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge83" class="edge">
+<title>module~m_time_integrator&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#ff0055" stroke-dasharray="5,2" d="M1086.99,-1600.48C1064.28,-1550.48 973.88,-1362.35 850.89,-1249 739.24,-1146.1 666.28,-1095.41 524.21,-1149"/>
+</g>
+<!-- module~m_time_integrator&#45;&gt;module~m_allocator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge79" class="edge">
+<title>module~m_time_integrator&#45;&gt;module~m_allocator</title>
+<path fill="none" stroke="#ff0055" stroke-dasharray="5,2" d="M1058.73,-1625.59C1051.61,-1629.22 1044.49,-1633.68 1038.66,-1639 1015.69,-1659.97 1026.15,-1678.62 1002.66,-1699 981.94,-1716.99 972.03,-1715.04 945.77,-1723"/>
+<path fill="none" stroke="#ff0055" stroke-dasharray="5,2" d="M943.77,-1723C879.91,-1742.36 864.87,-1753.95 798.5,-1761"/>
+</g>
+<!-- module~m_time_integrator&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge82" class="edge">
+<title>module~m_time_integrator&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#ff0055" stroke-dasharray="5,2" d="M1056.56,-1625.55C1049.97,-1629.1 1043.61,-1633.54 1038.66,-1639 1007.49,-1673.37 1034.69,-1703.42 1002.66,-1737 983.72,-1756.86 970.1,-1748.29 945.77,-1761"/>
+<path fill="none" stroke="#ff0055" stroke-dasharray="5,2" d="M943.77,-1761C914.2,-1776.45 831.66,-1795.25 798.5,-1799"/>
+</g>
+<!-- module~m_base_backend -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node25" class="node">
+<title>module~m_base_backend</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node25"><a xlink:href="../module/m_base_backend.html" xlink:title="m_base_backend">
+<polygon fill="#337ab7" stroke="#337ab7" points="996.66,-1505.13 892.89,-1505.13 892.89,-1480.87 996.66,-1480.87 996.66,-1505.13"/>
+<text xml:space="preserve" text-anchor="middle" x="944.77" y="-1489.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_base_backend</text>
+</a>
+</g>
+</g>
+<!-- module~m_time_integrator&#45;&gt;module~m_base_backend -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge80" class="edge">
+<title>module~m_time_integrator&#45;&gt;module~m_base_backend</title>
+<path fill="none" stroke="#ff0055" stroke-dasharray="5,2" d="M1077.12,-1600.38C1051.5,-1579.44 1000.03,-1537.36 969.69,-1512.55"/>
+<polygon fill="#ff0055" stroke="#ff0055" points="972.13,-1510.02 962.17,-1506.4 967.7,-1515.44 972.13,-1510.02"/>
+</g>
+<!-- module~m_base_backend&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge87" class="edge">
+<title>module~m_base_backend&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M936.73,-1505.54C925.95,-1524.76 904.71,-1562.69 886.89,-1595 870.75,-1624.26 875.33,-1638.21 850.89,-1661 832.16,-1678.47 823.44,-1679.16 798.5,-1685"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M796.5,-1685C757.64,-1694.11 747.57,-1675.14 708.12,-1669 626.67,-1656.32 594.78,-1602.4 524.21,-1645"/>
+</g>
+<!-- module~m_base_backend&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge89" class="edge">
+<title>module~m_base_backend&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M928.74,-1480.38C915.61,-1468.49 897.09,-1449.49 886.89,-1429 850.52,-1355.97 896.56,-1316.6 850.89,-1249 753.73,-1105.17 694.11,-999.49 524.21,-1035"/>
+</g>
+<!-- module~m_base_backend&#45;&gt;iso_c_binding -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge84" class="edge">
+<title>module~m_base_backend&#45;&gt;iso_c_binding</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M942.52,-1505.43C934.25,-1586.84 886.57,-2042.15 850.89,-2092 803.2,-2158.63 605.47,-2252.45 524.21,-2263"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M522.21,-2263C495.6,-2263.01 465.98,-2263.01 441.5,-2263.01"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="441.81,-2259.51 431.81,-2263.01 441.81,-2266.51 441.81,-2259.51"/>
+</g>
+<!-- module~m_base_backend&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge85" class="edge">
+<title>module~m_base_backend&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M943.2,-1505.63C937.63,-1627.16 892.43,-2585.75 850.89,-2628 790.6,-2689.31 742.54,-2629.5 658.36,-2647"/>
+</g>
+<!-- module~m_base_backend&#45;&gt;module~m_allocator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge86" class="edge">
+<title>module~m_base_backend&#45;&gt;module~m_allocator</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M796.5,-1723C768.56,-1735.81 733.96,-1735.79 706.38,-1732.58"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="706.91,-1729.12 696.53,-1731.24 705.97,-1736.06 706.91,-1729.12"/>
+</g>
+<!-- module~m_base_backend&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge88" class="edge">
+<title>module~m_base_backend&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M938.77,-1505.42C921.68,-1547.65 865.82,-1683.98 850.89,-1699 832.84,-1717.16 821.79,-1712.33 798.5,-1723"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M796.5,-1723C738.4,-1749.63 714.87,-1653.12 658.36,-1683"/>
+</g>
+<!-- module~m_base_backend&#45;&gt;module~m_mesh -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge90" class="edge">
+<title>module~m_base_backend&#45;&gt;module~m_mesh</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M920.92,-1480.52C881.71,-1458.38 800.43,-1409.25 744.12,-1353 713.35,-1322.26 686.03,-1279.33 670.89,-1253.44"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="673.93,-1251.72 665.92,-1244.79 667.86,-1255.2 673.93,-1251.72"/>
+</g>
+<!-- module~m_base_backend&#45;&gt;module~m_poisson_fft -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge91" class="edge">
+<title>module~m_base_backend&#45;&gt;module~m_poisson_fft</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M895.81,-1505.55C881.45,-1509.3 865.63,-1513.44 851,-1517.27"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="850.34,-1513.82 841.55,-1519.74 852.11,-1520.6 850.34,-1513.82"/>
+</g>
+<!-- module~m_base_backend&#45;&gt;module~m_tdsops -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge92" class="edge">
+<title>module~m_base_backend&#45;&gt;module~m_tdsops</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M930.76,-1480.71C918.33,-1468.47 899.66,-1448.71 886.89,-1429 865.69,-1396.27 873.25,-1380.94 850.89,-1349 800.1,-1276.45 781.92,-1258.95 708.12,-1210 705.21,-1208.07 702.08,-1206.25 698.88,-1204.56"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="700.39,-1201.41 689.86,-1200.24 697.37,-1207.72 700.39,-1201.41"/>
+</g>
+<!-- module~m_base_case&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge96" class="edge">
+<title>module~m_base_case&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M2020.79,-2615C1942.7,-2675.01 1898.93,-2642.56 1800.51,-2639 1689.72,-2635 1662.26,-2629.51 1551.72,-2621 1323.61,-2603.43 1264.71,-2614.27 1038.66,-2579 867.25,-2552.26 828.52,-2524.82 658.36,-2491"/>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M656.36,-2491C541.37,-2462.32 478.54,-2569.44 389.69,-2491"/>
+</g>
+<!-- module~m_base_case&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge100" class="edge">
+<title>module~m_base_case&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M2114.65,-2315.3C2110.22,-2312.61 2106.26,-2309.23 2103.3,-2305 2069.83,-2257.18 2072.52,-1313.13 2067.3,-1255 2032.32,-865.36 2116.27,-733.38 1940.28,-384 1874.48,-253.37 1852.9,-143.6 1706.87,-152"/>
+</g>
+<!-- module~m_base_case&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge93" class="edge">
+<title>module~m_base_case&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M2155.12,-2338.61C2153.79,-2383.52 2143.63,-2537.87 2067.3,-2629 1729.04,-3032.84 1512.77,-3018.48 1002.66,-3150 891.32,-3178.71 854.85,-3189.95 744.12,-3159 701.19,-3147 702.77,-3103.13 658.36,-3107"/>
+</g>
+<!-- module~m_base_case&#45;&gt;module~m_allocator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge94" class="edge">
+<title>module~m_base_case&#45;&gt;module~m_allocator</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M2020.79,-1269C2020.4,-1267.98 1426.76,-1472.65 1425.72,-1473 1373.74,-1490.33 1362.01,-1499.44 1308.45,-1511 1214.94,-1531.18 1183.23,-1499.12 1094.54,-1535"/>
+</g>
+<!-- module~m_base_case&#45;&gt;module~m_config -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge97" class="edge">
+<title>module~m_base_case&#45;&gt;module~m_config</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M2114.57,-2315.03C2110.22,-2312.38 2106.29,-2309.08 2103.3,-2305 2094.77,-2293.36 2026.82,-1282.86 2022.79,-1269"/>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M2020.79,-1269C1900.25,-854.87 2034.35,-669.47 1764.51,-333 1716.31,-272.89 1686.02,-270.55 1611.24,-252 1585.56,-245.63 1577.88,-248.08 1551.72,-252 1523.22,-256.27 1518.45,-268.68 1489.72,-271"/>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M1487.72,-271C1309.78,-274.92 1267.17,-303.68 1094.54,-347"/>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M1092.54,-347C1055.98,-354.02 1015.17,-365.44 985.89,-374.29"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="985.25,-370.82 976.71,-377.09 987.29,-377.52 985.25,-370.82"/>
+</g>
+<!-- module~m_base_case&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge98" class="edge">
+<title>module~m_base_case&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M2154.16,-2338.61C2149.12,-2385.47 2124.49,-2550.16 2022.79,-2615"/>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M2020.79,-2615C1901.01,-2691.37 1528.14,-2539 1386.08,-2539 1386.08,-2539 1386.08,-2539 1245.44,-2539 1023.99,-2539 992.52,-2387.64 886.89,-2193 846.73,-2118.99 908.31,-2068.58 850.89,-2007 834.46,-1989.37 818.1,-2007.02 798.5,-1993"/>
+</g>
+<!-- module~m_base_case&#45;&gt;module~m_mesh -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge101" class="edge">
+<title>module~m_base_case&#45;&gt;module~m_mesh</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M2020.79,-1269C1997.35,-1206.88 1932.4,-1295.2 1871.39,-1269"/>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M1869.39,-1269C1684.79,-1189.71 1914.59,-504.57 1764.51,-371 1657.1,-275.4 1578.97,-401.76 1461.72,-485 1247.13,-637.34 1213.9,-702.04 1002.66,-859 914.75,-924.32 875.92,-919.53 798.5,-997"/>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M796.5,-997C723.06,-1068.49 780.38,-1137.31 708.12,-1210 704.7,-1213.44 700.63,-1216.35 696.31,-1218.8"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="694.86,-1215.61 687.34,-1223.07 697.87,-1221.93 694.86,-1215.61"/>
+</g>
+<!-- module~m_base_case&#45;&gt;module~m_base_backend -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge95" class="edge">
+<title>module~m_base_case&#45;&gt;module~m_base_backend</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M1869.39,-1269C1821.51,-1248.64 1814.28,-1305.84 1764.51,-1321 1686.45,-1344.78 1664.08,-1345 1582.48,-1345 1582.48,-1345 1582.48,-1345 1487.72,-1345 1379.6,-1345 1355.31,-1375.64 1247.44,-1383"/>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M1245.44,-1383C1192.49,-1385.38 1051.39,-1445.61 983.41,-1475.91"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="982.23,-1472.61 974.53,-1479.89 985.09,-1479 982.23,-1472.61"/>
+</g>
+<!-- module~m_io_manager -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node30" class="node">
+<title>module~m_io_manager</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node30"><a xlink:href="../module/m_io_manager.html" xlink:title="m_io_manager">
+<polygon fill="#337ab7" stroke="#337ab7" points="2067.3,-2049.14 1976.28,-2049.14 1976.28,-2024.87 2067.3,-2024.87 2067.3,-2049.14"/>
+<text xml:space="preserve" text-anchor="middle" x="2021.79" y="-2033.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_io_manager</text>
+</a>
+</g>
+</g>
+<!-- module~m_base_case&#45;&gt;module~m_io_manager -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge99" class="edge">
+<title>module~m_base_case&#45;&gt;module~m_io_manager</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M2114.59,-2313.93C2110.41,-2311.47 2106.52,-2308.53 2103.3,-2305 2038.41,-2233.86 2025.74,-2112.23 2023.33,-2060.93"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="2026.83,-2060.86 2022.96,-2050.99 2019.83,-2061.12 2026.83,-2060.86"/>
+</g>
+<!-- module~m_monitoring -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node31" class="node">
+<title>module~m_monitoring</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node31"><a xlink:href="../module/m_monitoring.html" xlink:title="m_monitoring">
+<polygon fill="#337ab7" stroke="#337ab7" points="1748.76,-1237.13 1662.99,-1237.13 1662.99,-1212.87 1748.76,-1212.87 1748.76,-1237.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1705.87" y="-1221.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_monitoring</text>
+</a>
+</g>
+</g>
+<!-- module~m_base_case&#45;&gt;module~m_monitoring -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge102" class="edge">
+<title>module~m_base_case&#45;&gt;module~m_monitoring</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M1869.39,-1269C1834.14,-1254.01 1792.39,-1242.84 1760.04,-1235.5"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="1761.01,-1232.13 1750.49,-1233.39 1759.5,-1238.97 1761.01,-1232.13"/>
+</g>
+<!-- module~m_postprocess -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node32" class="node">
+<title>module~m_postprocess</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node32"><a xlink:href="../module/m_postprocess.html" xlink:title="m_postprocess">
+<polygon fill="#337ab7" stroke="#337ab7" points="1751.01,-1279.13 1660.74,-1279.13 1660.74,-1254.87 1751.01,-1254.87 1751.01,-1279.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1705.87" y="-1263.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_postprocess</text>
+</a>
+</g>
+</g>
+<!-- module~m_base_case&#45;&gt;module~m_postprocess -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge103" class="edge">
+<title>module~m_base_case&#45;&gt;module~m_postprocess</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M1869.39,-1269C1835.95,-1254.78 1795.01,-1254.36 1762.59,-1257.46"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="1762.57,-1253.94 1753.01,-1258.52 1763.33,-1260.9 1762.57,-1253.94"/>
+</g>
+<!-- module~m_solver -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node33" class="node">
+<title>module~m_solver</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node33"><a xlink:href="../module/m_solver.html" xlink:title="m_solver">
+<polygon fill="#337ab7" stroke="#337ab7" points="1611.24,-1317.13 1551.72,-1317.13 1551.72,-1292.87 1611.24,-1292.87 1611.24,-1317.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1581.48" y="-1301.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_solver</text>
+</a>
+</g>
+</g>
+<!-- module~m_base_case&#45;&gt;module~m_solver -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge104" class="edge">
+<title>module~m_base_case&#45;&gt;module~m_solver</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M1869.39,-1269C1801.13,-1239.97 1775.68,-1334.73 1706.87,-1307"/>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M1704.87,-1307C1678.84,-1296.51 1647.09,-1296.31 1622.45,-1298.58"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="1622.39,-1295.06 1612.83,-1299.64 1623.16,-1302.02 1622.39,-1295.06"/>
+</g>
+<!-- module~m_dist_reduced&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge106" class="edge">
+<title>module~m_dist_reduced&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M387.69,-1417C366.06,-1428.92 358.7,-1428.21 337.56,-1441 320.58,-1451.28 302.7,-1464.61 288.97,-1475.46"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="286.98,-1472.57 281.38,-1481.56 291.36,-1478.03 286.98,-1472.57"/>
+</g>
+<!-- module~m_dist_reduced&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge107" class="edge">
+<title>module~m_dist_reduced&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M496.84,-1315.51C489.78,-1319.45 482.28,-1324.06 475.83,-1329 432.38,-1362.27 437.63,-1390.6 389.69,-1417"/>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M387.69,-1417C340.05,-1443.24 316.96,-1434.03 265.3,-1417"/>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M263.3,-1417C193.5,-1394 170.79,-1294.97 163.92,-1248.83"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="167.4,-1248.52 162.6,-1239.07 160.47,-1249.45 167.4,-1248.52"/>
+</g>
+<!-- module~m_dist_reduced&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge105" class="edge">
+<title>module~m_dist_reduced&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M263.3,-1417C217.3,-1401.84 189.54,-1494.25 161.16,-1455"/>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M159.16,-1455C139.98,-1428.47 108.71,-1408.04 84.15,-1394.91"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="85.93,-1391.89 75.44,-1390.42 82.73,-1398.11 85.93,-1391.89"/>
+</g>
+<!-- module~m_dist_reduced&#45;&gt;module~m_mesh_content -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge108" class="edge">
+<title>module~m_dist_reduced&#45;&gt;module~m_mesh_content</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M499.51,-1290.41C491.95,-1286.19 483.51,-1281.42 475.83,-1277 457.25,-1266.29 436.57,-1254.06 420.13,-1244.26"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="422.18,-1241.41 411.8,-1239.28 418.59,-1247.41 422.18,-1241.41"/>
+</g>
+<!-- module~m_mesh_content&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge109" class="edge">
+<title>module~m_mesh_content&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M383.13,-1238.24C371.03,-1270.38 336.62,-1359.62 301.56,-1431 294.59,-1445.18 285.89,-1460.61 278.75,-1472.76"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="275.85,-1470.8 273.75,-1481.19 281.86,-1474.38 275.85,-1470.8"/>
+</g>
+<!-- module~m_mesh_content&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge110" class="edge">
+<title>module~m_mesh_content&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M379.11,-1213.53C359.96,-1187.38 311.78,-1130.69 265.3,-1149"/>
+</g>
+<!-- module~m_io_manager&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge111" class="edge">
+<title>module~m_io_manager&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M2016.6,-2049.23C1990.92,-2122.67 1847.84,-2509.39 1611.24,-2728 1443.86,-2882.65 885.85,-3093.52 658.36,-3107"/>
+</g>
+<!-- module~m_io_manager&#45;&gt;module~m_solver -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge115" class="edge">
+<title>module~m_io_manager&#45;&gt;module~m_solver</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M2016.2,-2024.6C1980.5,-1928.4 1747.57,-1304.99 1706.87,-1307"/>
+</g>
+<!-- module~m_checkpoint_manager -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node34" class="node">
+<title>module~m_checkpoint_manager</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node34"><a xlink:href="../module/m_checkpoint_manager.html" xlink:title="m_checkpoint_manager">
+<polygon fill="#337ab7" stroke="#337ab7" points="1940.28,-2049.14 1800.51,-2049.14 1800.51,-2024.87 1940.28,-2024.87 1940.28,-2049.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1870.39" y="-2033.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_checkpoint_manager</text>
+</a>
+</g>
+</g>
+<!-- module~m_io_manager&#45;&gt;module~m_checkpoint_manager -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge112" class="edge">
+<title>module~m_io_manager&#45;&gt;module~m_checkpoint_manager</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1975.97,-2037C1968.28,-2037 1960.1,-2037 1951.82,-2037"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1952.02,-2033.5 1942.02,-2037 1952.02,-2040.5 1952.02,-2033.5"/>
+</g>
+<!-- module~m_checkpoint_state -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node35" class="node">
+<title>module~m_checkpoint_state</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node35"><a xlink:href="../module/m_checkpoint_state.html" xlink:title="m_checkpoint_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="1764.51,-2013.13 1647.24,-2013.13 1647.24,-1988.87 1764.51,-1988.87 1764.51,-2013.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1705.87" y="-1997.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_checkpoint_state</text>
+</a>
+</g>
+</g>
+<!-- module~m_io_manager&#45;&gt;module~m_checkpoint_state -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge113" class="edge">
+<title>module~m_io_manager&#45;&gt;module~m_checkpoint_state</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1978.91,-2024.46C1966.57,-2021.2 1952.97,-2018.04 1940.28,-2016 1885.58,-2007.19 1822.89,-2003.51 1776.26,-2002"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1776.38,-1998.5 1766.28,-2001.7 1776.17,-2005.49 1776.38,-1998.5"/>
+</g>
+<!-- module~m_snapshot_manager -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node39" class="node">
+<title>module~m_snapshot_manager</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node39"><a xlink:href="../module/m_snapshot_manager.html" xlink:title="m_snapshot_manager">
+<polygon fill="#337ab7" stroke="#337ab7" points="1935.03,-2091.14 1805.76,-2091.14 1805.76,-2066.86 1935.03,-2066.86 1935.03,-2091.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1870.39" y="-2075.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_snapshot_manager</text>
+</a>
+</g>
+</g>
+<!-- module~m_io_manager&#45;&gt;module~m_snapshot_manager -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge114" class="edge">
+<title>module~m_io_manager&#45;&gt;module~m_snapshot_manager</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1975.97,-2049.6C1960.6,-2053.92 1943.22,-2058.81 1927.1,-2063.34"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1926.32,-2059.92 1917.64,-2066 1928.22,-2066.66 1926.32,-2059.92"/>
+</g>
+<!-- module~m_stats -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node40" class="node">
+<title>module~m_stats</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node40"><a xlink:href="../module/m_stats.html" xlink:title="m_stats">
+<polygon fill="#337ab7" stroke="#337ab7" points="1732.87,-1857.13 1678.87,-1857.13 1678.87,-1832.87 1732.87,-1832.87 1732.87,-1857.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1705.87" y="-1841.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_stats</text>
+</a>
+</g>
+</g>
+<!-- module~m_io_manager&#45;&gt;module~m_stats -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge116" class="edge">
+<title>module~m_io_manager&#45;&gt;module~m_stats</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M2000.19,-2024.4C1946.18,-1991.37 1800.28,-1902.13 1736.92,-1863.38"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1738.79,-1860.42 1728.43,-1858.18 1735.14,-1866.39 1738.79,-1860.42"/>
+</g>
+<!-- module~m_monitoring&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge117" class="edge">
+<title>module~m_monitoring&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M1703.97,-1212.76C1699.17,-1151.27 1674.4,-877.02 1611.24,-827 1515.46,-751.14 1755.14,-417.75 886.89,-1140 835.14,-1183.05 847.28,-1216.6 798.5,-1263"/>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M796.5,-1263C776.91,-1282.32 764.17,-1277.16 744.12,-1296 696.61,-1340.64 704.38,-1368.82 658.36,-1415"/>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M656.36,-1415C573.14,-1498.51 626.82,-1586.95 524.21,-1645"/>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M522.21,-1645C443.04,-1689.8 452.13,-1867.16 389.69,-1801"/>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M387.69,-1801C308.29,-1716.85 277.96,-1574.72 268.72,-1518.71"/>
+<polygon fill="#7fff00" stroke="#7fff00" points="272.21,-1518.37 267.21,-1509.04 265.3,-1519.46 272.21,-1518.37"/>
+</g>
+<!-- module~m_monitoring&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge119" class="edge">
+<title>module~m_monitoring&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M1705.07,-1212.64C1706.2,-1121.7 1708.1,-556.84 1582.48,-461"/>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M1580.48,-461C1557.98,-443.83 1487.58,-426.5 1461.72,-415 1319.22,-351.65 1300.14,-293.09 1148.43,-257 1060.6,-236.11 1035.35,-259.74 945.77,-271"/>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M943.77,-271C854.44,-273.72 832.12,-279.36 744.12,-295 694.68,-303.79 574.42,-345.82 524.21,-347"/>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M522.21,-347C465.13,-346.42 301.43,-302.8 265.3,-347"/>
+</g>
+<!-- module~m_monitoring&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge118" class="edge">
+<title>module~m_monitoring&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M1662.6,-1235.85C1657.01,-1238.54 1651.69,-1241.87 1647.24,-1246 1618.68,-1272.54 1629.92,-1291.77 1611.24,-1326 1573.92,-1394.39 1566.07,-1413.53 1515.72,-1473 1434.97,-1568.38 1415.77,-1598.98 1308.45,-1663 1258.35,-1692.89 1238.75,-1684.73 1184.43,-1706 1010.08,-1774.28 985.75,-1874.59 798.5,-1875"/>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M796.5,-1875C709.96,-1869.59 612.92,-1836.28 561.27,-1816.24"/>
+<polygon fill="#7fff00" stroke="#7fff00" points="562.65,-1813.03 552.06,-1812.62 560.08,-1819.54 562.65,-1813.03"/>
+</g>
+<!-- module~m_monitoring&#45;&gt;module~m_solver -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge121" class="edge">
+<title>module~m_monitoring&#45;&gt;module~m_solver</title>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M1664.26,-1237.52C1658.37,-1239.98 1652.52,-1242.8 1647.24,-1246 1629.9,-1256.49 1613.07,-1272.05 1600.91,-1284.55"/>
+<polygon fill="#7fff00" stroke="#7fff00" points="1598.65,-1281.85 1594.33,-1291.52 1603.74,-1286.65 1598.65,-1281.85"/>
+</g>
+<!-- module~m_scalar_series -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node38" class="node">
+<title>module~m_scalar_series</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node38"><a xlink:href="../module/m_scalar_series.html" xlink:title="m_scalar_series">
+<polygon fill="#337ab7" stroke="#337ab7" points="436.83,-1121.13 340.56,-1121.13 340.56,-1096.87 436.83,-1096.87 436.83,-1121.13"/>
+<text xml:space="preserve" text-anchor="middle" x="388.69" y="-1105.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_scalar_series</text>
+</a>
+</g>
+</g>
+<!-- module~m_monitoring&#45;&gt;module~m_scalar_series -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge120" class="edge">
+<title>module~m_monitoring&#45;&gt;module~m_scalar_series</title>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M1580.48,-461C1554.78,-446.62 1544.6,-469.23 1515.72,-475 1423.88,-493.34 1401.72,-504.52 1308.45,-513 1253.56,-517.99 1239.28,-518.46 1184.43,-513 1076.77,-502.28 1053.97,-465 945.77,-465 945.77,-465 945.77,-465 656.36,-465 432.18,-465 545.94,-723.06 475.83,-936 457.08,-992.94 471.98,-1015.4 439.83,-1066 434.2,-1074.86 426.19,-1082.88 418.21,-1089.53"/>
+<polygon fill="#7fff00" stroke="#7fff00" points="416.29,-1086.59 410.55,-1095.5 420.59,-1092.12 416.29,-1086.59"/>
+</g>
+<!-- module~m_postprocess&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge122" class="edge">
+<title>module~m_postprocess&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1660.38,-1256.94C1655.32,-1254.14 1650.74,-1250.57 1647.24,-1246 1590.42,-1171.8 1680.09,-890.19 1611.24,-827 1537.87,-759.66 1129.07,-597.09 744.12,-882 708.83,-908.12 726.33,-934.04 708.12,-974 667.77,-1062.55 640.38,-1076.74 606.6,-1168 581.9,-1234.73 616.68,-1269.78 570.6,-1324 556.17,-1340.98 538.25,-1325.7 524.21,-1343"/>
+</g>
+<!-- module~m_postprocess&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge124" class="edge">
+<title>module~m_postprocess&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1660.25,-1257.04C1655.21,-1254.22 1650.67,-1250.62 1647.24,-1246 1560.66,-1129.28 1688.07,-716.36 1611.24,-593 1524.39,-453.55 1109.51,-257.6 945.77,-271"/>
+</g>
+<!-- module~m_postprocess&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge123" class="edge">
+<title>module~m_postprocess&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1703.92,-1279.5C1697.07,-1359.37 1647.73,-1796.54 1386.08,-1843"/>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1384.08,-1843C1124.98,-1871.28 1059.15,-1874.86 798.5,-1875"/>
+</g>
+<!-- module~m_postprocess&#45;&gt;module~m_solver -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge125" class="edge">
+<title>module~m_postprocess&#45;&gt;module~m_solver</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1664.46,-1279.55C1650.97,-1283.74 1635.95,-1288.4 1622.49,-1292.58"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="1621.57,-1289.2 1613.06,-1295.51 1623.65,-1295.88 1621.57,-1289.2"/>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge128" class="edge">
+<title>module~m_solver&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1384.08,-1307C1254.3,-1307 1216.23,-1299.86 1094.54,-1345"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1092.54,-1345C1043.61,-1369.39 1049.17,-1400.25 1002.66,-1429 955.97,-1457.86 926.98,-1434.51 886.89,-1472 858.41,-1498.63 880.39,-1526.51 850.89,-1552 736.67,-1650.7 653.77,-1567.52 524.21,-1645"/>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge133" class="edge">
+<title>module~m_solver&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1576.16,-1292.55C1555.02,-1233.02 1457.41,-973.43 1308.45,-810 1253.17,-749.35 1076.73,-638.32 1002.66,-603 917.07,-562.18 886.31,-505.18 798.5,-541"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M796.5,-541C772.38,-549.59 761.94,-546.61 744.12,-565 675.68,-635.64 745.95,-724.26 658.36,-769"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M656.36,-769C634.14,-780.35 626.43,-779.85 606.6,-795 538.68,-846.88 530.45,-870.26 475.83,-936 434.79,-985.39 444.3,-1018.21 389.69,-1052"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M387.69,-1052C363.44,-1064.81 359.2,-1071.14 337.56,-1088 304.41,-1113.83 304.4,-1133.6 265.3,-1149"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M263.3,-1149C231.52,-1161.52 200.89,-1186.61 181.6,-1204.54"/>
+<polygon fill="#7f00ff" stroke="#7f00ff" points="179.24,-1201.96 174.42,-1211.4 184.07,-1207.02 179.24,-1201.96"/>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_allocator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge126" class="edge">
+<title>module~m_solver&#45;&gt;module~m_allocator</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1487.72,-1307C1443.45,-1301.75 1348.63,-1377.69 1308.45,-1397 1189.51,-1454.17 1127.61,-1423.52 1038.66,-1521 1006.26,-1556.51 1035.62,-1588 1002.66,-1623 983.85,-1642.98 966.33,-1628.82 945.77,-1647"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M943.77,-1647C923.89,-1663.8 907.06,-1644.53 886.89,-1661 857.94,-1684.64 877.49,-1710.74 850.89,-1737 832.67,-1754.99 823.97,-1758.3 798.5,-1761"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M796.5,-1761C760.47,-1764.83 720.72,-1752 693.15,-1740.22"/>
+<polygon fill="#7f00ff" stroke="#7f00ff" points="694.79,-1737.12 684.23,-1736.25 691.94,-1743.52 694.79,-1737.12"/>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_config -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge129" class="edge">
+<title>module~m_solver&#45;&gt;module~m_config</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1580.13,-1292.48C1578,-1222.55 1565.13,-880.06 1515.72,-789 1433.69,-637.83 1311.31,-705.11 1184.43,-589 1162.33,-568.77 1168.29,-554.43 1148.43,-532 1141.5,-524.17 1011.54,-418.52 1002.66,-413 997.17,-409.58 991.15,-406.35 985.15,-403.39"/>
+<polygon fill="#7f00ff" stroke="#7f00ff" points="987.08,-400.43 976.54,-399.35 984.1,-406.77 987.08,-400.43"/>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge130" class="edge">
+<title>module~m_solver&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1245.44,-1649C1158.42,-1681.07 1116.11,-1625.98 1038.66,-1677 1012.69,-1694.11 1026.15,-1716.62 1002.66,-1737 981.94,-1754.99 970.1,-1748.29 945.77,-1761"/>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_mesh -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge134" class="edge">
+<title>module~m_solver&#45;&gt;module~m_mesh</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1245.44,-1035C1068.74,-942.7 950.95,-868.54 798.5,-997"/>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_tdsops -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge135" class="edge">
+<title>module~m_solver&#45;&gt;module~m_tdsops</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1551.36,-1307.71C1533.51,-1308.85 1510.22,-1309.43 1489.72,-1307"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1487.72,-1307C1407.03,-1297.42 1477.2,-1197.87 1425.72,-1135 1412.67,-1119.07 1401.47,-1124.69 1386.08,-1111"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1384.08,-1111C1353.62,-1083.87 1344.47,-1078.15 1308.45,-1059 1282.72,-1045.32 1272.01,-1050.67 1247.44,-1035"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1245.44,-1035C1054.59,-913.26 919.18,-801.48 744.12,-945 681.03,-996.72 742.07,-1050.81 708.12,-1125 700.84,-1140.91 688.9,-1156.46 678.54,-1168.25"/>
+<polygon fill="#7f00ff" stroke="#7f00ff" points="676.2,-1165.61 672.05,-1175.35 681.37,-1170.33 676.2,-1165.61"/>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_time_integrator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge137" class="edge">
+<title>module~m_solver&#45;&gt;module~m_time_integrator</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1577.71,-1317.27C1571.23,-1343.43 1552.73,-1405.34 1515.72,-1442 1456.17,-1501 1409.78,-1468.47 1344.45,-1521 1288.82,-1565.73 1314.16,-1623.62 1247.44,-1649"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1245.44,-1649C1226.12,-1656.12 1176.05,-1641.89 1138.85,-1629.28"/>
+<polygon fill="#7f00ff" stroke="#7f00ff" points="1140.28,-1626.07 1129.68,-1626.11 1137.99,-1632.68 1140.28,-1626.07"/>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_base_backend -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge127" class="edge">
+<title>module~m_solver&#45;&gt;module~m_base_backend</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1092.54,-1345C1067.97,-1354.12 1056.57,-1349.85 1038.66,-1369 1006.97,-1402.89 1034.19,-1432.96 1002.66,-1467 1000.11,-1469.75 997.22,-1472.23 994.12,-1474.46"/>
+<polygon fill="#7f00ff" stroke="#7f00ff" points="992.33,-1471.45 985.63,-1479.66 995.99,-1477.42 992.33,-1471.45"/>
+</g>
+<!-- module~m_ibm -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node36" class="node">
+<title>module~m_ibm</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node36"><a xlink:href="../module/m_ibm.html" xlink:title="m_ibm">
+<polygon fill="#337ab7" stroke="#337ab7" points="1515.72,-1433.13 1461.72,-1433.13 1461.72,-1408.87 1515.72,-1408.87 1515.72,-1433.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1488.72" y="-1417.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_ibm</text>
+</a>
+</g>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_ibm -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge131" class="edge">
+<title>module~m_solver&#45;&gt;module~m_ibm</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1570.77,-1317.41C1555.35,-1337.12 1525.08,-1375.81 1506.21,-1399.92"/>
+<polygon fill="#7f00ff" stroke="#7f00ff" points="1503.7,-1397.45 1500.3,-1407.48 1509.21,-1401.76 1503.7,-1397.45"/>
+</g>
+<!-- module~m_les -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node37" class="node">
+<title>module~m_les</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node37"><a xlink:href="../module/m_les.html" xlink:title="m_les">
+<polygon fill="#337ab7" stroke="#337ab7" points="1120.54,-1123.13 1066.54,-1123.13 1066.54,-1098.87 1120.54,-1098.87 1120.54,-1123.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1093.54" y="-1107.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_les</text>
+</a>
+</g>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_les -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge132" class="edge">
+<title>module~m_solver&#45;&gt;module~m_les</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1384.08,-1111C1311.33,-1052.65 1191.94,-1078.88 1131.74,-1097.74"/>
+<polygon fill="#7f00ff" stroke="#7f00ff" points="1130.73,-1094.39 1122.3,-1100.8 1132.89,-1101.04 1130.73,-1094.39"/>
+</g>
+<!-- module~m_tdsops_setup -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node41" class="node">
+<title>module~m_tdsops_setup</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node41"><a xlink:href="../module/m_tdsops_setup.html" xlink:title="m_tdsops_setup">
+<polygon fill="#337ab7" stroke="#337ab7" points="1141.68,-1237.13 1045.41,-1237.13 1045.41,-1212.87 1141.68,-1212.87 1141.68,-1237.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1093.54" y="-1221.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_tdsops_setup</text>
+</a>
+</g>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_tdsops_setup -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge136" class="edge">
+<title>module~m_solver&#45;&gt;module~m_tdsops_setup</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1487.72,-1307C1442.86,-1301.68 1431.26,-1307 1386.08,-1307"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1384.08,-1307C1321.05,-1307 1309.8,-1278.22 1247.44,-1269"/>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1245.44,-1269C1208.7,-1263.57 1168.37,-1251.47 1138.66,-1241.34"/>
+<polygon fill="#7f00ff" stroke="#7f00ff" points="1139.84,-1238.04 1129.25,-1238.06 1137.54,-1244.65 1139.84,-1238.04"/>
+</g>
+<!-- module~m_vector_calculus -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node42" class="node">
+<title>module~m_vector_calculus</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node42"><a xlink:href="../module/m_vector_calculus.html" xlink:title="m_vector_calculus">
+<polygon fill="#337ab7" stroke="#337ab7" points="1148.43,-1317.13 1038.66,-1317.13 1038.66,-1292.87 1148.43,-1292.87 1148.43,-1317.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1093.54" y="-1301.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_vector_calculus</text>
+</a>
+</g>
+</g>
+<!-- module~m_solver&#45;&gt;module~m_vector_calculus -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge138" class="edge">
+<title>module~m_solver&#45;&gt;module~m_vector_calculus</title>
+<path fill="none" stroke="#7f00ff" stroke-dasharray="5,2" d="M1245.44,-1269C1205.93,-1263.16 1161.56,-1276.16 1131.22,-1288.14"/>
+<polygon fill="#7f00ff" stroke="#7f00ff" points="1130.03,-1284.85 1122.11,-1291.89 1132.69,-1291.32 1130.03,-1284.85"/>
+</g>
+<!-- module~m_checkpoint_manager&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge141" class="edge">
+<title>module~m_checkpoint_manager&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1811.58,-2049.61C1807.53,-2051.95 1803.77,-2054.72 1800.51,-2058 1761.22,-2097.46 1791.4,-2129.24 1764.51,-2178 1705.02,-2285.86 1705.66,-2387 1582.48,-2387 1582.48,-2387 1582.48,-2387 1245.44,-2387 1109.06,-2387 1081.56,-2440.33 945.77,-2453"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M943.77,-2453C879.27,-2455.83 861.78,-2465.82 798.5,-2453"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M796.5,-2453C676.75,-2428.74 636.99,-2367.96 524.21,-2415"/>
+</g>
+<!-- module~m_checkpoint_manager&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge146" class="edge">
+<title>module~m_checkpoint_manager&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1704.87,-385C1643.19,-302.46 1350.49,-309 1247.44,-309 1247.44,-309 1247.44,-309 943.77,-309 812.5,-309 789.53,-390.26 658.36,-385"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M656.36,-385C595.63,-378.22 585.19,-351.02 524.21,-347"/>
+</g>
+<!-- module~m_checkpoint_manager&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge139" class="edge">
+<title>module~m_checkpoint_manager&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1810.43,-2049.54C1806.75,-2051.9 1803.38,-2054.69 1800.51,-2058 1732.15,-2136.83 1818.17,-2200.51 1764.51,-2290 1693.38,-2408.64 1630.46,-2399.74 1515.72,-2477 1456.26,-2517.04 456.84,-3132.11 389.69,-3107"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M387.69,-3107C364.97,-3097.32 354.71,-3100.78 337.56,-3083 281.69,-3025.09 322.37,-2973.72 265.3,-2917"/>
+</g>
+<!-- module~m_checkpoint_manager&#45;&gt;module~m_config -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge142" class="edge">
+<title>module~m_checkpoint_manager&#45;&gt;module~m_config</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1868.04,-2024.58C1860.29,-1952.89 1821.08,-1584.63 1800.51,-1283 1788.43,-1105.9 1814.24,-655.4 1764.51,-485 1750.14,-435.76 1739.04,-424.96 1706.87,-385"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1704.87,-385C1637.03,-300.69 1597.9,-268.09 1489.72,-271"/>
+</g>
+<!-- module~m_checkpoint_manager&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge143" class="edge">
+<title>module~m_checkpoint_manager&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1818.18,-2049.59C1812.04,-2051.97 1806,-2054.76 1800.51,-2058 1781.3,-2069.35 1784.59,-2083.27 1764.51,-2093 1691.07,-2128.58 1664.08,-2117 1582.48,-2117 1582.48,-2117 1582.48,-2117 1245.44,-2117 1152.92,-2117 1125.98,-2123.58 1038.66,-2093 992.73,-2076.91 987.36,-2060.28 945.77,-2035"/>
+</g>
+<!-- module~m_checkpoint_manager&#45;&gt;module~m_solver -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge147" class="edge">
+<title>module~m_checkpoint_manager&#45;&gt;module~m_solver</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1864.54,-2024.6C1831.18,-1939.5 1636.08,-1441.74 1591.53,-1328.1"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1594.84,-1326.95 1587.94,-1318.92 1588.33,-1329.51 1594.84,-1326.95"/>
+</g>
+<!-- module~m_checkpoint_manager&#45;&gt;module~m_checkpoint_state -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge140" class="edge">
+<title>module~m_checkpoint_manager&#45;&gt;module~m_checkpoint_state</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1812.55,-2024.41C1800.31,-2021.7 1787.24,-2018.8 1774.63,-2016.01"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1775.68,-2012.66 1765.16,-2013.91 1774.17,-2019.49 1775.68,-2012.66"/>
+</g>
+<!-- module~m_checkpoint_manager&#45;&gt;module~m_stats -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge148" class="edge">
+<title>module~m_checkpoint_manager&#45;&gt;module~m_stats</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1858.73,-2024.4C1831.4,-1992.12 1758.64,-1906.15 1724.73,-1866.09"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1727.48,-1863.92 1718.34,-1858.55 1722.13,-1868.44 1727.48,-1863.92"/>
+</g>
+<!-- module~m_io_field_utils -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node43" class="node">
+<title>module~m_io_field_utils</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node43"><a xlink:href="../module/m_io_field_utils.html" xlink:title="m_io_field_utils">
+<polygon fill="#337ab7" stroke="#337ab7" points="1752.13,-2169.14 1659.61,-2169.14 1659.61,-2144.86 1752.13,-2144.86 1752.13,-2169.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1705.87" y="-2153.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_io_field_utils</text>
+</a>
+</g>
+</g>
+<!-- module~m_checkpoint_manager&#45;&gt;module~m_io_field_utils -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge144" class="edge">
+<title>module~m_checkpoint_manager&#45;&gt;module~m_io_field_utils</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1813.51,-2049.53C1808.84,-2051.89 1804.42,-2054.68 1800.51,-2058 1772.94,-2081.42 1790.53,-2105.86 1764.51,-2131 1761.53,-2133.88 1758.18,-2136.47 1754.63,-2138.8"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1753.14,-2135.62 1746.2,-2143.62 1756.62,-2141.7 1753.14,-2135.62"/>
+</g>
+<!-- module~m_io_session -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node44" class="node">
+<title>module~m_io_session</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node44"><a xlink:href="../module/m_io_session.html" xlink:title="m_io_session">
+<polygon fill="#337ab7" stroke="#337ab7" points="1425.72,-2011.13 1344.45,-2011.13 1344.45,-1986.87 1425.72,-1986.87 1425.72,-2011.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1385.08" y="-1995.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_io_session</text>
+</a>
+</g>
+</g>
+<!-- module~m_checkpoint_manager&#45;&gt;module~m_io_session -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge145" class="edge">
+<title>module~m_checkpoint_manager&#45;&gt;module~m_io_session</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1828.16,-2049.55C1788.17,-2061.38 1730.21,-2077.52 1706.87,-2079"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1704.87,-2079C1650.59,-2082.45 1634.51,-2063.13 1582.48,-2079"/>
+</g>
+<!-- module~m_checkpoint_state&#45;&gt;module~m_io_session -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge149" class="edge">
+<title>module~m_checkpoint_state&#45;&gt;module~m_io_session</title>
+<path fill="none" stroke="#ffaa00" stroke-dasharray="5,2" d="M1690.19,-2013.45C1668.3,-2031.25 1625.11,-2063.53 1582.48,-2079"/>
+</g>
+<!-- module~m_ibm&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge153" class="edge">
+<title>module~m_ibm&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M1462.14,-1433.54C1442.01,-1442.67 1412.98,-1454.22 1386.08,-1459"/>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M1384.08,-1459C1230.51,-1486.27 1179.42,-1453.81 1038.66,-1521 963.01,-1557.11 953.71,-1582.37 886.89,-1633 870.73,-1645.24 868.22,-1650.49 850.89,-1661 829,-1674.28 823.29,-1678.57 798.5,-1685"/>
+</g>
+<!-- module~m_ibm&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge156" class="edge">
+<title>module~m_ibm&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M1473.42,-1408.52C1424.26,-1364.74 1260.95,-1211.91 1184.43,-1049 1149.19,-973.97 1187.22,-939.26 1148.43,-866 1098.77,-772.21 899.07,-507.09 798.5,-541"/>
+</g>
+<!-- module~m_ibm&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge150" class="edge">
+<title>module~m_ibm&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M1487.05,-1433.21C1482.86,-1507.92 1459.37,-1903.76 1425.72,-2020 1348.6,-2286.39 1312.1,-2355.11 1148.43,-2579 945.14,-2857.09 781.08,-2846.01 439.83,-2893 362.26,-2903.68 318.48,-2974.47 265.3,-2917"/>
+</g>
+<!-- module~m_ibm&#45;&gt;module~m_allocator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge151" class="edge">
+<title>module~m_ibm&#45;&gt;module~m_allocator</title>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M1384.08,-1459C1322.02,-1470.02 1307.43,-1477.64 1247.44,-1497"/>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M1245.44,-1497C1179.62,-1518.24 1158.65,-1509.06 1094.54,-1535"/>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M1092.54,-1535C1068.24,-1544.83 1058.04,-1541.35 1038.66,-1559 1014.53,-1580.97 1027,-1601.26 1002.66,-1623 982.19,-1641.28 966.33,-1628.82 945.77,-1647"/>
+</g>
+<!-- module~m_ibm&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge154" class="edge">
+<title>module~m_ibm&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M1245.44,-1497C1198.89,-1512.02 1192.84,-1528.49 1148.43,-1549 1100.86,-1570.97 1077.65,-1556.99 1038.66,-1592 1012.92,-1615.11 1025.11,-1634.69 1002.66,-1661 961.06,-1709.76 937.92,-1708.21 886.89,-1747 870.75,-1759.27 868.22,-1764.49 850.89,-1775 829,-1788.28 823.95,-1796.13 798.5,-1799"/>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M796.5,-1799C713.05,-1806.22 614.67,-1804.41 562.01,-1802.6"/>
+<polygon fill="#aaff00" stroke="#aaff00" points="562.2,-1799.11 552.08,-1802.24 561.94,-1806.1 562.2,-1799.11"/>
+</g>
+<!-- module~m_ibm&#45;&gt;module~m_mesh -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge157" class="edge">
+<title>module~m_ibm&#45;&gt;module~m_mesh</title>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M1461.64,-1410.45C1441.25,-1402.41 1412.1,-1391.32 1386.08,-1383"/>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M1384.08,-1383C1275.88,-1348.4 1258.42,-1312.41 1148.43,-1284 984.56,-1241.68 781.39,-1233.12 697.45,-1231.41"/>
+<polygon fill="#aaff00" stroke="#aaff00" points="697.53,-1227.91 687.46,-1231.23 697.4,-1234.91 697.53,-1227.91"/>
+</g>
+<!-- module~m_ibm&#45;&gt;module~m_base_backend -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge152" class="edge">
+<title>module~m_ibm&#45;&gt;module~m_base_backend</title>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M1384.08,-1383C1326.24,-1364.5 1308.03,-1378.87 1247.44,-1383"/>
+</g>
+<!-- module~m_ibm&#45;&gt;module~m_io_session -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge155" class="edge">
+<title>module~m_ibm&#45;&gt;module~m_io_session</title>
+<path fill="none" stroke="#aaff00" stroke-dasharray="5,2" d="M1486.54,-1433.59C1481.5,-1485.92 1460.48,-1691.26 1425.72,-1857 1416.8,-1899.52 1402.28,-1948.09 1393.51,-1975.99"/>
+<polygon fill="#aaff00" stroke="#aaff00" points="1390.29,-1974.57 1390.6,-1985.16 1396.96,-1976.69 1390.29,-1974.57"/>
+</g>
+<!-- module~m_les&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge159" class="edge">
+<title>module~m_les&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M1066.18,-1119.3C1011.08,-1137.71 881.93,-1186.47 798.5,-1263"/>
+</g>
+<!-- module~m_les&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge162" class="edge">
+<title>module~m_les&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M1082.42,-1098.54C1059.82,-1071.19 1002.71,-1004.69 945.77,-959"/>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M943.77,-959C824.92,-863.63 791.11,-694.18 658.36,-769"/>
+</g>
+<!-- module~m_les&#45;&gt;module~m_config -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge160" class="edge">
+<title>module~m_les&#45;&gt;module~m_config</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M1090,-1098.43C1072.81,-1013.64 973.75,-525.01 950.61,-410.85"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="954.05,-410.22 948.64,-401.11 947.19,-411.61 954.05,-410.22"/>
+</g>
+<!-- module~m_les&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge161" class="edge">
+<title>module~m_les&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M1080.95,-1123.46C1045.99,-1161.72 940.77,-1282.09 886.89,-1401 858.42,-1463.84 890.06,-1495.2 850.89,-1552 836.2,-1573.3 681.23,-1670.9 658.36,-1683"/>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M656.36,-1683C635.2,-1693.61 625.86,-1688.23 606.6,-1702 577.24,-1723 552.15,-1756.88 537.62,-1779.05"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="534.76,-1777.01 532.34,-1787.32 540.67,-1780.77 534.76,-1777.01"/>
+</g>
+<!-- module~m_les&#45;&gt;module~m_mesh -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge163" class="edge">
+<title>module~m_les&#45;&gt;module~m_mesh</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M1066.28,-1117.99C1008.14,-1133.51 864.2,-1172.13 744.12,-1206 728.54,-1210.39 711.4,-1215.36 696.57,-1219.71"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="695.81,-1216.28 687.2,-1222.46 697.78,-1223 695.81,-1216.28"/>
+</g>
+<!-- module~m_les&#45;&gt;module~m_tdsops -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge164" class="edge">
+<title>module~m_les&#45;&gt;module~m_tdsops</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M943.77,-959C909.15,-930.74 777.68,-953.5 744.12,-983 695.22,-1025.98 736.71,-1066.5 708.12,-1125 700.34,-1140.92 688.18,-1156.66 677.82,-1168.55"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="675.47,-1165.93 671.37,-1175.7 680.67,-1170.62 675.47,-1165.93"/>
+</g>
+<!-- module~m_les&#45;&gt;module~m_base_backend -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge158" class="edge">
+<title>module~m_les&#45;&gt;module~m_base_backend</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M1083.27,-1123.51C1071.01,-1140.7 1049.67,-1173.06 1038.66,-1204 1004.71,-1299.41 1046.04,-1337.49 1002.66,-1429 994.77,-1445.65 981.19,-1461.17 969.28,-1472.76"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="967.04,-1470.06 962.11,-1479.44 971.81,-1475.18 967.04,-1470.06"/>
+</g>
+<!-- module~m_scalar_series&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge165" class="edge">
+<title>module~m_scalar_series&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#00ffa9" stroke-dasharray="5,2" d="M379.5,-1121.46C368.21,-1139.23 348.08,-1173.23 337.56,-1205 305.6,-1301.56 335.16,-1335 301.56,-1431 296.4,-1445.73 287.91,-1460.98 280.44,-1472.9"/>
+<polygon fill="#00ffa9" stroke="#00ffa9" points="277.59,-1470.86 275.07,-1481.15 283.46,-1474.67 277.59,-1470.86"/>
+</g>
+<!-- module~m_scalar_series&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge166" class="edge">
+<title>module~m_scalar_series&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#00ffa9" stroke-dasharray="5,2" d="M345.05,-1121.57C321.33,-1128.9 291.4,-1138.72 265.3,-1149"/>
+</g>
+<!-- module~m_snapshot_manager&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge168" class="edge">
+<title>module~m_snapshot_manager&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M1866.76,-2091.34C1851.92,-2157.07 1772.64,-2463 1582.48,-2463 1582.48,-2463 1582.48,-2463 1245.44,-2463 1112.18,-2463 1078.91,-2447.16 945.77,-2453"/>
+</g>
+<!-- module~m_snapshot_manager&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge173" class="edge">
+<title>module~m_snapshot_manager&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M1704.87,-499C1647.1,-431.26 1397.09,-548.63 1308.45,-557 1251.99,-562.33 846.84,-549.34 798.5,-579"/>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M796.5,-579C773.46,-590.16 760.01,-582.92 744.12,-603 693.5,-666.98 744.44,-709.95 708.12,-783 638.84,-922.35 558.89,-913.4 475.83,-1045 453.93,-1079.69 469.39,-1101.55 439.83,-1130 422.66,-1146.52 413.2,-1145.09 389.69,-1149"/>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M387.69,-1149C333.75,-1156.01 315.91,-1129.06 265.3,-1149"/>
+</g>
+<!-- module~m_snapshot_manager&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge167" class="edge">
+<title>module~m_snapshot_manager&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M1867.56,-2091.62C1860.87,-2133.93 1834.38,-2273.07 1764.51,-2361 1473.65,-2727.05 1271.15,-2674.66 886.89,-2941 783.71,-3012.51 783.9,-3107 658.36,-3107"/>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M656.36,-3107C537.84,-3107.47 498.74,-3153.44 389.69,-3107"/>
+</g>
+<!-- module~m_snapshot_manager&#45;&gt;module~m_config -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge169" class="edge">
+<title>module~m_snapshot_manager&#45;&gt;module~m_config</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M1809.4,-2066.39C1806.05,-2064.03 1803.03,-2061.26 1800.51,-2058 1771.45,-2020.44 1767.45,-1251.4 1764.51,-1204 1754.79,-1047.11 1806.82,-620.33 1706.87,-499"/>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M1704.87,-499C1636.84,-416.41 1201.54,-319.32 1094.54,-347"/>
+</g>
+<!-- module~m_snapshot_manager&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge170" class="edge">
+<title>module~m_snapshot_manager&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M1861.23,-2091.63C1830.62,-2137.27 1717.5,-2291 1582.48,-2291 1582.48,-2291 1582.48,-2291 1384.08,-2291 1229.68,-2291 1180.07,-2315.99 1038.66,-2254 956.52,-2217.99 935.93,-2196.09 886.89,-2121 857.84,-2076.51 889.29,-2043.72 850.89,-2007 833.47,-1990.34 817.71,-2007.56 798.5,-1993"/>
+</g>
+<!-- module~m_snapshot_manager&#45;&gt;module~m_solver -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge174" class="edge">
+<title>module~m_snapshot_manager&#45;&gt;module~m_solver</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M1805.34,-2070.83C1747.22,-2062.01 1667.59,-2045.92 1647.24,-2022 1601.34,-1968.03 1585.94,-1447.21 1583.03,-1328.85"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="1586.53,-1328.98 1582.79,-1319.07 1579.53,-1329.15 1586.53,-1328.98"/>
+</g>
+<!-- module~m_snapshot_manager&#45;&gt;module~m_io_field_utils -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge171" class="edge">
+<title>module~m_snapshot_manager&#45;&gt;module~m_io_field_utils</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M1844.94,-2091.44C1823.76,-2102.14 1792.25,-2117.87 1764.51,-2131 1758.47,-2133.86 1752.05,-2136.83 1745.76,-2139.69"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="1744.45,-2136.44 1736.78,-2143.75 1747.34,-2142.82 1744.45,-2136.44"/>
+</g>
+<!-- module~m_snapshot_manager&#45;&gt;module~m_io_session -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge172" class="edge">
+<title>module~m_snapshot_manager&#45;&gt;module~m_io_session</title>
+<path fill="none" stroke="#00a9ff" stroke-dasharray="5,2" d="M1805.27,-2077.13C1775.34,-2076.73 1739.26,-2076.94 1706.87,-2079"/>
+</g>
+<!-- module~m_stats&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge175" class="edge">
+<title>module~m_stats&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#0000ff" stroke-dasharray="5,2" d="M1678.61,-1846.48C1637.97,-1848.37 1557.47,-1850.59 1489.72,-1843"/>
+<path fill="none" stroke="#0000ff" stroke-dasharray="5,2" d="M1487.72,-1843C1459.74,-1839.12 1453.65,-1833.24 1425.72,-1829 1125.28,-1783.42 1044.57,-1820.53 744.12,-1775 682.17,-1765.61 660.04,-1776.71 606.6,-1744 557.78,-1714.12 574.04,-1616.81 524.21,-1645"/>
+</g>
+<!-- module~m_stats&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge179" class="edge">
+<title>module~m_stats&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#0000ff" stroke-dasharray="5,2" d="M1703.46,-1832.46C1696.68,-1772.21 1667.06,-1506.33 1647.24,-1288 1637.95,-1185.66 1666.77,-913.46 1611.24,-827 1527.65,-696.83 1145.14,-549.27 1002.66,-489 855.44,-426.73 818.21,-385.9 658.36,-385"/>
+</g>
+<!-- module~m_stats&#45;&gt;module~m_config -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge176" class="edge">
+<title>module~m_stats&#45;&gt;module~m_config</title>
+<path fill="none" stroke="#0000ff" stroke-dasharray="5,2" d="M1703.39,-1832.47C1696.28,-1772.24 1665.37,-1506.47 1647.24,-1288 1636.65,-1160.41 1660.18,-831.3 1611.24,-713 1580,-637.48 1571.44,-575 1489.72,-575 1489.72,-575 1489.72,-575 1384.08,-575 1291.17,-575 1255.25,-573.15 1184.43,-513 1157.16,-489.84 1176.16,-463.6 1148.43,-441 1101.79,-402.99 1030.93,-391.55 986.55,-388.22"/>
+<polygon fill="#0000ff" stroke="#0000ff" points="987.03,-384.74 976.83,-387.6 986.59,-391.73 987.03,-384.74"/>
+</g>
+<!-- module~m_stats&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge177" class="edge">
+<title>module~m_stats&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#0000ff" stroke-dasharray="5,2" d="M1487.72,-1843C1442.83,-1837.97 1430.56,-1835.1 1386.08,-1843"/>
+</g>
+<!-- module~m_stats&#45;&gt;module~m_solver -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge180" class="edge">
+<title>module~m_stats&#45;&gt;module~m_solver</title>
+<path fill="none" stroke="#0000ff" stroke-dasharray="5,2" d="M1689.33,-1832.57C1675.82,-1820.81 1656.93,-1801.89 1647.24,-1781 1609.12,-1698.78 1589.05,-1413.07 1583.86,-1328.66"/>
+<polygon fill="#0000ff" stroke="#0000ff" points="1587.36,-1328.59 1583.26,-1318.82 1580.37,-1329.01 1587.36,-1328.59"/>
+</g>
+<!-- module~m_stats&#45;&gt;module~m_io_session -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge178" class="edge">
+<title>module~m_stats&#45;&gt;module~m_io_session</title>
+<path fill="none" stroke="#0000ff" stroke-dasharray="5,2" d="M1699.56,-1857.39C1679.21,-1904.52 1606.13,-2070.42 1582.48,-2079"/>
+<path fill="none" stroke="#0000ff" stroke-dasharray="5,2" d="M1580.48,-2079C1516.87,-2102.09 1443.42,-2049.76 1407.76,-2019.15"/>
+<polygon fill="#0000ff" stroke="#0000ff" points="1410.08,-2016.53 1400.27,-2012.54 1405.45,-2021.78 1410.08,-2016.53"/>
+</g>
+<!-- module~m_tdsops_setup&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge182" class="edge">
+<title>module~m_tdsops_setup&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#aa00ff" stroke-dasharray="5,2" d="M1044.91,-1235.14C958.56,-1255.63 774.38,-1309.3 658.36,-1415"/>
+</g>
+<!-- module~m_tdsops_setup&#45;&gt;module~m_mesh -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge183" class="edge">
+<title>module~m_tdsops_setup&#45;&gt;module~m_mesh</title>
+<path fill="none" stroke="#aa00ff" stroke-dasharray="5,2" d="M943.77,-1225C858.55,-1199.9 752.74,-1212.89 696.96,-1222.94"/>
+<polygon fill="#aa00ff" stroke="#aa00ff" points="696.51,-1219.46 687.33,-1224.74 697.8,-1226.34 696.51,-1219.46"/>
+</g>
+<!-- module~m_tdsops_setup&#45;&gt;module~m_tdsops -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge184" class="edge">
+<title>module~m_tdsops_setup&#45;&gt;module~m_tdsops</title>
+<path fill="none" stroke="#aa00ff" stroke-dasharray="5,2" d="M1045.21,-1232.01C1015.92,-1234.65 977.9,-1234.96 945.77,-1225"/>
+<path fill="none" stroke="#aa00ff" stroke-dasharray="5,2" d="M943.77,-1225C898.59,-1210.99 896.67,-1184.94 850.89,-1173 804.97,-1161.02 791.37,-1168.63 744.12,-1173 729.63,-1174.34 713.93,-1176.93 699.98,-1179.64"/>
+<polygon fill="#aa00ff" stroke="#aa00ff" points="699.32,-1176.2 690.21,-1181.62 700.71,-1183.06 699.32,-1176.2"/>
+</g>
+<!-- module~m_tdsops_setup&#45;&gt;module~m_base_backend -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge181" class="edge">
+<title>module~m_tdsops_setup&#45;&gt;module~m_base_backend</title>
+<path fill="none" stroke="#aa00ff" stroke-dasharray="5,2" d="M1077.53,-1237.53C1065.3,-1248.55 1048.48,-1265.66 1038.66,-1284 1007.31,-1342.53 1033.62,-1370.26 1002.66,-1429 994.02,-1445.4 980.29,-1461.01 968.49,-1472.71"/>
+<polygon fill="#aa00ff" stroke="#aa00ff" points="966.25,-1470.01 961.43,-1479.45 971.08,-1475.08 966.25,-1470.01"/>
+</g>
+<!-- module~m_vector_calculus&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge187" class="edge">
+<title>module~m_vector_calculus&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M943.77,-1415C885.52,-1440.08 707.08,-1374.39 658.36,-1415"/>
+</g>
+<!-- module~m_vector_calculus&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge189" class="edge">
+<title>module~m_vector_calculus&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M1080.53,-1292.73C1069.3,-1281.05 1052.27,-1262.83 1038.66,-1246 948.34,-1134.33 978.59,-1048.73 850.89,-983 774.91,-943.89 537.88,-1032.48 524.21,-1035"/>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M522.21,-1035C463.19,-1041.53 440.19,-1020.75 389.69,-1052"/>
+</g>
+<!-- module~m_vector_calculus&#45;&gt;module~m_allocator -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge185" class="edge">
+<title>module~m_vector_calculus&#45;&gt;module~m_allocator</title>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M796.5,-1647C766.77,-1671.68 727.82,-1692.25 698.86,-1705.74"/>
+<polygon fill="#ff00aa" stroke="#ff00aa" points="697.71,-1702.42 690.06,-1709.75 700.61,-1708.79 697.71,-1702.42"/>
+</g>
+<!-- module~m_vector_calculus&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge188" class="edge">
+<title>module~m_vector_calculus&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M943.77,-1415C910.9,-1429.15 905.49,-1441.42 886.89,-1472 859.5,-1517.03 876.39,-1538.87 850.89,-1585 833.44,-1616.57 826.27,-1623.96 798.5,-1647"/>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M796.5,-1647C747.68,-1687.52 714.45,-1653.34 658.36,-1683"/>
+</g>
+<!-- module~m_vector_calculus&#45;&gt;module~m_tdsops -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge190" class="edge">
+<title>module~m_vector_calculus&#45;&gt;module~m_tdsops</title>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M1058.73,-1317.59C1051.61,-1321.22 1044.49,-1325.68 1038.66,-1331 1015.69,-1351.97 1026.15,-1370.62 1002.66,-1391 981.94,-1408.99 971.4,-1405.19 945.77,-1415"/>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M943.77,-1415C888.12,-1436.31 860.32,-1258.14 850.89,-1249 809.9,-1209.27 743.02,-1195.81 699.86,-1191.27"/>
+<polygon fill="#ff00aa" stroke="#ff00aa" points="700.41,-1187.81 690.13,-1190.37 699.77,-1194.78 700.41,-1187.81"/>
+</g>
+<!-- module~m_vector_calculus&#45;&gt;module~m_base_backend -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge186" class="edge">
+<title>module~m_vector_calculus&#45;&gt;module~m_base_backend</title>
+<path fill="none" stroke="#ff00aa" stroke-dasharray="5,2" d="M1056.56,-1317.55C1049.97,-1321.1 1043.61,-1325.54 1038.66,-1331 1007.49,-1365.37 1026.49,-1389.19 1002.66,-1429 993.08,-1445.01 979.21,-1460.71 967.57,-1472.55"/>
+<polygon fill="#ff00aa" stroke="#ff00aa" points="965.32,-1469.86 960.66,-1479.38 970.23,-1474.84 965.32,-1469.86"/>
+</g>
+<!-- module~m_io_field_utils&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge191" class="edge">
+<title>module~m_io_field_utils&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1384.08,-2253C1299.26,-2237.81 1088.25,-2312.93 1002.66,-2323 935.58,-2330.89 918.36,-2327.82 850.89,-2331 808.12,-2333.02 700.07,-2329.3 658.36,-2339"/>
+</g>
+<!-- module~m_io_field_utils&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge194" class="edge">
+<title>module~m_io_field_utils&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1697.73,-2144.48C1684.86,-2121.24 1658.15,-2069.44 1647.24,-2022 1610.43,-1861.98 1677.45,-1434.25 1611.24,-1284 1544.54,-1132.64 904.35,-510.27 798.5,-579"/>
+</g>
+<!-- module~m_io_field_utils&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge192" class="edge">
+<title>module~m_io_field_utils&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1384.08,-2253C1369.82,-2250.08 897.69,-2096.76 886.89,-2087 857.97,-2060.85 880.6,-2032.25 850.89,-2007 832.53,-1991.39 817.53,-2007.8 798.5,-1993"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M796.5,-1993C771.09,-1973.72 687.46,-1967.06 658.36,-1954"/>
+</g>
+<!-- module~m_io_field_utils&#45;&gt;module~m_solver -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge196" class="edge">
+<title>module~m_io_field_utils&#45;&gt;module~m_solver</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1695.51,-2144.62C1682.16,-2126.19 1658.07,-2089.97 1647.24,-2055 1603.7,-1914.35 1586.64,-1440.3 1583.17,-1328.68"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1586.68,-1328.83 1582.88,-1318.94 1579.68,-1329.04 1586.68,-1328.83"/>
+</g>
+<!-- module~m_io_base -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node46" class="node">
+<title>module~m_io_base</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node46"><a xlink:href="../module/m_io_base.html" xlink:title="m_io_base">
+<polygon fill="#337ab7" stroke="#337ab7" points="1127.43,-1971.13 1059.66,-1971.13 1059.66,-1946.87 1127.43,-1946.87 1127.43,-1971.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1093.54" y="-1955.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_io_base</text>
+</a>
+</g>
+</g>
+<!-- module~m_io_field_utils&#45;&gt;module~m_io_base -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge193" class="edge">
+<title>module~m_io_field_utils&#45;&gt;module~m_io_base</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1686.15,-2169.45C1637.46,-2200.33 1502.56,-2276.31 1386.08,-2253"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1384.08,-2253C1291.97,-2235.39 1372.78,-2124.25 1308.45,-2056 1262.23,-2006.96 1186.55,-1980.82 1138.7,-1968.44"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1139.78,-1965.1 1129.23,-1966.09 1138.09,-1971.89 1139.78,-1965.1"/>
+</g>
+<!-- module~m_nvtx -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node47" class="node">
+<title>module~m_nvtx</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node47"><a xlink:href="../module/m_nvtx.html" xlink:title="m_nvtx">
+<polygon fill="#337ab7" stroke="#337ab7" points="1120.54,-2245.14 1066.54,-2245.14 1066.54,-2220.86 1120.54,-2220.86 1120.54,-2245.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1093.54" y="-2229.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_nvtx</text>
+</a>
+</g>
+</g>
+<!-- module~m_io_field_utils&#45;&gt;module~m_nvtx -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge195" class="edge">
+<title>module~m_io_field_utils&#45;&gt;module~m_nvtx</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1384.08,-2253C1294.81,-2236.23 1187.69,-2233.16 1132.13,-2232.81"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1132.28,-2229.31 1122.27,-2232.78 1132.26,-2236.31 1132.28,-2229.31"/>
+</g>
+<!-- module~m_io_session&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge198" class="edge">
+<title>module~m_io_session&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1377.12,-2011.39C1352.43,-2053.95 1264.39,-2194.78 1148.43,-2254 951.56,-2354.55 872.12,-2282.65 658.36,-2339"/>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M656.36,-2339C590.37,-2354.34 586.75,-2388.92 524.21,-2415"/>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M522.21,-2415C459.55,-2441.14 440.59,-2535.94 389.69,-2491"/>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M387.69,-2491C312.11,-2424.26 273.13,-1663.66 266.37,-1518.76"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="269.87,-1518.7 265.92,-1508.87 262.88,-1519.03 269.87,-1518.7"/>
+</g>
+<!-- module~m_io_session&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge202" class="edge">
+<title>module~m_io_session&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1373.99,-1986.41C1333.59,-1936.04 1185.78,-1751.6 1184.43,-1748 1153.25,-1664.78 1203.23,-1018.96 1148.43,-949 1037.11,-806.88 921.23,-875.06 744.12,-910 680.01,-922.65 653.51,-916.51 606.6,-962 576.56,-991.13 597.69,-1017.11 570.6,-1049 511.12,-1119.01 480.13,-1132.81 389.69,-1149"/>
+</g>
+<!-- module~m_io_session&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge199" class="edge">
+<title>module~m_io_session&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1245.44,-1919C1138.58,-1837.54 1080.06,-1954.37 945.77,-1959"/>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M943.77,-1959C876.25,-1953.84 865.77,-1920.9 798.5,-1913"/>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M796.5,-1913C732.9,-1905.53 716.79,-1980.23 658.36,-1954"/>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M656.36,-1954C596.87,-1927.3 554.13,-1858.77 535.16,-1823.19"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="538.44,-1821.91 530.74,-1814.63 532.22,-1825.12 538.44,-1821.91"/>
+</g>
+<!-- module~m_io_session&#45;&gt;module~m_base_backend -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge197" class="edge">
+<title>module~m_io_session&#45;&gt;module~m_base_backend</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1358.47,-1986.45C1330.08,-1972 1283.55,-1946.68 1247.44,-1919"/>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1245.44,-1919C1204.12,-1887.33 1201.5,-1868.19 1184.43,-1819 1162.56,-1755.98 1195.19,-1568.57 1148.43,-1521 1112.81,-1484.77 1053.72,-1480.29 1008.51,-1483.38"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="1008.23,-1479.89 998.56,-1484.22 1008.82,-1486.87 1008.23,-1479.89"/>
+</g>
+<!-- module~m_io_backend~2 -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node45" class="node">
+<title>module~m_io_backend~2</title>
+<g id="a_module~~m_memcheck_estimate~~UsesGraph_node45"><a xlink:href="../module/m_io_backend~2.html" xlink:title="m_io_backend">
+<polygon fill="#337ab7" stroke="#337ab7" points="1290.45,-2089.14 1202.43,-2089.14 1202.43,-2064.86 1290.45,-2064.86 1290.45,-2089.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1246.44" y="-2073.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_io_backend</text>
+</a>
+</g>
+</g>
+<!-- module~m_io_session&#45;&gt;module~m_io_backend~2 -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge200" class="edge">
+<title>module~m_io_session&#45;&gt;module~m_io_backend~2</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1362.13,-2011.53C1339.72,-2024.33 1304.7,-2044.31 1279.26,-2058.84"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="1277.6,-2055.75 1270.65,-2063.75 1281.07,-2061.83 1277.6,-2055.75"/>
+</g>
+<!-- module~m_io_session&#45;&gt;module~m_io_base -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge201" class="edge">
+<title>module~m_io_session&#45;&gt;module~m_io_base</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1245.44,-1919C1208.21,-1890.46 1152.34,-1918.8 1120.06,-1940.15"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="1118.35,-1937.08 1112.09,-1945.63 1122.31,-1942.85 1118.35,-1937.08"/>
+</g>
+<!-- module~m_io_backend~2&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge209" class="edge">
+<title>module~m_io_backend~2&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1092.54,-2079C1048.15,-2084.01 1044.51,-2108.35 1002.66,-2124 876.53,-2171.16 841.96,-2180.18 708.12,-2195 663.27,-2199.96 650.27,-2206.36 606.6,-2195 566.02,-2184.44 557.85,-2174.05 524.21,-2149"/>
+</g>
+<!-- module~m_io_backend~2&#45;&gt;module~m_logger -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge212" class="edge">
+<title>module~m_io_backend~2&#45;&gt;module~m_logger</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1238.27,-2064.42C1224.78,-2040.01 1195.95,-1984.12 1184.43,-1933 1143.2,-1750.09 1224.09,-1261.56 1148.43,-1090 1071.4,-915.33 919.81,-870.33 744.12,-945 641.85,-988.46 659.69,-1058.59 570.6,-1125 551.99,-1138.87 545.81,-1140.5 524.21,-1149"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M522.21,-1149C464.89,-1162.52 447.67,-1138.62 389.69,-1149"/>
+</g>
+<!-- module~m_io_backend~2&#45;&gt;cudafor -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge204" class="edge">
+<title>module~m_io_backend~2&#45;&gt;cudafor</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1239.32,-2089.26C1204.42,-2159.1 1031.15,-2505.22 1002.66,-2550 943.53,-2642.96 943.67,-2686.59 850.89,-2746 758.62,-2805.08 711.58,-2810.34 606.6,-2779 584.21,-2772.32 562.25,-2757.38 546.64,-2744.91"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="548.89,-2742.23 538.96,-2738.53 544.41,-2747.61 548.89,-2742.23"/>
+</g>
+<!-- module~m_io_backend~2&#45;&gt;iso_c_binding -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge205" class="edge">
+<title>module~m_io_backend~2&#45;&gt;iso_c_binding</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1231.39,-2089.39C1190.59,-2124.11 1067.24,-2220.11 945.77,-2225"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M943.77,-2225C756.92,-2236.98 711.45,-2262.92 524.21,-2263"/>
+</g>
+<!-- module~m_io_backend~2&#45;&gt;iso_fortran_env -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge206" class="edge">
+<title>module~m_io_backend~2&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1238.24,-2064.42C1224.7,-2040.02 1195.8,-1984.15 1184.43,-1933 1136.96,-1719.4 1218.37,-1156.33 1148.43,-949 1075.08,-731.55 1047.68,-645.06 850.89,-527 776.94,-482.64 744.59,-503 658.36,-503 658.36,-503 658.36,-503 387.69,-503 287.01,-503 211.37,-415.73 161.16,-503"/>
+</g>
+<!-- module~m_io_backend~2&#45;&gt;m_mpi -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge207" class="edge">
+<title>module~m_io_backend~2&#45;&gt;m_mpi</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1242.81,-2089.58C1228.68,-2154.72 1156.64,-2457.89 1002.66,-2649 946.02,-2719.3 931.58,-2743.51 850.89,-2784 663.84,-2877.86 591.73,-2824.4 389.69,-2879"/>
+</g>
+<!-- module~m_io_backend~2&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge210" class="edge">
+<title>module~m_io_backend~2&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1202.04,-2075.3C1171.81,-2074.68 1130.6,-2074.93 1094.54,-2079"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1092.54,-2079C1024.88,-2086.64 1003.97,-2070.37 945.77,-2035"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M943.77,-2035C911.82,-2015.57 911.87,-2000.83 886.89,-1973 870.69,-1954.95 870.92,-1945.67 850.89,-1932 830.44,-1918.03 823.1,-1915.89 798.5,-1913"/>
+</g>
+<!-- module~m_io_backend~2&#45;&gt;module~m_base_backend -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge208" class="edge">
+<title>module~m_io_backend~2&#45;&gt;module~m_base_backend</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1239.04,-2064.53C1201.27,-1990.91 1007.31,-1612.92 957.46,-1515.78"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="960.61,-1514.24 952.93,-1506.95 954.38,-1517.44 960.61,-1514.24"/>
+</g>
+<!-- module~m_io_backend~2&#45;&gt;module~m_io_base -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge211" class="edge">
+<title>module~m_io_backend~2&#45;&gt;module~m_io_base</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1209.36,-2064.4C1200.84,-2060.69 1192.03,-2056.2 1184.43,-2051 1168.82,-2040.32 1134.53,-2003.51 1113.1,-1979.81"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1115.88,-1977.67 1106.59,-1972.58 1110.68,-1982.35 1115.88,-1977.67"/>
+</g>
+<!-- module~m_io_backend~2&#45;&gt;module~m_nvtx -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge213" class="edge">
+<title>module~m_io_backend~2&#45;&gt;module~m_nvtx</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1238.97,-2089.29C1225.26,-2114.33 1191.01,-2171.88 1148.43,-2207 1143.25,-2211.28 1137.24,-2215.05 1131.16,-2218.31"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1129.79,-2215.08 1122.34,-2222.62 1132.86,-2221.37 1129.79,-2215.08"/>
+</g>
+<!-- adios2 -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_node48" class="node">
+<title>adios2</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="1120.54,-2051.14 1066.54,-2051.14 1066.54,-2026.87 1120.54,-2026.87 1120.54,-2051.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1093.54" y="-2035.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">adios2</text>
+</g>
+<!-- module~m_io_backend~2&#45;&gt;adios2 -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge203" class="edge">
+<title>module~m_io_backend~2&#45;&gt;adios2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1202.2,-2066.11C1179.91,-2060.5 1152.99,-2053.72 1131.65,-2048.35"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1132.77,-2045.02 1122.21,-2045.97 1131.06,-2051.8 1132.77,-2045.02"/>
+</g>
+<!-- module~m_io_base&#45;&gt;module~m_common -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge215" class="edge">
+<title>module~m_io_base&#45;&gt;module~m_common</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M1059.3,-1970.05C1051.73,-1973.83 1044.27,-1978.73 1038.66,-1985 1006.59,-2020.82 1037.21,-2053.57 1002.66,-2087 934.51,-2152.94 887.58,-2116.46 798.5,-2149"/>
+</g>
+<!-- module~m_io_base&#45;&gt;module~m_field -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge216" class="edge">
+<title>module~m_io_base&#45;&gt;module~m_field</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M1059.31,-1958.35C1029.55,-1957.92 984.74,-1957.66 945.77,-1959"/>
+</g>
+<!-- module~m_io_base&#45;&gt;module~m_base_backend -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge214" class="edge">
+<title>module~m_io_base&#45;&gt;module~m_base_backend</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M1059.41,-1949.31C1051.46,-1945.46 1043.79,-1940.18 1038.66,-1933 999.63,-1878.37 1019.45,-1698.01 1002.66,-1633 991.53,-1589.91 970.18,-1542.46 957.03,-1515.34"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="960.34,-1514.14 952.78,-1506.71 954.06,-1517.23 960.34,-1514.14"/>
+</g>
+<!-- module~m_nvtx&#45;&gt;iso_c_binding -->
+<g id="module~~m_memcheck_estimate~~UsesGraph_edge217" class="edge">
+<title>module~m_nvtx&#45;&gt;iso_c_binding</title>
+<path fill="none" stroke="#0000ff" stroke-dasharray="5,2" d="M1066.31,-2230.07C1036.95,-2227.14 987.97,-2223.3 945.77,-2225"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panmodulem_memcheck_estimateUsesGraph = svgPanZoom('#modulem_memcheck_estimateUsesGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="511pt" height="32pt"
+ viewBox="0.00 0.00 511.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 506.88,-28.27 506.88,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="144.13,-24.27 71.87,-24.27 71.87,0 144.13,0 144.13,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="231.63,-24.27 162.37,-24.27 162.37,0 231.63,0 231.63,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="197" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="306.26,-24.27 249.74,-24.27 249.74,0 306.26,0 306.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="278" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="381.26,-24.27 324.74,-24.27 324.74,0 381.26,0 381.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="502.88,-24.27 399.12,-24.27 399.12,0 502.88,0 502.88,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="451" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to 
+modules which it uses.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: module~~m_memcheck_estimate~~UsedByGraph Pages: 1 -->
+<svg id="modulem_memcheck_estimateUsedByGraph" width="599pt" height="74pt"
+ viewBox="0.00 0.00 599.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~m_memcheck_estimate~~UsedByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.58)">
+<title>module~~m_memcheck_estimate~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.58 594.58,-69.58 594.58,4 -4,4"/>
+<!-- module~m_memcheck_estimate -->
+<g id="module~~m_memcheck_estimate~~UsedByGraph_node1" class="node">
+<title>module~m_memcheck_estimate</title>
+<polygon fill="none" stroke="black" points="138.27,-57.66 0,-57.66 0,-33.39 138.27,-33.39 138.27,-57.66"/>
+<text xml:space="preserve" text-anchor="middle" x="69.14" y="-41.92" font-family="Helvetica,sans-Serif" font-size="10.50">m_memcheck_estimate</text>
+</g>
+<!-- module~m_memcheck_build -->
+<g id="module~~m_memcheck_estimate~~UsedByGraph_node2" class="node">
+<title>module~m_memcheck_build</title>
+<g id="a_module~~m_memcheck_estimate~~UsedByGraph_node2"><a xlink:href="../module/m_memcheck_build.html" xlink:title="m_memcheck_build">
+<polygon fill="#337ab7" stroke="#337ab7" points="452.31,-37.66 334.29,-37.66 334.29,-13.39 452.31,-13.39 452.31,-37.66"/>
+<text xml:space="preserve" text-anchor="middle" x="393.3" y="-21.92" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_memcheck_build</text>
+</a>
+</g>
+</g>
+<!-- module~m_memcheck_build&#45;&gt;module~m_memcheck_estimate -->
+<g id="module~~m_memcheck_estimate~~UsedByGraph_edge1" class="edge">
+<title>module~m_memcheck_build&#45;&gt;module~m_memcheck_estimate</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M362.01,-38.11C331.19,-49.77 281.75,-65.35 237.28,-65.52"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M235.28,-65.52C207.36,-65.63 176.97,-62.8 149.96,-59.24"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="150.49,-55.78 140.11,-57.89 149.54,-62.72 150.49,-55.78"/>
+</g>
+<!-- module~m_memcheck_report -->
+<g id="module~~m_memcheck_estimate~~UsedByGraph_node3" class="node">
+<title>module~m_memcheck_report</title>
+<g id="a_module~~m_memcheck_estimate~~UsedByGraph_node3"><a xlink:href="../module/m_memcheck_report.html" xlink:title="m_memcheck_report">
+<polygon fill="#337ab7" stroke="#337ab7" points="298.29,-37.66 174.27,-37.66 174.27,-13.39 298.29,-13.39 298.29,-37.66"/>
+<text xml:space="preserve" text-anchor="middle" x="236.28" y="-21.92" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">m_memcheck_report</text>
+</a>
+</g>
+</g>
+<!-- module~m_memcheck_build&#45;&gt;module~m_memcheck_report -->
+<g id="module~~m_memcheck_estimate~~UsedByGraph_edge5" class="edge">
+<title>module~m_memcheck_build&#45;&gt;module~m_memcheck_report</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M334.14,-25.52C326.25,-25.52 318.08,-25.52 309.99,-25.52"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="310.13,-22.02 300.13,-25.52 310.13,-29.02 310.13,-22.02"/>
+</g>
+<!-- module~m_memcheck_report&#45;&gt;module~m_memcheck_estimate -->
+<g id="module~~m_memcheck_estimate~~UsedByGraph_edge2" class="edge">
+<title>module~m_memcheck_report&#45;&gt;module~m_memcheck_estimate</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M173.79,-32.97C165.99,-33.91 157.94,-34.89 149.91,-35.86"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="149.63,-32.37 140.12,-37.05 150.47,-39.32 149.63,-32.37"/>
+</g>
+<!-- program~x3d2_memcheck -->
+<g id="module~~m_memcheck_estimate~~UsedByGraph_node4" class="node">
+<title>program~x3d2_memcheck</title>
+<g id="a_module~~m_memcheck_estimate~~UsedByGraph_node4"><a xlink:href="../program/x3d2_memcheck.html" xlink:title="x3d2_memcheck">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="590.58,-37.66 488.31,-37.66 488.31,-13.39 590.58,-13.39 590.58,-37.66"/>
+<text xml:space="preserve" text-anchor="middle" x="539.44" y="-21.92" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">x3d2_memcheck</text>
+</a>
+</g>
+</g>
+<!-- program~x3d2_memcheck&#45;&gt;module~m_memcheck_estimate -->
+<g id="module~~m_memcheck_estimate~~UsedByGraph_edge3" class="edge">
+<title>program~x3d2_memcheck&#45;&gt;module~m_memcheck_estimate</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M492.22,-38.15C479.38,-41.29 465.37,-44.37 452.31,-46.52 357.65,-62.15 333.22,-65.16 237.28,-65.52"/>
+</g>
+<!-- program~x3d2_memcheck&#45;&gt;module~m_memcheck_build -->
+<g id="module~~m_memcheck_estimate~~UsedByGraph_edge4" class="edge">
+<title>program~x3d2_memcheck&#45;&gt;module~m_memcheck_build</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M488.03,-25.52C480.19,-25.52 471.98,-25.52 463.81,-25.52"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="463.85,-22.02 453.85,-25.52 463.85,-29.02 463.85,-22.02"/>
+</g>
+<!-- program~x3d2_memcheck&#45;&gt;module~m_memcheck_report -->
+<g id="module~~m_memcheck_estimate~~UsedByGraph_edge6" class="edge">
+<title>program~x3d2_memcheck&#45;&gt;module~m_memcheck_report</title>
+<path fill="none" stroke="#00ff00" stroke-dasharray="5,2" d="M495.44,-12.9C481.78,-9.47 466.52,-6.23 452.31,-4.52 400.23,1.73 386.45,1.06 334.29,-4.52 322.09,-5.83 309.17,-8.03 296.88,-10.53"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="296.33,-7.07 287.28,-12.58 297.79,-13.92 296.33,-7.07"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="511pt" height="32pt"
+ viewBox="0.00 0.00 511.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 506.88,-28.27 506.88,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="144.13,-24.27 71.87,-24.27 71.87,0 144.13,0 144.13,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="231.63,-24.27 162.37,-24.27 162.37,0 231.63,0 231.63,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="197" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="306.26,-24.27 249.74,-24.27 249.74,0 306.26,0 306.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="278" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="381.26,-24.27 324.74,-24.27 324.74,0 381.26,0 381.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="502.88,-24.27 399.12,-24.27 399.12,0 502.88,0 502.88,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="451" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to 
+modules which it uses.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n_halo~15"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>n_halo</strong></td>
+<td> =</td>
+                <td>4</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis_measured"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>basis_measured</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                <p>How the overhead of an estimate was obtained: from the num_gpus=1 probe or
+measurement, that scaled to num_gpus&gt;1, from the formula alone, or from
+the formula with the heap predicted by the plan query (the full-grid
+probe did not fit).</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis_extrapolated"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>basis_extrapolated</strong></td>
+<td> =</td>
+                <td>2</td>
+            <td>
+                <p>How the overhead of an estimate was obtained: from the num_gpus=1 probe or
+measurement, that scaled to num_gpus&gt;1, from the formula alone, or from
+the formula with the heap predicted by the plan query (the full-grid
+probe did not fit).</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis_formula"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>basis_formula</strong></td>
+<td> =</td>
+                <td>3</td>
+            <td>
+                <p>How the overhead of an estimate was obtained: from the num_gpus=1 probe or
+measurement, that scaled to num_gpus&gt;1, from the formula alone, or from
+the formula with the heap predicted by the plan query (the full-grid
+probe did not fit).</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis_predicted"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>basis_predicted</strong></td>
+<td> =</td>
+                <td>4</td>
+            <td>
+                <p>How the overhead of an estimate was obtained: from the num_gpus=1 probe or
+measurement, that scaled to num_gpus&gt;1, from the formula alone, or from
+the formula with the heap predicted by the plan query (the full-grid
+probe did not fit).</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis_name"></span>
+              character(len=12),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>basis_name</strong>(4)</td>
+<td> =</td>
+                <td>[character(len=12)::&#39;measured&#39;, &#39;extrapolated&#39;, &#39;formula-only&#39;, &#39;predicted&#39;]</td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+
+
+
+        <section>
+          <h2>Functions</h2>
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-to_gib"></span> <h3>public pure function <a href='../proc/to_gib.html'>to_gib</a>(n_bytes) result(gib)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Bytes to GiB, the one conversion every printed figure goes through.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n_bytes"></span>
+              integer(kind=i8),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n_bytes</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>real(kind=dp)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-classify"></span> <h3>public pure function <a href='../proc/classify.html'>classify</a>(per_gpu_gib, total_gib) result(verdict)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>The FITS, BORDERLINE or DOES_NOT_FIT verdict of every estimate.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-per_gpu_gib~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>per_gpu_gib</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-total_gib~2"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>total_gib</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>character(len=12)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-num_gpus_unsupported_reason"></span> <h3>public  function <a href='../proc/num_gpus_unsupported_reason.html'>num_gpus_unsupported_reason</a>(ctx, num_gpus) result(reason)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>The reason GPU count num_gpus is not a supported decomposition, blank
+when it is.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ctx~18"></span>
+              type(<a href='../type/memcheck_ctx_t.html'>memcheck_ctx_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ctx</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-num_gpus~6"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>num_gpus</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>character(len=96)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-requested_unsupported_reason"></span> <h3>public  function <a href='../proc/requested_unsupported_reason.html'>requested_unsupported_reason</a>(ctx) result(reason)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>The reason the nproc_dir of the input file is not supported, blank
+when it is. The CUDA backend only supports nproc_dir = [1,1,num_gpus].</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ctx~19"></span>
+              type(<a href='../type/memcheck_ctx_t.html'>memcheck_ctx_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ctx</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>character(len=96)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-fields_plus_halo_bytes_n"></span> <h3>public  function <a href='../proc/fields_plus_halo_bytes_n.html'>fields_plus_halo_bytes_n</a>(ctx, num_gpus, npeak) result(nbytes8)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>The fields and halo term at num_gpus GPUs for npeak fields.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ctx~20"></span>
+              type(<a href='../type/memcheck_ctx_t.html'>memcheck_ctx_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ctx</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-num_gpus~7"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>num_gpus</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-npeak~2"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>npeak</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>integer(kind=i8)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-spectral_plus_mirror_bytes"></span> <h3>public  function <a href='../proc/spectral_plus_mirror_bytes.html'>spectral_plus_mirror_bytes</a>(ctx, num_gpus) result(nbytes8)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>The spectral slab plus the BC specific extra terms: the mirror buffers
+of 100 and of unstretched 010 at num_gpus&gt;1, the second array and the
+transposed workspace of 110, and the Poisson coefficient matrices of
+010 with y stretching.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ctx~23"></span>
+              type(<a href='../type/memcheck_ctx_t.html'>memcheck_ctx_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ctx</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-num_gpus~10"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>num_gpus</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>integer(kind=i8)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+
+        <section>
+          <h2>Subroutines</h2>
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-prepare_probe"></span> <h3>public  subroutine <a href='../proc/prepare_probe.html'>prepare_probe</a>(ctx)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Decides the FFT probe once per run and runs it. The small-grid probe
+gives the context and the heap. The full-grid probe follows when the
+mode allows and the card has room for the memory the plans need. The
+decision is in ctx%probe_plan and ctx%probe_reason (see ensure_probe
+in the device).</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ctx~24"></span>
+              type(<a href='../type/memcheck_ctx_t.html'>memcheck_ctx_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ctx</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-estimate_for_num_gpus"></span> <h3>public  subroutine <a href='../proc/estimate_for_num_gpus.html'>estimate_for_num_gpus</a>(ctx, num_gpus, per_gpu_gib, basis, verdict, workspace_gib, overhead_gib, io_gib, used_gib, npeak)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>The per-GPU estimate at num_gpus GPUs. The formula floor stands unless
+the full-grid probe gave a result and the floor is not over the limit.
+workspace_gib, overhead_gib and io_gib (optional) split the result.
+used_gib and npeak (optional) are the num_gpus=1 measurement of the real
+build and its peak_fields: the estimate is then that measurement
+scaled to num_gpus, and workspace_gib holds the fields and halo alone.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ctx~25"></span>
+              type(<a href='../type/memcheck_ctx_t.html'>memcheck_ctx_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ctx</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-num_gpus~11"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>num_gpus</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-per_gpu_gib~5"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>per_gpu_gib</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~5"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-verdict~5"></span>
+              character(len=12),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>verdict</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-workspace_gib~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>workspace_gib</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-overhead_gib~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>overhead_gib</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-io_gib~2"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>io_gib</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-used_gib~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>used_gib</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-npeak~3"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>npeak</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              x3d2
+ was developed by Xcompact3d Team<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

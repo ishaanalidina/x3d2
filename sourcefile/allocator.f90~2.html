@@ -1,0 +1,2148 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="x3d2 is the current codename for what is to become Xcompact3d version 2.0.">
+    <meta name="author" content="Xcompact3d Team" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>allocator.f90 &ndash; x3d2</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">x3d2 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/namelists.html">Namelists</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>allocator.f90
+      <small>Source File</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.5% of total for source files.">128 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/allocator.f90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+            <li class="breadcrumb-item active" aria-current="page">allocator.f90</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+        <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#mods-0"
+         aria-expanded="false" aria-controls="mods-0">
+         <h4 class="card-header bg-primary text-white">Modules</h4>
+      </a>
+      <div id="mods-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/m_allocator.html">m_allocator</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../sourcefile/allocator.f90~2.html#src">allocator.f90</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    <div class="col-md-9" id='text'>
+      
+      <br>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">This file depends on</h3>
+          </div>
+          <div class="card-body">
+            <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: sourcefile~~allocator.f90~2~~EfferentGraph Pages: 1 -->
+<svg id="sourcefileallocatorf902EfferentGraph" width="392pt" height="52pt"
+ viewBox="0.00 0.00 392.00 52.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sourcefile~~allocator.f90~2~~EfferentGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 48.27)">
+<title>sourcefile~~allocator.f90~2~~EfferentGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-48.27 388.33,-48.27 388.33,4 -4,4"/>
+<!-- sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~EfferentGraph_node1" class="node">
+<title>sourcefile~allocator.f90~2</title>
+<polygon fill="none" stroke="black" points="384.33,-44.27 306.81,-44.27 306.81,-20 384.33,-20 384.33,-44.27"/>
+<text xml:space="preserve" text-anchor="middle" x="345.57" y="-28.53" font-family="Helvetica,sans-Serif" font-size="10.50">allocator.f90</text>
+</g>
+<!-- sourcefile~common.f90 -->
+<g id="sourcefile~~allocator.f90~2~~EfferentGraph_node2" class="node">
+<title>sourcefile~common.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~EfferentGraph_node2"><a xlink:href="../sourcefile/common.f90.html" xlink:title="common.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="179.79,-44.27 100.77,-44.27 100.77,-20 179.79,-20 179.79,-44.27"/>
+<text xml:space="preserve" text-anchor="middle" x="140.28" y="-28.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">common.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~allocator.f90~2&#45;&gt;sourcefile~common.f90 -->
+<g id="sourcefile~~allocator.f90~2~~EfferentGraph_edge1" class="edge">
+<title>sourcefile~allocator.f90~2&#45;&gt;sourcefile~common.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M306.67,-32.75C295.15,-32.91 282.46,-33.06 270.81,-33.13 246.36,-33.3 240.24,-33.3 215.79,-33.13 207.88,-33.08 199.49,-33 191.31,-32.9"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="191.51,-29.4 181.46,-32.77 191.42,-36.4 191.51,-29.4"/>
+</g>
+<!-- sourcefile~field.f90 -->
+<g id="sourcefile~~allocator.f90~2~~EfferentGraph_node3" class="node">
+<title>sourcefile~field.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~EfferentGraph_node3"><a xlink:href="../sourcefile/field.f90.html" xlink:title="field.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="270.81,-24.27 215.79,-24.27 215.79,0 270.81,0 270.81,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="243.3" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">field.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~allocator.f90~2&#45;&gt;sourcefile~field.f90 -->
+<g id="sourcefile~~allocator.f90~2~~EfferentGraph_edge2" class="edge">
+<title>sourcefile~allocator.f90~2&#45;&gt;sourcefile~field.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M306.38,-24.52C298.49,-22.94 290.19,-21.29 282.32,-19.72"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="283.15,-16.32 272.66,-17.79 281.78,-23.18 283.15,-16.32"/>
+</g>
+<!-- sourcefile~logger.f90 -->
+<g id="sourcefile~~allocator.f90~2~~EfferentGraph_node4" class="node">
+<title>sourcefile~logger.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~EfferentGraph_node4"><a xlink:href="../sourcefile/logger.f90.html" xlink:title="logger.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="64.77,-44.27 0,-44.27 0,-20 64.77,-20 64.77,-44.27"/>
+<text xml:space="preserve" text-anchor="middle" x="32.38" y="-28.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">logger.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~common.f90&#45;&gt;sourcefile~logger.f90 -->
+<g id="sourcefile~~allocator.f90~2~~EfferentGraph_edge3" class="edge">
+<title>sourcefile~common.f90&#45;&gt;sourcefile~logger.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M100.45,-32.13C92.68,-32.13 84.47,-32.13 76.56,-32.13"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="76.78,-28.64 66.78,-32.14 76.78,-35.64 76.78,-28.64"/>
+</g>
+<!-- sourcefile~field.f90&#45;&gt;sourcefile~common.f90 -->
+<g id="sourcefile~~allocator.f90~2~~EfferentGraph_edge4" class="edge">
+<title>sourcefile~field.f90&#45;&gt;sourcefile~common.f90</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M215.49,-17.44C208.02,-18.92 199.65,-20.58 191.3,-22.23"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="190.62,-18.8 181.49,-24.17 191.98,-25.67 190.62,-18.8"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#EfferentGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="EfferentGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="200pt" height="32pt"
+ viewBox="0.00 0.00 200.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 195.52,-28.27 195.52,4 -4,4"/>
+<!-- Source File -->
+<g id="node1" class="node">
+<title>Source File</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Source File</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="191.52,-24.27 87.75,-24.27 87.75,0 191.52,0 191.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="139.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a file to a file which it depends on. A file
+is dependent upon another if the latter must be compiled before the former
+can be.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Files dependent on this one</h3>
+          </div>
+          <div class="card-body">
+            <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: sourcefile~~allocator.f90~2~~AfferentGraph Pages: 1 -->
+<svg id="sourcefileallocatorf902AfferentGraph" width="641pt" height="463pt"
+ viewBox="0.00 0.00 641.00 463.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph" class="graph" transform="scale(0.279322 0.279322) rotate(0) translate(4 1654.75)">
+<title>sourcefile~~allocator.f90~2~~AfferentGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-1654.75 2290.84,-1654.75 2290.84,4 -4,4"/>
+<!-- sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node1" class="node">
+<title>sourcefile~allocator.f90~2</title>
+<polygon fill="none" stroke="black" points="77.52,-1398.23 0,-1398.23 0,-1373.96 77.52,-1373.96 77.52,-1398.23"/>
+<text xml:space="preserve" text-anchor="middle" x="38.76" y="-1382.49" font-family="Helvetica,sans-Serif" font-size="10.50">allocator.f90</text>
+</g>
+<!-- sourcefile~abl.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node2" class="node">
+<title>sourcefile~abl.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node2"><a xlink:href="../sourcefile/abl.f90.html" xlink:title="abl.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1672.98,-1077.23 1618.98,-1077.23 1618.98,-1052.96 1672.98,-1052.96 1672.98,-1077.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1645.98" y="-1061.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">abl.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~abl.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge1" class="edge">
+<title>sourcefile~abl.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1177.29,-1474.09C1080.71,-1473.92 870.36,-1621.29 775.62,-1640.09 722.54,-1650.63 705.28,-1656.93 653.85,-1640.09 605.99,-1624.43 612.57,-1568.03 562.46,-1573.09"/>
+</g>
+<!-- sourcefile~abl.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node3" class="node">
+<title>sourcefile~abl.f90~2</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node3"><a xlink:href="../sourcefile/abl.f90~2.html" xlink:title="abl.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="450.19,-1220.23 396.19,-1220.23 396.19,-1195.96 450.19,-1195.96 450.19,-1220.23"/>
+<text xml:space="preserve" text-anchor="middle" x="423.19" y="-1204.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">abl.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~abl.f90&#45;&gt;sourcefile~abl.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge29" class="edge">
+<title>sourcefile~abl.f90&#45;&gt;sourcefile~abl.f90~2</title>
+<path fill="none" stroke="#ff3a00" stroke-dasharray="5,2" d="M713.73,-1474.09C662.4,-1459.47 542.53,-1393.12 505.08,-1355.09 469.01,-1318.47 444.24,-1262.49 432.32,-1231.24"/>
+<polygon fill="#ff3a00" stroke="#ff3a00" points="435.65,-1230.16 428.91,-1221.99 429.09,-1232.58 435.65,-1230.16"/>
+</g>
+<!-- sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node8" class="node">
+<title>sourcefile~backend.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node8"><a xlink:href="../sourcefile/backend.f90.html" xlink:title="backend.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="191.04,-602.23 113.52,-602.23 113.52,-577.96 191.04,-577.96 191.04,-602.23"/>
+<text xml:space="preserve" text-anchor="middle" x="152.28" y="-586.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">backend.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~abl.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge36" class="edge">
+<title>sourcefile~abl.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M865.13,-1474.09C801.38,-1455.53 779.05,-1494.09 715.73,-1474.09"/>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M713.73,-1474.09C648.97,-1453.63 665.35,-1403.64 617.85,-1355.09 572.02,-1308.25 545.49,-1311.68 505.08,-1260.09 482.77,-1231.61 498.78,-1207.75 469.08,-1187.09 435.35,-1163.63 315.39,-1195.94 285.17,-1168.09"/>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M283.17,-1168.09C261.54,-1147.12 242.93,-1155.69 227.04,-1130.09 172.09,-1041.61 157.1,-705.98 153.98,-613.7"/>
+<polygon fill="#9cff00" stroke="#9cff00" points="157.49,-613.74 153.67,-603.85 150.49,-613.96 157.49,-613.74"/>
+</g>
+<!-- sourcefile~base_case.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node12" class="node">
+<title>sourcefile~base_case.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node12"><a xlink:href="../sourcefile/base_case.f90.html" xlink:title="base_case.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1523.59,-521.23 1436.32,-521.23 1436.32,-496.96 1523.59,-496.96 1523.59,-521.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1479.96" y="-505.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">base_case.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~abl.f90&#45;&gt;sourcefile~base_case.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge69" class="edge">
+<title>sourcefile~abl.f90&#45;&gt;sourcefile~base_case.f90</title>
+<path fill="none" stroke="#00ff4e" stroke-dasharray="5,2" d="M1622.6,-1052.58C1607.82,-1043.01 1589.53,-1028.36 1580.22,-1010.09 1532.17,-915.77 1606.44,-620.74 1544.22,-535.09 1541.35,-531.15 1537.78,-527.8 1533.8,-524.96"/>
+<polygon fill="#00ff4e" stroke="#00ff4e" points="1535.62,-521.97 1525.22,-519.97 1532.1,-528.02 1535.62,-521.97"/>
+</g>
+<!-- sourcefile~turbine_model.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node25" class="node">
+<title>sourcefile~turbine_model.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node25"><a xlink:href="../sourcefile/turbine_model.f90.html" xlink:title="turbine_model.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="920.64,-1178.23 811.62,-1178.23 811.62,-1153.96 920.64,-1153.96 920.64,-1178.23"/>
+<text xml:space="preserve" text-anchor="middle" x="866.13" y="-1162.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">turbine_model.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~abl.f90&#45;&gt;sourcefile~turbine_model.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge111" class="edge">
+<title>sourcefile~abl.f90&#45;&gt;sourcefile~turbine_model.f90</title>
+<path fill="none" stroke="#ff00b0" stroke-dasharray="5,2" d="M1642.73,-1077.61C1635.34,-1115.43 1608.5,-1230.06 1544.22,-1297.09 1481.84,-1362.14 1269.37,-1477.09 1179.29,-1474.09"/>
+<path fill="none" stroke="#ff00b0" stroke-dasharray="5,2" d="M1177.29,-1474.09C1108.66,-1473.33 1120.06,-1232.01 1070.91,-1184.09 1052.05,-1165.7 1039.69,-1173.64 1014.77,-1165.09"/>
+</g>
+<!-- sourcefile~diagnostics.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node30" class="node">
+<title>sourcefile~diagnostics.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node30"><a xlink:href="../sourcefile/diagnostics.f90.html" xlink:title="diagnostics.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="469.08,-1102.23 377.31,-1102.23 377.31,-1077.96 469.08,-1077.96 469.08,-1102.23"/>
+<text xml:space="preserve" text-anchor="middle" x="423.19" y="-1086.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">diagnostics.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~abl.f90&#45;&gt;sourcefile~diagnostics.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge121" class="edge">
+<title>sourcefile~abl.f90&#45;&gt;sourcefile~diagnostics.f90</title>
+<path fill="none" stroke="#ff8500" stroke-dasharray="5,2" d="M1177.29,-1474.09C1039.45,-1472.56 1001.1,-1506.57 867.13,-1474.09"/>
+<path fill="none" stroke="#ff8500" stroke-dasharray="5,2" d="M865.13,-1474.09C795.07,-1454.55 831.1,-1384.13 775.62,-1337.09 675.43,-1252.14 602.4,-1306.31 505.08,-1218.09 480.9,-1196.17 486.47,-1181.71 469.08,-1154.09 459.95,-1139.59 448.91,-1123.83 440.06,-1111.57"/>
+<polygon fill="#ff8500" stroke="#ff8500" points="443.12,-1109.83 434.41,-1103.81 437.47,-1113.96 443.12,-1109.83"/>
+</g>
+<!-- sourcefile~inflow_planes.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node32" class="node">
+<title>sourcefile~inflow_planes.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node32"><a xlink:href="../sourcefile/inflow_planes.f90.html" xlink:title="inflow_planes.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="766.62,-1062.23 662.85,-1062.23 662.85,-1037.96 766.62,-1037.96 766.62,-1062.23"/>
+<text xml:space="preserve" text-anchor="middle" x="714.73" y="-1046.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">inflow_planes.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~abl.f90&#45;&gt;sourcefile~inflow_planes.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge125" class="edge">
+<title>sourcefile~abl.f90&#45;&gt;sourcefile~inflow_planes.f90</title>
+<path fill="none" stroke="#f3ff00" stroke-dasharray="5,2" d="M1618.79,-1061.99C1565.3,-1055.92 1439.61,-1043.09 1333.69,-1043.09 1333.69,-1043.09 1333.69,-1043.09 1177.29,-1043.09 1034.64,-1043.09 867.21,-1046.48 778.43,-1048.54"/>
+<polygon fill="#f3ff00" stroke="#f3ff00" points="778.39,-1045.04 768.47,-1048.77 778.55,-1052.04 778.39,-1045.04"/>
+</g>
+<!-- sourcefile~turbine_setup.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node49" class="node">
+<title>sourcefile~turbine_setup.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node49"><a xlink:href="../sourcefile/turbine_setup.f90.html" xlink:title="turbine_setup.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1532.22,-1095.23 1427.7,-1095.23 1427.7,-1070.96 1532.22,-1070.96 1532.22,-1095.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1479.96" y="-1079.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">turbine_setup.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~abl.f90&#45;&gt;sourcefile~turbine_setup.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge166" class="edge">
+<title>sourcefile~abl.f90&#45;&gt;sourcefile~turbine_setup.f90</title>
+<path fill="none" stroke="#ff0085" stroke-dasharray="5,2" d="M1618.63,-1067.98C1598.43,-1070.2 1569.71,-1073.35 1543.73,-1076.2"/>
+<polygon fill="#ff0085" stroke="#ff0085" points="1543.47,-1072.71 1533.91,-1077.28 1544.23,-1079.67 1543.47,-1072.71"/>
+</g>
+<!-- sourcefile~abl.f90~2&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge2" class="edge">
+<title>sourcefile~abl.f90~2&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M419.13,-1220.37C411.45,-1248.34 388.49,-1316.7 341.31,-1347.09 270.7,-1392.58 234.36,-1344.14 153.28,-1366.09"/>
+</g>
+<!-- sourcefile~abl.f90~2&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge37" class="edge">
+<title>sourcefile~abl.f90~2&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M395.71,-1203.26C360.63,-1196.39 301.3,-1182.96 285.17,-1168.09"/>
+</g>
+<!-- sourcefile~les.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node39" class="node">
+<title>sourcefile~les.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node39"><a xlink:href="../sourcefile/les.f90.html" xlink:title="les.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="311.17,-1121.23 257.17,-1121.23 257.17,-1096.96 311.17,-1096.96 311.17,-1121.23"/>
+<text xml:space="preserve" text-anchor="middle" x="284.17" y="-1105.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">les.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~abl.f90~2&#45;&gt;sourcefile~les.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge148" class="edge">
+<title>sourcefile~abl.f90~2&#45;&gt;sourcefile~les.f90</title>
+<path fill="none" stroke="#00ffdd" stroke-dasharray="5,2" d="M404.84,-1195.55C381.26,-1178.52 338.91,-1147.92 311.43,-1128.06"/>
+<polygon fill="#00ffdd" stroke="#00ffdd" points="313.77,-1125.43 303.61,-1122.41 309.67,-1131.11 313.77,-1125.43"/>
+</g>
+<!-- sourcefile~adm.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node4" class="node">
+<title>sourcefile~adm.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node4"><a xlink:href="../sourcefile/adm.f90.html" xlink:title="adm.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1041.66,-1095.23 985.89,-1095.23 985.89,-1070.96 1041.66,-1070.96 1041.66,-1095.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1013.77" y="-1079.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">adm.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~adm.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge3" class="edge">
+<title>sourcefile~adm.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M985.49,-1088.54C975.43,-1091.68 964.56,-1096.57 956.64,-1104.09 927.49,-1131.79 940.9,-1152.36 920.64,-1187.09 866.76,-1279.46 862.93,-1317.34 775.62,-1379.09 752.82,-1395.22 737.95,-1381.17 715.73,-1398.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M713.73,-1398.09C692.59,-1416.76 675.78,-1401.35 653.85,-1419.09 629.97,-1438.41 641.8,-1458.86 617.85,-1478.09 597.56,-1494.39 585.55,-1485.08 562.46,-1497.09"/>
+</g>
+<!-- sourcefile~adm.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge38" class="edge">
+<title>sourcefile~adm.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M985.62,-1083.96C925.52,-1085.49 776.88,-1087.13 653.85,-1071.09 612.53,-1065.7 603.92,-1045.81 562.46,-1050.09"/>
+</g>
+<!-- sourcefile~adm.f90&#45;&gt;sourcefile~turbine_model.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge112" class="edge">
+<title>sourcefile~adm.f90&#45;&gt;sourcefile~turbine_model.f90</title>
+<path fill="none" stroke="#ff00b0" stroke-dasharray="5,2" d="M985.63,-1091.71C976.23,-1095.1 965.77,-1099.32 956.64,-1104.09 933.32,-1116.29 908.89,-1133.56 891.46,-1146.77"/>
+<polygon fill="#ff00b0" stroke="#ff00b0" points="889.53,-1143.84 883.74,-1152.71 893.8,-1149.38 889.53,-1143.84"/>
+</g>
+<!-- sourcefile~io_session.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node38" class="node">
+<title>sourcefile~io_session.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node38"><a xlink:href="../sourcefile/io_session.f90.html" xlink:title="io_session.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="604.35,-830.23 518.58,-830.23 518.58,-805.96 604.35,-805.96 604.35,-830.23"/>
+<text xml:space="preserve" text-anchor="middle" x="561.46" y="-814.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">io_session.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~adm.f90&#45;&gt;sourcefile~io_session.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge139" class="edge">
+<title>sourcefile~adm.f90&#45;&gt;sourcefile~io_session.f90</title>
+<path fill="none" stroke="#00ff9b" stroke-dasharray="5,2" d="M997.45,-1070.53C971.34,-1049.35 916.28,-1005.53 867.13,-972.09"/>
+<path fill="none" stroke="#00ff9b" stroke-dasharray="5,2" d="M865.13,-972.09C777.48,-912.46 663.64,-860.63 603.64,-835.05"/>
+<polygon fill="#00ff9b" stroke="#00ff9b" points="605.05,-831.85 594.48,-831.17 602.33,-838.29 605.05,-831.85"/>
+</g>
+<!-- sourcefile~allocator.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node5" class="node">
+<title>sourcefile~allocator.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node5"><a xlink:href="../sourcefile/allocator.f90.html" xlink:title="allocator.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="191.04,-1477.23 113.52,-1477.23 113.52,-1452.96 191.04,-1452.96 191.04,-1477.23"/>
+<text xml:space="preserve" text-anchor="middle" x="152.28" y="-1461.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">allocator.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~allocator.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge4" class="edge">
+<title>sourcefile~allocator.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M133.85,-1452.75C115.87,-1440.01 87.59,-1419.97 66.72,-1405.19"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="68.85,-1402.41 58.67,-1399.48 64.8,-1408.12 68.85,-1402.41"/>
+</g>
+<!-- sourcefile~allocator.f90~3 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node6" class="node">
+<title>sourcefile~allocator.f90~3</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node6"><a xlink:href="../sourcefile/allocator.f90~3.html" xlink:title="allocator.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="191.04,-1418.23 113.52,-1418.23 113.52,-1393.96 191.04,-1393.96 191.04,-1418.23"/>
+<text xml:space="preserve" text-anchor="middle" x="152.28" y="-1402.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">allocator.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~allocator.f90~3&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge5" class="edge">
+<title>sourcefile~allocator.f90~3&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M113.21,-1399.26C105.41,-1397.86 97.09,-1396.37 88.95,-1394.91"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="89.61,-1391.48 79.15,-1393.16 88.37,-1398.37 89.61,-1391.48"/>
+</g>
+<!-- sourcefile~alm.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node7" class="node">
+<title>sourcefile~alm.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node7"><a xlink:href="../sourcefile/alm.f90.html" xlink:title="alm.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1040.77,-1217.23 986.77,-1217.23 986.77,-1192.96 1040.77,-1192.96 1040.77,-1217.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1013.77" y="-1201.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">alm.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~alm.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge6" class="edge">
+<title>sourcefile~alm.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1010.49,-1217.59C1003.44,-1252.82 978.89,-1354.08 920.64,-1412.09 883.13,-1449.45 859.95,-1438.49 811.62,-1460.09 700.61,-1509.7 683.72,-1564.04 562.46,-1573.09"/>
+</g>
+<!-- sourcefile~alm.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge39" class="edge">
+<title>sourcefile~alm.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M865.13,-1206.09C801.54,-1184.18 615.91,-1244.92 562.46,-1204.09"/>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M560.46,-1204.09C503.27,-1159.61 525.05,-1115.1 469.08,-1069.09 452.35,-1055.33 443.09,-1060.69 424.19,-1050.09"/>
+</g>
+<!-- sourcefile~alm.f90&#45;&gt;sourcefile~turbine_model.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge113" class="edge">
+<title>sourcefile~alm.f90&#45;&gt;sourcefile~turbine_model.f90</title>
+<path fill="none" stroke="#ff00b0" stroke-dasharray="5,2" d="M986.4,-1198.03C969.3,-1193.45 946.33,-1187.3 925.11,-1181.62"/>
+<polygon fill="#ff00b0" stroke="#ff00b0" points="926.25,-1178.3 915.68,-1179.09 924.44,-1185.06 926.25,-1178.3"/>
+</g>
+<!-- sourcefile~alm.f90&#45;&gt;sourcefile~io_session.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge140" class="edge">
+<title>sourcefile~alm.f90&#45;&gt;sourcefile~io_session.f90</title>
+<path fill="none" stroke="#00ff9b" stroke-dasharray="5,2" d="M986.43,-1210.34C956.61,-1215.14 906.99,-1219.64 867.13,-1206.09"/>
+<path fill="none" stroke="#00ff9b" stroke-dasharray="5,2" d="M865.13,-1206.09C841.24,-1197.97 828.39,-1205.95 811.62,-1187.09 763.76,-1133.27 810.61,-1092.04 775.62,-1029.09 762.77,-1005.97 635.97,-886.57 584.25,-838.34"/>
+<polygon fill="#00ff9b" stroke="#00ff9b" points="586.88,-836 577.18,-831.74 582.11,-841.12 586.88,-836"/>
+</g>
+<!-- sourcefile~backend.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge7" class="edge">
+<title>sourcefile~backend.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M149.53,-602.59C136.92,-692.57 60.07,-1241.15 43.08,-1362.39"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="39.64,-1361.73 41.72,-1372.12 46.57,-1362.7 39.64,-1361.73"/>
+</g>
+<!-- sourcefile~backend.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node9" class="node">
+<title>sourcefile~backend.f90~2</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node9"><a xlink:href="../sourcefile/backend.f90~2.html" xlink:title="backend.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="322.93,-1338.23 245.41,-1338.23 245.41,-1313.96 322.93,-1313.96 322.93,-1338.23"/>
+<text xml:space="preserve" text-anchor="middle" x="284.17" y="-1322.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">backend.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~backend.f90~2&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge8" class="edge">
+<title>sourcefile~backend.f90~2&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M245.01,-1338.6C219.24,-1346.86 184.37,-1357.68 153.28,-1366.09"/>
+</g>
+<!-- sourcefile~backend.f90~2&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge40" class="edge">
+<title>sourcefile~backend.f90~2&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M244.96,-1318.33C238.06,-1315.28 231.62,-1311.02 227.04,-1305.09 183.79,-1249.11 159.29,-731.41 154.26,-613.79"/>
+<polygon fill="#9cff00" stroke="#9cff00" points="157.76,-613.92 153.85,-604.08 150.77,-614.22 157.76,-613.92"/>
+</g>
+<!-- sourcefile~backend.f90~3 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node10" class="node">
+<title>sourcefile~backend.f90~3</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node10"><a xlink:href="../sourcefile/backend.f90~3.html" xlink:title="backend.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="461.95,-1378.23 384.43,-1378.23 384.43,-1353.96 461.95,-1353.96 461.95,-1378.23"/>
+<text xml:space="preserve" text-anchor="middle" x="423.19" y="-1362.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">backend.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~backend.f90~3&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge9" class="edge">
+<title>sourcefile~backend.f90~3&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M391,-1378.69C363.63,-1388.78 322.49,-1401.64 285.17,-1404.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M283.17,-1404.09C223.15,-1408.03 211.34,-1350.37 153.28,-1366.09"/>
+</g>
+<!-- sourcefile~backend.f90~3&#45;&gt;sourcefile~allocator.f90~3 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge32" class="edge">
+<title>sourcefile~backend.f90~3&#45;&gt;sourcefile~allocator.f90~3</title>
+<path fill="none" stroke="#ffeb00" stroke-dasharray="5,2" d="M283.17,-1404.09C256.68,-1405.83 227.08,-1406.39 202.84,-1406.49"/>
+<polygon fill="#ffeb00" stroke="#ffeb00" points="202.91,-1402.99 192.92,-1406.51 202.92,-1409.99 202.91,-1402.99"/>
+</g>
+<!-- sourcefile~backend.f90~3&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge41" class="edge">
+<title>sourcefile~backend.f90~3&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M394.62,-1353.66C388.38,-1349.94 382.18,-1345.4 377.31,-1340.09 351.79,-1312.23 365.52,-1292.09 341.31,-1263.09 301.41,-1215.31 259,-1235.52 227.04,-1182.09 168.08,-1083.53 155.92,-711.43 153.72,-613.72"/>
+<polygon fill="#9cff00" stroke="#9cff00" points="157.23,-613.93 153.52,-604.01 150.23,-614.08 157.23,-613.93"/>
+</g>
+<!-- sourcefile~poisson_fft.f90~3 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node43" class="node">
+<title>sourcefile~poisson_fft.f90~3</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node43"><a xlink:href="../sourcefile/poisson_fft.f90~3.html" xlink:title="poisson_fft.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="328.56,-1456.23 239.79,-1456.23 239.79,-1431.96 328.56,-1431.96 328.56,-1456.23"/>
+<text xml:space="preserve" text-anchor="middle" x="284.17" y="-1440.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">poisson_fft.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~backend.f90~3&#45;&gt;sourcefile~poisson_fft.f90~3 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge155" class="edge">
+<title>sourcefile~backend.f90~3&#45;&gt;sourcefile~poisson_fft.f90~3</title>
+<path fill="none" stroke="#0016ff" stroke-dasharray="5,2" d="M399.55,-1378.62C392.35,-1382.76 384.41,-1387.49 377.31,-1392.09 360.75,-1402.83 358.34,-1408.12 341.31,-1418.09 336.28,-1421.03 330.87,-1423.9 325.45,-1426.58"/>
+<polygon fill="#0016ff" stroke="#0016ff" points="324.03,-1423.38 316.51,-1430.85 327.04,-1429.7 324.03,-1423.38"/>
+</g>
+<!-- sourcefile~backend.f90~4 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node11" class="node">
+<title>sourcefile~backend.f90~4</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node11"><a xlink:href="../sourcefile/backend.f90~4.html" xlink:title="backend.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="322.93,-1296.23 245.41,-1296.23 245.41,-1271.96 322.93,-1271.96 322.93,-1296.23"/>
+<text xml:space="preserve" text-anchor="middle" x="284.17" y="-1280.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">backend.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~backend.f90~4&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge10" class="edge">
+<title>sourcefile~backend.f90~4&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M244.94,-1296.43C238.8,-1298.96 232.62,-1301.86 227.04,-1305.09 190.22,-1326.39 194.34,-1354.98 153.28,-1366.09"/>
+</g>
+<!-- sourcefile~backend.f90~4&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge42" class="edge">
+<title>sourcefile~backend.f90~4&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M245.15,-1272.99C238.15,-1269.31 231.62,-1264.46 227.04,-1258.09 150.77,-1152.05 151.49,-720.52 152.87,-613.97"/>
+<polygon fill="#9cff00" stroke="#9cff00" points="156.37,-614.19 153.02,-604.14 149.37,-614.09 156.37,-614.19"/>
+</g>
+<!-- sourcefile~base_case.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge11" class="edge">
+<title>sourcefile~base_case.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1460.03,-496.71C1433.04,-479.59 1381.47,-448.79 1333.69,-431.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1331.69,-431.09C1260.72,-404.8 1252.01,-376.09 1179.29,-355.09"/>
+</g>
+<!-- sourcefile~base_case.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge43" class="edge">
+<title>sourcefile~base_case.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M1331.69,-431.09C1237.81,-395.3 1206.66,-443.06 1106.91,-455.09 838.96,-487.42 771.84,-495.07 505.08,-536.09 469.02,-541.64 460.42,-545.8 424.19,-550.09"/>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M422.19,-550.09C361.34,-552.37 344.4,-535.91 285.17,-550.09"/>
+</g>
+<!-- sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node21" class="node">
+<title>sourcefile~solver.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node21"><a xlink:href="../sourcefile/solver.f90.html" xlink:title="solver.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="897.39,-598.23 834.87,-598.23 834.87,-573.96 897.39,-573.96 897.39,-598.23"/>
+<text xml:space="preserve" text-anchor="middle" x="866.13" y="-582.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">solver.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~base_case.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge93" class="edge">
+<title>sourcefile~base_case.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1331.69,-511.09C1262.03,-515.61 1248.98,-553.14 1179.29,-549.09"/>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1177.29,-549.09C1158.73,-548.01 1033.15,-506.26 1014.77,-509.09"/>
+</g>
+<!-- sourcefile~io_manager.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node37" class="node">
+<title>sourcefile~io_manager.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node37"><a xlink:href="../sourcefile/io_manager.f90.html" xlink:title="io_manager.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1379.7,-715.23 1285.68,-715.23 1285.68,-690.96 1379.7,-690.96 1379.7,-715.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1332.69" y="-699.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">io_manager.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~base_case.f90&#45;&gt;sourcefile~io_manager.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge137" class="edge">
+<title>sourcefile~base_case.f90&#45;&gt;sourcefile~io_manager.f90</title>
+<path fill="none" stroke="#00ff58" stroke-dasharray="5,2" d="M1469.65,-521.52C1445.47,-553.82 1380.42,-640.68 1349.91,-681.43"/>
+<polygon fill="#00ff58" stroke="#00ff58" points="1347.21,-679.2 1344.02,-689.3 1352.81,-683.4 1347.21,-679.2"/>
+</g>
+<!-- sourcefile~monitoring.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node42" class="node">
+<title>sourcefile~monitoring.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node42"><a xlink:href="../sourcefile/monitoring.f90.html" xlink:title="monitoring.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1377.82,-365.23 1287.55,-365.23 1287.55,-340.96 1377.82,-340.96 1377.82,-365.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1332.69" y="-349.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">monitoring.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~base_case.f90&#45;&gt;sourcefile~monitoring.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge153" class="edge">
+<title>sourcefile~base_case.f90&#45;&gt;sourcefile~monitoring.f90</title>
+<path fill="none" stroke="#0058ff" stroke-dasharray="5,2" d="M1467.32,-496.59C1442.35,-469.78 1383.44,-406.52 1352.86,-373.68"/>
+<polygon fill="#0058ff" stroke="#0058ff" points="1355.8,-371.69 1346.42,-366.76 1350.67,-376.46 1355.8,-371.69"/>
+</g>
+<!-- sourcefile~postprocess.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node44" class="node">
+<title>sourcefile~postprocess.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node44"><a xlink:href="../sourcefile/postprocess.f90.html" xlink:title="postprocess.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1225.68,-521.23 1130.91,-521.23 1130.91,-496.96 1225.68,-496.96 1225.68,-521.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1178.29" y="-505.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">postprocess.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~base_case.f90&#45;&gt;sourcefile~postprocess.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge158" class="edge">
+<title>sourcefile~base_case.f90&#45;&gt;sourcefile~postprocess.f90</title>
+<path fill="none" stroke="#2c00ff" stroke-dasharray="5,2" d="M1436.01,-508.53C1407.07,-508.44 1368.05,-508.86 1333.69,-511.09"/>
+<path fill="none" stroke="#2c00ff" stroke-dasharray="5,2" d="M1331.69,-511.09C1300.59,-513.11 1265.85,-512.85 1237.41,-511.98"/>
+<polygon fill="#2c00ff" stroke="#2c00ff" points="1237.66,-508.48 1227.54,-511.64 1237.42,-515.48 1237.66,-508.48"/>
+</g>
+<!-- sourcefile~case_factory.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node13" class="node">
+<title>sourcefile~case_factory.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node13"><a xlink:href="../sourcefile/case_factory.f90.html" xlink:title="case_factory.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1845.51,-561.23 1747.74,-561.23 1747.74,-536.96 1845.51,-536.96 1845.51,-561.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1796.62" y="-545.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">case_factory.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~case_factory.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge12" class="edge">
+<title>sourcefile~case_factory.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1788.68,-536.7C1778.45,-518.01 1759.3,-481.26 1747.74,-448.09 1724.46,-381.31 1741.15,-357.41 1711.74,-293.09 1659.15,-178.08 1656.93,-120.44 1544.22,-63.09 1274.96,73.9 1158.73,-44.11 867.13,-123.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M865.13,-123.09C841.33,-129.24 833.97,-126.86 811.62,-137.09 764.58,-158.63 763.47,-183.15 715.73,-203.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M713.73,-203.09C688.51,-213.63 678.2,-204.68 653.85,-217.09 606.01,-241.47 615.71,-289.22 562.46,-296.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M560.46,-296.09C371.23,-320.5 302.46,-313.15 153.28,-432.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M151.28,-432.09C77.3,-493.76 46.02,-1221.08 40.62,-1362.39"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="37.14,-1361.91 40.26,-1372.04 44.14,-1362.17 37.14,-1361.91"/>
+</g>
+<!-- sourcefile~case_factory.f90&#45;&gt;sourcefile~abl.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge28" class="edge">
+<title>sourcefile~case_factory.f90&#45;&gt;sourcefile~abl.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1794.5,-561.55C1788.42,-626.85 1758.09,-929.77 1711.74,-1010.09 1703.52,-1024.35 1690.16,-1036.62 1677.71,-1045.94"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1675.85,-1042.96 1669.7,-1051.59 1679.89,-1048.68 1675.85,-1042.96"/>
+</g>
+<!-- sourcefile~case_factory.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge44" class="edge">
+<title>sourcefile~case_factory.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M1792.34,-561.47C1774.03,-627.36 1678.21,-934.09 1480.96,-934.09 1480.96,-934.09 1480.96,-934.09 865.13,-934.09 765.34,-934.09 744.28,-967.89 653.85,-1010.09 637.07,-1017.93 634.69,-1023.38 617.85,-1031.09 594.19,-1041.92 588.39,-1047.78 562.46,-1050.09"/>
+</g>
+<!-- sourcefile~case_factory.f90&#45;&gt;sourcefile~base_case.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge71" class="edge">
+<title>sourcefile~case_factory.f90&#45;&gt;sourcefile~base_case.f90</title>
+<path fill="none" stroke="#00ff4e" stroke-dasharray="5,2" d="M1763.48,-536.5C1733.79,-525.82 1688.18,-511.81 1646.98,-509.09"/>
+</g>
+<!-- sourcefile~channel.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node14" class="node">
+<title>sourcefile~channel.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node14"><a xlink:href="../sourcefile/channel.f90.html" xlink:title="channel.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1683.24,-481.23 1608.72,-481.23 1608.72,-456.96 1683.24,-456.96 1683.24,-481.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1645.98" y="-465.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">channel.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~case_factory.f90&#45;&gt;sourcefile~channel.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge81" class="edge">
+<title>sourcefile~case_factory.f90&#45;&gt;sourcefile~channel.f90</title>
+<path fill="none" stroke="#00ffc4" stroke-dasharray="5,2" d="M1778.21,-536.49C1761.64,-524.83 1735.74,-507.49 1711.74,-495.09 1705.52,-491.88 1698.82,-488.79 1692.16,-485.94"/>
+<polygon fill="#00ffc4" stroke="#00ffc4" points="1693.78,-482.83 1683.21,-482.24 1691.11,-489.3 1693.78,-482.83"/>
+</g>
+<!-- sourcefile~cylinder.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node15" class="node">
+<title>sourcefile~cylinder.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node15"><a xlink:href="../sourcefile/cylinder.f90.html" xlink:title="cylinder.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1682.49,-397.23 1609.47,-397.23 1609.47,-372.96 1682.49,-372.96 1682.49,-397.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1645.98" y="-381.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cylinder.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~case_factory.f90&#45;&gt;sourcefile~cylinder.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge82" class="edge">
+<title>sourcefile~case_factory.f90&#45;&gt;sourcefile~cylinder.f90</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1789.7,-536.53C1774.69,-505.15 1734.74,-424.57 1711.74,-406.09 1706.3,-401.72 1699.92,-398.25 1693.33,-395.49"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="1694.91,-392.34 1684.32,-392.24 1692.54,-398.93 1694.91,-392.34"/>
+</g>
+<!-- sourcefile~generic.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node16" class="node">
+<title>sourcefile~generic.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node16"><a xlink:href="../sourcefile/generic.f90.html" xlink:title="generic.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1682.11,-326.23 1609.84,-326.23 1609.84,-301.96 1682.11,-301.96 1682.11,-326.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1645.98" y="-310.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">generic.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~case_factory.f90&#45;&gt;sourcefile~generic.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge83" class="edge">
+<title>sourcefile~case_factory.f90&#45;&gt;sourcefile~generic.f90</title>
+<path fill="none" stroke="#00c4ff" stroke-dasharray="5,2" d="M1789.58,-536.72C1780.34,-517.75 1762.26,-480.29 1747.74,-448.09 1731.04,-411.07 1736.61,-396.2 1711.74,-364.09 1702.5,-352.16 1689.77,-341.52 1678.05,-333.15"/>
+<polygon fill="#00c4ff" stroke="#00c4ff" points="1680.02,-330.26 1669.78,-327.54 1676.08,-336.05 1680.02,-330.26"/>
+</g>
+<!-- sourcefile~tgv.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node22" class="node">
+<title>sourcefile~tgv.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node22"><a xlink:href="../sourcefile/tgv.f90.html" xlink:title="tgv.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1672.98,-561.23 1618.98,-561.23 1618.98,-536.96 1672.98,-536.96 1672.98,-561.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1645.98" y="-545.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">tgv.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~case_factory.f90&#45;&gt;sourcefile~tgv.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge107" class="edge">
+<title>sourcefile~case_factory.f90&#45;&gt;sourcefile~tgv.f90</title>
+<path fill="none" stroke="#9c00ff" stroke-dasharray="5,2" d="M1747.36,-549.09C1727.1,-549.09 1703.88,-549.09 1684.88,-549.09"/>
+<polygon fill="#9c00ff" stroke="#9c00ff" points="1684.88,-545.59 1674.88,-549.09 1684.88,-552.59 1684.88,-545.59"/>
+</g>
+<!-- sourcefile~wind_turbine.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node27" class="node">
+<title>sourcefile~wind_turbine.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node27"><a xlink:href="../sourcefile/wind_turbine.f90.html" xlink:title="wind_turbine.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1695.99,-1001.23 1595.97,-1001.23 1595.97,-976.96 1695.99,-976.96 1695.99,-1001.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1645.98" y="-985.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wind_turbine.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~case_factory.f90&#45;&gt;sourcefile~wind_turbine.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge118" class="edge">
+<title>sourcefile~case_factory.f90&#45;&gt;sourcefile~wind_turbine.f90</title>
+<path fill="none" stroke="#ff003a" stroke-dasharray="5,2" d="M1794.32,-561.54C1787.81,-621.73 1757.35,-882.38 1711.74,-948.09 1705.38,-957.26 1696.23,-964.82 1686.81,-970.84"/>
+<polygon fill="#ff003a" stroke="#ff003a" points="1685.18,-967.74 1678.31,-975.8 1688.71,-973.79 1685.18,-967.74"/>
+</g>
+<!-- sourcefile~channel.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge13" class="edge">
+<title>sourcefile~channel.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1608.38,-463.69C1598.16,-460.6 1587.79,-455.74 1580.22,-448.09 1542.54,-410.03 1582.95,-370.08 1544.22,-333.09 1483.57,-275.18 1263.15,-237.09 1179.29,-237.09 1179.29,-237.09 1179.29,-237.09 1012.77,-237.09 879.9,-237.09 840.65,-157.77 715.73,-203.09"/>
+</g>
+<!-- sourcefile~channel.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge45" class="edge">
+<title>sourcefile~channel.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M1608.51,-458.75C1599.14,-455.69 1589.18,-452.08 1580.22,-448.09 1451.7,-390.85 1415.29,-277.36 1285.68,-332.09 1264.54,-341.02 1269.73,-357.94 1249.68,-369.09 1229.16,-380.5 447.65,-549.21 424.19,-550.09"/>
+</g>
+<!-- sourcefile~channel.f90&#45;&gt;sourcefile~base_case.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge72" class="edge">
+<title>sourcefile~channel.f90&#45;&gt;sourcefile~base_case.f90</title>
+<path fill="none" stroke="#00ff4e" stroke-dasharray="5,2" d="M1608.58,-477.97C1586.99,-483.23 1559.21,-490.01 1535.09,-495.89"/>
+<polygon fill="#00ff4e" stroke="#00ff4e" points="1534.3,-492.48 1525.41,-498.25 1535.96,-499.28 1534.3,-492.48"/>
+</g>
+<!-- sourcefile~channel.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge94" class="edge">
+<title>sourcefile~channel.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1628.93,-481.54C1600.84,-502.22 1540.11,-542.07 1480.96,-549.09"/>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1478.96,-549.09C1346.71,-564.8 1312.26,-556.82 1179.29,-549.09"/>
+</g>
+<!-- sourcefile~cylinder.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge14" class="edge">
+<title>sourcefile~cylinder.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1624.89,-372.64C1611.16,-363.45 1593.18,-349.98 1580.22,-335.09 1559.05,-310.77 1570.38,-290.95 1544.22,-272.09 1477.13,-223.73 1262,-198.87 1179.29,-199.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1177.29,-199.09C1103.18,-196.11 1088.37,-170.41 1014.77,-161.09"/>
+</g>
+<!-- sourcefile~cylinder.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge46" class="edge">
+<title>sourcefile~cylinder.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M1177.29,-199.09C990.59,-220.37 955.13,-275.51 775.62,-331.09 681.37,-360.27 657.49,-366.56 562.46,-393.09"/>
+</g>
+<!-- sourcefile~cylinder.f90&#45;&gt;sourcefile~base_case.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge73" class="edge">
+<title>sourcefile~cylinder.f90&#45;&gt;sourcefile~base_case.f90</title>
+<path fill="none" stroke="#00ff4e" stroke-dasharray="5,2" d="M1609,-391.14C1598.79,-394.26 1588.28,-398.97 1580.22,-406.09 1551.91,-431.1 1571.56,-457.02 1544.22,-483.09 1541.16,-486.01 1537.73,-488.62 1534.09,-490.95"/>
+<polygon fill="#00ff4e" stroke="#00ff4e" points="1532.46,-487.85 1525.4,-495.75 1535.84,-493.98 1532.46,-487.85"/>
+</g>
+<!-- sourcefile~cylinder.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge96" class="edge">
+<title>sourcefile~cylinder.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1609.11,-388.18C1529.89,-395.73 1334.7,-418.33 1179.29,-469.09"/>
+</g>
+<!-- sourcefile~generic.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge15" class="edge">
+<title>sourcefile~generic.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1635.5,-301.82C1610.72,-269.77 1545.84,-185.96 1544.22,-185.09 1479.62,-150.36 1452.94,-176.09 1379.7,-172.09 1298.69,-167.67 1095.26,-171.28 1014.77,-161.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1012.77,-161.09C947.13,-148.19 931.7,-105.6 867.13,-123.09"/>
+</g>
+<!-- sourcefile~generic.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge48" class="edge">
+<title>sourcefile~generic.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M1634.63,-301.48C1617.8,-281.82 1582.48,-244.06 1544.22,-224.09 1477.6,-189.33 1454.34,-193.82 1379.7,-185.09 1259.28,-171.01 1227.56,-173.17 1106.91,-185.09 1039.14,-191.79 1021.93,-195.7 956.64,-215.09 816.91,-256.6 776.21,-261.89 653.85,-341.09 635.63,-352.89 636.51,-363 617.85,-374.09 595.48,-387.39 587.02,-384.48 562.46,-393.09"/>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M560.46,-393.09C428.2,-441.51 422.15,-517.29 285.17,-550.09"/>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M283.17,-550.09C254.23,-555.58 222.61,-565.23 197.82,-573.68"/>
+<polygon fill="#9cff00" stroke="#9cff00" points="196.67,-570.37 188.37,-576.96 198.97,-576.99 196.67,-570.37"/>
+</g>
+<!-- sourcefile~generic.f90&#45;&gt;sourcefile~base_case.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge74" class="edge">
+<title>sourcefile~generic.f90&#45;&gt;sourcefile~base_case.f90</title>
+<path fill="none" stroke="#00ff4e" stroke-dasharray="5,2" d="M1625.55,-326.68C1611.96,-336.04 1593.87,-349.63 1580.22,-364.09 1543.47,-403.01 1510.47,-456.69 1493.34,-486.62"/>
+<polygon fill="#00ff4e" stroke="#00ff4e" points="1490.38,-484.75 1488.51,-495.18 1496.47,-488.19 1490.38,-484.75"/>
+</g>
+<!-- sourcefile~generic.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge97" class="edge">
+<title>sourcefile~generic.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1609.37,-322.1C1544.06,-337.27 1401.22,-372.69 1285.68,-417.09 1236.55,-435.97 1228.72,-451.01 1179.29,-469.09"/>
+</g>
+<!-- sourcefile~ibm.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node17" class="node">
+<title>sourcefile~ibm.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node17"><a xlink:href="../sourcefile/ibm.f90.html" xlink:title="ibm.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="741.73,-560.23 687.73,-560.23 687.73,-535.96 741.73,-535.96 741.73,-560.23"/>
+<text xml:space="preserve" text-anchor="middle" x="714.73" y="-544.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ibm.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~ibm.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge16" class="edge">
+<title>sourcefile~ibm.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M687.47,-549.63C657.28,-551.12 606.24,-552.8 562.46,-550.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M560.46,-550.09C551.09,-549.51 235.58,-497.01 227.04,-493.09 188.37,-475.35 186.76,-405.85 153.28,-432.09"/>
+</g>
+<!-- sourcefile~ibm.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge49" class="edge">
+<title>sourcefile~ibm.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M560.46,-550.09C500.02,-546.35 484.45,-543.95 424.19,-550.09"/>
+</g>
+<!-- sourcefile~ibm.f90&#45;&gt;sourcefile~io_session.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge143" class="edge">
+<title>sourcefile~ibm.f90&#45;&gt;sourcefile~io_session.f90</title>
+<path fill="none" stroke="#00ff9b" stroke-dasharray="5,2" d="M706.84,-560.39C683.27,-602.47 605.62,-741.07 575.02,-795.68"/>
+<polygon fill="#00ff9b" stroke="#00ff9b" points="571.97,-793.96 570.14,-804.4 578.08,-797.38 571.97,-793.96"/>
+</g>
+<!-- sourcefile~memory_estimate.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node18" class="node">
+<title>sourcefile~memory_estimate.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node18"><a xlink:href="../sourcefile/memory_estimate.f90.html" xlink:title="memory_estimate.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1544.22,-96.23 1415.7,-96.23 1415.7,-71.96 1544.22,-71.96 1544.22,-96.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1479.96" y="-80.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">memory_estimate.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~memory_estimate.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge17" class="edge">
+<title>sourcefile~memory_estimate.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1415.39,-85.57C1325.49,-88.54 1156.4,-97.34 1014.77,-123.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1012.77,-123.09C948.61,-131.61 929.61,-106.17 867.13,-123.09"/>
+</g>
+<!-- sourcefile~time_integrator.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node23" class="node">
+<title>sourcefile~time_integrator.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node23"><a xlink:href="../sourcefile/time_integrator.f90.html" xlink:title="time_integrator.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="617.85,-365.23 505.08,-365.23 505.08,-340.96 617.85,-340.96 617.85,-365.23"/>
+<text xml:space="preserve" text-anchor="middle" x="561.46" y="-349.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">time_integrator.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~memory_estimate.f90&#45;&gt;sourcefile~time_integrator.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge108" class="edge">
+<title>sourcefile~memory_estimate.f90&#45;&gt;sourcefile~time_integrator.f90</title>
+<path fill="none" stroke="#d700ff" stroke-dasharray="5,2" d="M1012.77,-123.09C920.69,-139.61 893.14,-139.19 811.62,-185.09 792.97,-195.59 792.7,-204.18 775.62,-217.09 714.32,-263.43 637.18,-309.99 594.53,-334.8"/>
+<polygon fill="#d700ff" stroke="#d700ff" points="592.92,-331.69 586.02,-339.72 596.43,-337.75 592.92,-331.69"/>
+</g>
+<!-- sourcefile~poisson_solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node19" class="node">
+<title>sourcefile~poisson_solver.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node19"><a xlink:href="../sourcefile/poisson_solver.f90.html" xlink:title="poisson_solver.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="768.87,-1370.23 660.6,-1370.23 660.6,-1345.96 768.87,-1345.96 768.87,-1370.23"/>
+<text xml:space="preserve" text-anchor="middle" x="714.73" y="-1354.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">poisson_solver.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~poisson_solver.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge18" class="edge">
+<title>sourcefile~poisson_solver.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M672.59,-1370.71C665.7,-1374.21 659.1,-1378.61 653.85,-1384.09 622.92,-1416.41 650.04,-1447.02 617.85,-1478.09 599.13,-1496.17 587.08,-1488.66 562.46,-1497.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M560.46,-1497.09C442.83,-1537.4 408.76,-1560.88 285.17,-1547.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M283.17,-1547.09C223.57,-1535.77 208.07,-1531.17 153.28,-1505.09"/>
+</g>
+<!-- sourcefile~poisson_solver.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge56" class="edge">
+<title>sourcefile~poisson_solver.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M703.74,-1345.74C680.85,-1317.99 622.03,-1249.59 562.46,-1204.09"/>
+</g>
+<!-- sourcefile~setup.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node20" class="node">
+<title>sourcefile~setup.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node20"><a xlink:href="../sourcefile/setup.f90.html" xlink:title="setup.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="591.97,-1469.23 530.95,-1469.23 530.95,-1444.96 591.97,-1444.96 591.97,-1469.23"/>
+<text xml:space="preserve" text-anchor="middle" x="561.46" y="-1453.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">setup.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~poisson_solver.f90&#45;&gt;sourcefile~setup.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge91" class="edge">
+<title>sourcefile~poisson_solver.f90&#45;&gt;sourcefile~setup.f90</title>
+<path fill="none" stroke="#2700ff" stroke-dasharray="5,2" d="M680.63,-1370.61C671.7,-1374.48 662.2,-1379.06 653.85,-1384.09 628.37,-1399.43 602.13,-1421.11 584.34,-1436.86"/>
+<polygon fill="#2700ff" stroke="#2700ff" points="582.08,-1434.19 576.99,-1443.48 586.76,-1439.39 582.08,-1434.19"/>
+</g>
+<!-- sourcefile~tdsops_setup.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node48" class="node">
+<title>sourcefile~tdsops_setup.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node48"><a xlink:href="../sourcefile/tdsops_setup.f90.html" xlink:title="tdsops_setup.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="611.85,-1022.23 511.08,-1022.23 511.08,-997.96 611.85,-997.96 611.85,-1022.23"/>
+<text xml:space="preserve" text-anchor="middle" x="561.46" y="-1006.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">tdsops_setup.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~poisson_solver.f90&#45;&gt;sourcefile~tdsops_setup.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge164" class="edge">
+<title>sourcefile~poisson_solver.f90&#45;&gt;sourcefile~tdsops_setup.f90</title>
+<path fill="none" stroke="#ff00c7" stroke-dasharray="5,2" d="M713.52,-1345.61C712.06,-1298.97 700.99,-1132.69 617.85,-1036.09 615.57,-1033.44 612.96,-1031.04 610.14,-1028.87"/>
+<polygon fill="#ff00c7" stroke="#ff00c7" points="612.15,-1026.01 601.85,-1023.53 608.36,-1031.89 612.15,-1026.01"/>
+</g>
+<!-- sourcefile~setup.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge19" class="edge">
+<title>sourcefile~setup.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M283.17,-1484.09C224.81,-1480.38 206.09,-1530.22 153.28,-1505.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M151.28,-1505.09C134.32,-1497.02 127.88,-1498.21 113.52,-1486.09 87.16,-1463.86 64.96,-1430.4 52.01,-1408.41"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="55.17,-1406.88 47.16,-1399.94 49.09,-1410.36 55.17,-1406.88"/>
+</g>
+<!-- sourcefile~setup.f90&#45;&gt;sourcefile~allocator.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge31" class="edge">
+<title>sourcefile~setup.f90&#45;&gt;sourcefile~allocator.f90</title>
+<path fill="none" stroke="#ffb000" stroke-dasharray="5,2" d="M283.17,-1484.09C256.32,-1483.93 226.66,-1479.89 202.48,-1475.58"/>
+<polygon fill="#ffb000" stroke="#ffb000" points="203.39,-1472.19 192.92,-1473.8 202.11,-1479.07 203.39,-1472.19"/>
+</g>
+<!-- sourcefile~setup.f90&#45;&gt;sourcefile~allocator.f90~3 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge34" class="edge">
+<title>sourcefile~setup.f90&#45;&gt;sourcefile~allocator.f90~3</title>
+<path fill="none" stroke="#ffeb00" stroke-dasharray="5,2" d="M530.82,-1462.03C480.47,-1469.97 374.98,-1484.62 285.17,-1484.09"/>
+<path fill="none" stroke="#ffeb00" stroke-dasharray="5,2" d="M283.17,-1484.09C239.18,-1481.29 197.12,-1448.73 173.31,-1426.57"/>
+<polygon fill="#ffeb00" stroke="#ffeb00" points="175.84,-1424.14 166.21,-1419.72 170.98,-1429.18 175.84,-1424.14"/>
+</g>
+<!-- sourcefile~setup.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge57" class="edge">
+<title>sourcefile~setup.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M557.58,-1444.69C542.23,-1378.62 470.67,-1070.98 469.08,-1069.09 455.11,-1052.53 443.09,-1060.69 424.19,-1050.09"/>
+</g>
+<!-- sourcefile~setup.f90&#45;&gt;sourcefile~backend.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge66" class="edge">
+<title>sourcefile~setup.f90&#45;&gt;sourcefile~backend.f90~2</title>
+<path fill="none" stroke="#62ff00" stroke-dasharray="5,2" d="M422.19,-1326.09C395.26,-1312.94 361.65,-1312.74 334.45,-1315.92"/>
+<polygon fill="#62ff00" stroke="#62ff00" points="334.16,-1312.43 324.73,-1317.26 335.11,-1319.36 334.16,-1312.43"/>
+</g>
+<!-- sourcefile~setup.f90&#45;&gt;sourcefile~backend.f90~3 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge67" class="edge">
+<title>sourcefile~setup.f90&#45;&gt;sourcefile~backend.f90~3</title>
+<path fill="none" stroke="#27ff00" stroke-dasharray="5,2" d="M530.46,-1444.59C522.03,-1440.66 513.01,-1436.04 505.08,-1431.09 483.87,-1417.86 461.89,-1399.87 446.2,-1386.17"/>
+<polygon fill="#27ff00" stroke="#27ff00" points="448.69,-1383.7 438.88,-1379.68 444.04,-1388.93 448.69,-1383.7"/>
+</g>
+<!-- sourcefile~setup.f90&#45;&gt;sourcefile~backend.f90~4 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge68" class="edge">
+<title>sourcefile~setup.f90&#45;&gt;sourcefile~backend.f90~4</title>
+<path fill="none" stroke="#00ff13" stroke-dasharray="5,2" d="M530.59,-1447.82C521.49,-1443.84 512.06,-1438.38 505.08,-1431.09 476.41,-1401.18 498.32,-1374.45 469.08,-1345.09 453.79,-1329.74 443.66,-1335.6 424.19,-1326.09"/>
+<path fill="none" stroke="#00ff13" stroke-dasharray="5,2" d="M422.19,-1326.09C394.32,-1312.48 361.09,-1302.17 334.34,-1295.16"/>
+<polygon fill="#00ff13" stroke="#00ff13" points="335.33,-1291.8 324.77,-1292.74 333.61,-1298.59 335.33,-1291.8"/>
+</g>
+<!-- sourcefile~solver.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge20" class="edge">
+<title>sourcefile~solver.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M861.04,-573.54C847.49,-534.12 800.07,-411.99 715.73,-355.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M713.73,-355.09C653.91,-314.73 634.01,-286.69 562.46,-296.09"/>
+</g>
+<!-- sourcefile~solver.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge58" class="edge">
+<title>sourcefile~solver.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M834.68,-585.36C772.54,-583.63 626.69,-578.29 505.08,-564.09 468.84,-559.86 460.49,-546.39 424.19,-550.09"/>
+</g>
+<!-- sourcefile~solver.f90&#45;&gt;sourcefile~ibm.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge84" class="edge">
+<title>sourcefile~solver.f90&#45;&gt;sourcefile~ibm.f90</title>
+<path fill="none" stroke="#0089ff" stroke-dasharray="5,2" d="M834.54,-578.31C810.85,-572.28 777.94,-563.91 752.76,-557.51"/>
+<polygon fill="#0089ff" stroke="#0089ff" points="753.82,-554.17 743.27,-555.09 752.1,-560.95 753.82,-554.17"/>
+</g>
+<!-- sourcefile~solver.f90&#45;&gt;sourcefile~time_integrator.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge109" class="edge">
+<title>sourcefile~solver.f90&#45;&gt;sourcefile~time_integrator.f90</title>
+<path fill="none" stroke="#d700ff" stroke-dasharray="5,2" d="M713.73,-355.09C688.17,-337.84 654.24,-336 624.99,-339.05"/>
+<polygon fill="#d700ff" stroke="#d700ff" points="624.59,-335.57 615.12,-340.31 625.48,-342.52 624.59,-335.57"/>
+</g>
+<!-- sourcefile~vector_calculus.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node26" class="node">
+<title>sourcefile~vector_calculus.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node26"><a xlink:href="../sourcefile/vector_calculus.f90.html" xlink:title="vector_calculus.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="341.31,-484.23 227.04,-484.23 227.04,-459.96 341.31,-459.96 341.31,-484.23"/>
+<text xml:space="preserve" text-anchor="middle" x="284.17" y="-468.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">vector_calculus.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~solver.f90&#45;&gt;sourcefile~vector_calculus.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge117" class="edge">
+<title>sourcefile~solver.f90&#45;&gt;sourcefile~vector_calculus.f90</title>
+<path fill="none" stroke="#ff0075" stroke-dasharray="5,2" d="M850.79,-573.49C834.03,-559.55 804.85,-537.67 775.62,-527.09 631.62,-474.98 449.62,-468.82 352.88,-469.86"/>
+<polygon fill="#ff0075" stroke="#ff0075" points="352.98,-466.35 343.03,-469.99 353.08,-473.35 352.98,-466.35"/>
+</g>
+<!-- sourcefile~solver.f90&#45;&gt;sourcefile~les.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge150" class="edge">
+<title>sourcefile~solver.f90&#45;&gt;sourcefile~les.f90</title>
+<path fill="none" stroke="#00ffdd" stroke-dasharray="5,2" d="M856.49,-598.6C844.15,-617.18 821.86,-653.58 811.62,-688.09 787.3,-770.05 834.97,-1009.56 775.62,-1071.09 654.65,-1196.5 414.99,-1146.15 322.66,-1120.54"/>
+<polygon fill="#00ffdd" stroke="#00ffdd" points="323.67,-1117.19 313.1,-1117.82 321.76,-1123.92 323.67,-1117.19"/>
+</g>
+<!-- sourcefile~solver.f90&#45;&gt;sourcefile~tdsops_setup.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge165" class="edge">
+<title>sourcefile~solver.f90&#45;&gt;sourcefile~tdsops_setup.f90</title>
+<path fill="none" stroke="#ff00c7" stroke-dasharray="5,2" d="M853.07,-598.69C835.97,-616.5 803.64,-650.01 775.62,-678.09 722.17,-731.66 696.65,-734.68 653.85,-797.09 610.96,-859.63 581.7,-945.52 569.24,-986.49"/>
+<polygon fill="#ff00c7" stroke="#ff00c7" points="565.9,-985.43 566.41,-996.02 572.61,-987.43 565.9,-985.43"/>
+</g>
+<!-- sourcefile~tgv.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge21" class="edge">
+<title>sourcefile~tgv.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1630.85,-536.58C1580.35,-492 1410.17,-342.97 1379.7,-332.09 1340.34,-318.05 1327.23,-327.65 1285.68,-332.09 1237.58,-337.23 1225.77,-368.51 1179.29,-355.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1177.29,-355.09C915.49,-272.53 834.64,-260.34 562.46,-296.09"/>
+</g>
+<!-- sourcefile~tgv.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge60" class="edge">
+<title>sourcefile~tgv.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M1632.38,-561.65C1586.16,-606.87 1419.69,-762.41 1249.68,-831.09 1001.42,-931.39 858.17,-747.04 653.85,-920.09 614.27,-953.61 654.21,-994.11 617.85,-1031.09 599.6,-1049.65 588.33,-1047.23 562.46,-1050.09"/>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M560.46,-1050.09C500.18,-1055.85 477.02,-1079.72 424.19,-1050.09"/>
+</g>
+<!-- sourcefile~tgv.f90&#45;&gt;sourcefile~base_case.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge76" class="edge">
+<title>sourcefile~tgv.f90&#45;&gt;sourcefile~base_case.f90</title>
+<path fill="none" stroke="#00ff4e" stroke-dasharray="5,2" d="M1618.63,-542.66C1596.08,-537.17 1562.91,-529.08 1534.78,-522.22"/>
+<polygon fill="#00ff4e" stroke="#00ff4e" points="1535.9,-518.89 1525.35,-519.92 1534.24,-525.69 1535.9,-518.89"/>
+</g>
+<!-- sourcefile~tgv.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge104" class="edge">
+<title>sourcefile~tgv.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1618.73,-547.19C1586.25,-545.28 1529.31,-543.35 1480.96,-549.09"/>
+</g>
+<!-- sourcefile~time_integrator.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge22" class="edge">
+<title>sourcefile~time_integrator.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M504.67,-365.27C448.18,-378.49 358.88,-401.82 285.17,-432.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M283.17,-432.09C230.67,-456.1 198.71,-396.47 153.28,-432.09"/>
+</g>
+<!-- sourcefile~time_integrator.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge61" class="edge">
+<title>sourcefile~time_integrator.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M283.17,-432.09C258.81,-442.1 247.11,-434.03 227.04,-451.09 190.48,-482.18 169.36,-536.06 159.71,-566.81"/>
+<polygon fill="#9cff00" stroke="#9cff00" points="156.39,-565.69 156.89,-576.27 163.1,-567.69 156.39,-565.69"/>
+</g>
+<!-- sourcefile~turbine_dummy.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node24" class="node">
+<title>sourcefile~turbine_dummy.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node24"><a xlink:href="../sourcefile/turbine_dummy.f90.html" xlink:title="turbine_dummy.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1070.91,-1137.23 956.64,-1137.23 956.64,-1112.96 1070.91,-1112.96 1070.91,-1137.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1013.77" y="-1121.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">turbine_dummy.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~turbine_dummy.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge23" class="edge">
+<title>sourcefile~turbine_dummy.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M996.59,-1137.57C983.69,-1148.44 966.25,-1165.35 956.64,-1184.09 917.42,-1260.57 977.51,-1309.65 920.64,-1374.09 910.34,-1385.77 666.4,-1450.87 653.85,-1460.09 601.81,-1498.35 626.66,-1565.94 562.46,-1573.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M560.46,-1573.09C438.25,-1586.02 405.91,-1570.02 285.17,-1547.09"/>
+</g>
+<!-- sourcefile~turbine_dummy.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge62" class="edge">
+<title>sourcefile~turbine_dummy.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M956.19,-1128.95C915.76,-1132.13 860.15,-1137.39 811.62,-1145.09 768.53,-1151.93 757.91,-1177.23 715.73,-1166.09"/>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M713.73,-1166.09C632.29,-1142.76 646.68,-1040.78 562.46,-1050.09"/>
+</g>
+<!-- sourcefile~turbine_dummy.f90&#45;&gt;sourcefile~turbine_model.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge114" class="edge">
+<title>sourcefile~turbine_dummy.f90&#45;&gt;sourcefile~turbine_model.f90</title>
+<path fill="none" stroke="#ff00b0" stroke-dasharray="5,2" d="M968.29,-1137.62C953.88,-1141.67 937.72,-1146.22 922.62,-1150.47"/>
+<polygon fill="#ff00b0" stroke="#ff00b0" points="921.98,-1147.01 913.31,-1153.09 923.88,-1153.75 921.98,-1147.01"/>
+</g>
+<!-- sourcefile~turbine_dummy.f90&#45;&gt;sourcefile~io_session.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge147" class="edge">
+<title>sourcefile~turbine_dummy.f90&#45;&gt;sourcefile~io_session.f90</title>
+<path fill="none" stroke="#00ff9b" stroke-dasharray="5,2" d="M970.46,-1112.57C965.55,-1110.18 960.81,-1107.37 956.64,-1104.09 900.92,-1060.27 924.81,-1013.29 867.13,-972.09"/>
+</g>
+<!-- sourcefile~turbine_model.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge24" class="edge">
+<title>sourcefile~turbine_model.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M827.58,-1178.7C821.5,-1182.2 815.83,-1186.6 811.62,-1192.09 760.11,-1259.25 831.86,-1315.85 775.62,-1379.09 757.06,-1399.96 737.95,-1381.17 715.73,-1398.09"/>
+</g>
+<!-- sourcefile~turbine_model.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge63" class="edge">
+<title>sourcefile~turbine_model.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M811.38,-1172.67C782.56,-1174.56 746.7,-1174.27 715.73,-1166.09"/>
+</g>
+<!-- sourcefile~checkpoint_state.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node51" class="node">
+<title>sourcefile~checkpoint_state.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node51"><a xlink:href="../sourcefile/checkpoint_state.f90.html" xlink:title="checkpoint_state.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="775.62,-830.23 653.85,-830.23 653.85,-805.96 775.62,-805.96 775.62,-830.23"/>
+<text xml:space="preserve" text-anchor="middle" x="714.73" y="-814.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">checkpoint_state.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~turbine_model.f90&#45;&gt;sourcefile~checkpoint_state.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge170" class="edge">
+<title>sourcefile~turbine_model.f90&#45;&gt;sourcefile~checkpoint_state.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M859.81,-1153.71C837.9,-1102.66 754.38,-908.11 725.57,-841.01"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="728.9,-839.89 721.74,-832.08 722.47,-842.65 728.9,-839.89"/>
+</g>
+<!-- sourcefile~vector_calculus.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge25" class="edge">
+<title>sourcefile~vector_calculus.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M251.72,-459.49C215.86,-445.57 161.17,-425.9 153.28,-432.09"/>
+</g>
+<!-- sourcefile~vector_calculus.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge64" class="edge">
+<title>sourcefile~vector_calculus.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M269.27,-484.72C246.81,-505.12 202.34,-545.52 175.47,-569.94"/>
+<polygon fill="#9cff00" stroke="#9cff00" points="173.25,-567.22 168.2,-576.54 177.96,-572.4 173.25,-567.22"/>
+</g>
+<!-- sourcefile~wind_turbine.f90&#45;&gt;sourcefile~allocator.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge26" class="edge">
+<title>sourcefile~wind_turbine.f90&#45;&gt;sourcefile~allocator.f90~2</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1177.29,-1245.09C1072.12,-1235.59 320.51,-1213.94 227.04,-1263.09 177.21,-1289.3 207.54,-1351.06 153.28,-1366.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M151.28,-1366.09C131.07,-1371.01 108.53,-1375.28 89.03,-1378.59"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="88.73,-1375.1 79.43,-1380.18 89.87,-1382 88.73,-1375.1"/>
+</g>
+<!-- sourcefile~wind_turbine.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge65" class="edge">
+<title>sourcefile~wind_turbine.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M1595.69,-993.19C1534.35,-997.93 1426.36,-1005.09 1333.69,-1005.09 1333.69,-1005.09 1333.69,-1005.09 1177.29,-1005.09 944.41,-1005.09 884.59,-997.55 653.85,-1029.09 612.56,-1034.74 603.95,-1046.13 562.46,-1050.09"/>
+</g>
+<!-- sourcefile~wind_turbine.f90&#45;&gt;sourcefile~base_case.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge77" class="edge">
+<title>sourcefile~wind_turbine.f90&#45;&gt;sourcefile~base_case.f90</title>
+<path fill="none" stroke="#00ff4e" stroke-dasharray="5,2" d="M1642.92,-976.64C1631.37,-907.3 1574.05,-570.53 1544.22,-535.09 1541.17,-531.46 1537.53,-528.33 1533.56,-525.64"/>
+<polygon fill="#00ff4e" stroke="#00ff4e" points="1535.55,-522.75 1525.13,-520.84 1532.09,-528.83 1535.55,-522.75"/>
+</g>
+<!-- sourcefile~wind_turbine.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge106" class="edge">
+<title>sourcefile~wind_turbine.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1638.68,-976.54C1613.39,-927.35 1514,-745.89 1379.7,-652.09 1275.14,-579.07 1223.21,-615.41 1106.91,-563.09 1063.62,-543.62 1061.68,-501.85 1014.77,-509.09"/>
+</g>
+<!-- sourcefile~wind_turbine.f90&#45;&gt;sourcefile~turbine_model.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge116" class="edge">
+<title>sourcefile~wind_turbine.f90&#45;&gt;sourcefile~turbine_model.f90</title>
+<path fill="none" stroke="#ff00b0" stroke-dasharray="5,2" d="M1627.39,-1001.52C1613.52,-1011.88 1594.25,-1027.56 1580.22,-1044.09 1560.1,-1067.81 1568.01,-1084.07 1544.22,-1104.09 1411.18,-1216.04 1351.93,-1265.78 1179.29,-1245.09"/>
+<path fill="none" stroke="#ff00b0" stroke-dasharray="5,2" d="M1177.29,-1245.09C1123.01,-1240.19 1120.6,-1206.49 1070.91,-1184.09 1046.9,-1173.27 1039.69,-1173.64 1014.77,-1165.09"/>
+</g>
+<!-- sourcefile~wind_turbine.f90&#45;&gt;sourcefile~turbine_setup.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge167" class="edge">
+<title>sourcefile~wind_turbine.f90&#45;&gt;sourcefile~turbine_setup.f90</title>
+<path fill="none" stroke="#ff0085" stroke-dasharray="5,2" d="M1623.2,-1001.57C1594.89,-1017.8 1545.25,-1046.25 1512.74,-1064.88"/>
+<polygon fill="#ff0085" stroke="#ff0085" points="1511.08,-1061.8 1504.14,-1069.8 1514.56,-1067.87 1511.08,-1061.8"/>
+</g>
+<!-- sourcefile~build.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node28" class="node">
+<title>sourcefile~build.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node28"><a xlink:href="../sourcefile/build.f90.html" xlink:title="build.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="2159.82,-234.23 2101.8,-234.23 2101.8,-209.96 2159.82,-209.96 2159.82,-234.23"/>
+<text xml:space="preserve" text-anchor="middle" x="2130.81" y="-218.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">build.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~build.f90&#45;&gt;sourcefile~abl.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge27" class="edge">
+<title>sourcefile~build.f90&#45;&gt;sourcefile~abl.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M2032.79,-509.09C1853.84,-653.26 1983.51,-1342.34 1845.51,-1526.09 1831.21,-1545.13 1820.91,-1545.14 1797.62,-1550.09"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1795.62,-1550.09C1698.95,-1565.36 1658.1,-1188.54 1649.01,-1088.94"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1652.5,-1088.66 1648.13,-1079.01 1645.52,-1089.28 1652.5,-1088.66"/>
+</g>
+<!-- sourcefile~build.f90&#45;&gt;sourcefile~base_case.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge70" class="edge">
+<title>sourcefile~build.f90&#45;&gt;sourcefile~base_case.f90</title>
+<path fill="none" stroke="#00ff4e" stroke-dasharray="5,2" d="M1922.64,-509.09C1800.31,-502.37 1769.23,-517.17 1646.98,-509.09"/>
+<path fill="none" stroke="#00ff4e" stroke-dasharray="5,2" d="M1644.98,-509.09C1608.41,-506.67 1567.16,-506.68 1535.17,-507.29"/>
+<polygon fill="#00ff4e" stroke="#00ff4e" points="1535.27,-503.79 1525.35,-507.51 1535.42,-510.79 1535.27,-503.79"/>
+</g>
+<!-- sourcefile~build.f90&#45;&gt;sourcefile~case_factory.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge79" class="edge">
+<title>sourcefile~build.f90&#45;&gt;sourcefile~case_factory.f90</title>
+<path fill="none" stroke="#00ff89" stroke-dasharray="5,2" d="M1922.64,-509.09C1890.14,-507.31 1854.98,-519.97 1830.25,-531.51"/>
+<polygon fill="#00ff89" stroke="#00ff89" points="1828.81,-528.32 1821.36,-535.85 1831.88,-534.61 1828.81,-528.32"/>
+</g>
+<!-- sourcefile~build.f90&#45;&gt;sourcefile~memory_estimate.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge85" class="edge">
+<title>sourcefile~build.f90&#45;&gt;sourcefile~memory_estimate.f90</title>
+<path fill="none" stroke="#004eff" stroke-dasharray="5,2" d="M2116.07,-209.46C2111.51,-205.23 2106.42,-200.48 2101.8,-196.09 2074.07,-169.75 2072.43,-148.89 2034.79,-142.09"/>
+<path fill="none" stroke="#004eff" stroke-dasharray="5,2" d="M2032.79,-142.09C1985.49,-133.55 1972.71,-142.24 1924.64,-142.09"/>
+</g>
+<!-- sourcefile~build.f90&#45;&gt;sourcefile~setup.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge90" class="edge">
+<title>sourcefile~build.f90&#45;&gt;sourcefile~setup.f90</title>
+<path fill="none" stroke="#2700ff" stroke-dasharray="5,2" d="M1795.62,-1550.09C1657.49,-1571.91 1620.81,-1550.09 1480.96,-1550.09 1480.96,-1550.09 1480.96,-1550.09 1177.29,-1550.09 944.07,-1550.09 869.69,-1601.43 653.85,-1513.09 634.57,-1505.2 635.42,-1494.27 617.85,-1483.09 612.99,-1480 607.7,-1477.05 602.39,-1474.32"/>
+<polygon fill="#2700ff" stroke="#2700ff" points="604.12,-1471.27 593.6,-1470.03 601.05,-1477.56 604.12,-1471.27"/>
+</g>
+<!-- sourcefile~estimate.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node31" class="node">
+<title>sourcefile~estimate.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node31"><a xlink:href="../sourcefile/estimate.f90.html" xlink:title="estimate.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1962.78,-439.23 1884.51,-439.23 1884.51,-414.96 1962.78,-414.96 1962.78,-439.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1923.64" y="-423.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">estimate.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~build.f90&#45;&gt;sourcefile~estimate.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge122" class="edge">
+<title>sourcefile~build.f90&#45;&gt;sourcefile~estimate.f90</title>
+<path fill="none" stroke="#ffc700" stroke-dasharray="5,2" d="M2130.04,-234.44C2130.15,-279.66 2123.89,-437.31 2034.79,-509.09"/>
+<path fill="none" stroke="#ffc700" stroke-dasharray="5,2" d="M2032.79,-509.09C1999.01,-536.3 1957.9,-481.98 1937.46,-449.31"/>
+<polygon fill="#ffc700" stroke="#ffc700" points="1940.54,-447.64 1932.37,-440.89 1934.55,-451.26 1940.54,-447.64"/>
+</g>
+<!-- sourcefile~build.f90&#45;&gt;sourcefile~monitoring.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge154" class="edge">
+<title>sourcefile~build.f90&#45;&gt;sourcefile~monitoring.f90</title>
+<path fill="none" stroke="#0058ff" stroke-dasharray="5,2" d="M2032.79,-142.09C2016.17,-139.09 1542.64,-287.34 1384.53,-337.07"/>
+<polygon fill="#0058ff" stroke="#0058ff" points="1383.63,-333.69 1375.15,-340.03 1385.73,-340.36 1383.63,-333.69"/>
+</g>
+<!-- sourcefile~report.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node45" class="node">
+<title>sourcefile~report.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node45"><a xlink:href="../sourcefile/report.f90.html" xlink:title="report.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="2065.8,-194.23 2001.78,-194.23 2001.78,-169.96 2065.8,-169.96 2065.8,-194.23"/>
+<text xml:space="preserve" text-anchor="middle" x="2033.79" y="-178.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">report.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~build.f90&#45;&gt;sourcefile~report.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge159" class="edge">
+<title>sourcefile~build.f90&#45;&gt;sourcefile~report.f90</title>
+<path fill="none" stroke="#6e00ff" stroke-dasharray="5,2" d="M2101.3,-210.09C2093.06,-206.62 2083.91,-202.77 2075.1,-199.06"/>
+<polygon fill="#6e00ff" stroke="#6e00ff" points="2076.57,-195.88 2065.99,-195.23 2073.85,-202.33 2076.57,-195.88"/>
+</g>
+<!-- sourcefile~context.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node52" class="node">
+<title>sourcefile~context.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node52"><a xlink:href="../sourcefile/context.f90.html" xlink:title="context.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1832.01,-439.23 1761.24,-439.23 1761.24,-414.96 1832.01,-414.96 1832.01,-439.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1796.62" y="-423.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">context.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~build.f90&#45;&gt;sourcefile~context.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge171" class="edge">
+<title>sourcefile~build.f90&#45;&gt;sourcefile~context.f90</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M2032.79,-509.09C1995.36,-539.25 1972.64,-511.73 1924.64,-509.09"/>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1922.64,-509.09C1878.52,-506.67 1837.79,-471.2 1815.46,-447.71"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="1818.19,-445.51 1808.85,-440.51 1813.03,-450.24 1818.19,-445.51"/>
+</g>
+<!-- sourcefile~checkpoint_manager.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node29" class="node">
+<title>sourcefile~checkpoint_manager.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node29"><a xlink:href="../sourcefile/checkpoint_manager.f90.html" xlink:title="checkpoint_manager.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1249.68,-795.23 1106.91,-795.23 1106.91,-770.96 1249.68,-770.96 1249.68,-795.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1178.29" y="-779.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">checkpoint_manager.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~checkpoint_manager.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge95" class="edge">
+<title>sourcefile~checkpoint_manager.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1106.74,-792.1C1077.67,-793.52 1044.02,-792.14 1014.77,-783.09"/>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1012.77,-783.09C987.61,-775.31 974.37,-783.57 956.64,-764.09 909.91,-712.75 964.05,-666.27 920.64,-612.09 917.06,-607.62 912.52,-603.87 907.6,-600.73"/>
+<polygon fill="#6200ff" stroke="#6200ff" points="909.63,-597.85 899.17,-596.15 906.29,-604 909.63,-597.85"/>
+</g>
+<!-- sourcefile~io.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node33" class="node">
+<title>sourcefile~io.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node33"><a xlink:href="../sourcefile/io.f90.html" xlink:title="io.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="450.19,-756.23 396.19,-756.23 396.19,-731.96 450.19,-731.96 450.19,-756.23"/>
+<text xml:space="preserve" text-anchor="middle" x="423.19" y="-740.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">io.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~checkpoint_manager.f90&#45;&gt;sourcefile~io.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge126" class="edge">
+<title>sourcefile~checkpoint_manager.f90&#45;&gt;sourcefile~io.f90</title>
+<path fill="none" stroke="#b1ff00" stroke-dasharray="5,2" d="M1012.77,-783.09C950.9,-763.95 931.59,-784.41 867.13,-778.09"/>
+<path fill="none" stroke="#b1ff00" stroke-dasharray="5,2" d="M865.13,-778.09C782.01,-769.95 798.17,-677.52 715.73,-664.09"/>
+</g>
+<!-- sourcefile~io_field_utils.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node36" class="node">
+<title>sourcefile~io_field_utils.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node36"><a xlink:href="../sourcefile/io_field_utils.f90.html" xlink:title="io_field_utils.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1062.28,-675.23 965.26,-675.23 965.26,-650.96 1062.28,-650.96 1062.28,-675.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1013.77" y="-659.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">io_field_utils.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~checkpoint_manager.f90&#45;&gt;sourcefile~io_field_utils.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge135" class="edge">
+<title>sourcefile~checkpoint_manager.f90&#45;&gt;sourcefile~io_field_utils.f90</title>
+<path fill="none" stroke="#00ff16" stroke-dasharray="5,2" d="M1160.21,-770.48C1131.73,-749.45 1074.36,-707.09 1040.82,-682.32"/>
+<polygon fill="#00ff16" stroke="#00ff16" points="1042.97,-679.56 1032.85,-676.44 1038.81,-685.19 1042.97,-679.56"/>
+</g>
+<!-- sourcefile~checkpoint_manager.f90&#45;&gt;sourcefile~io_session.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge141" class="edge">
+<title>sourcefile~checkpoint_manager.f90&#45;&gt;sourcefile~io_session.f90</title>
+<path fill="none" stroke="#00ff9b" stroke-dasharray="5,2" d="M865.13,-778.09C799.05,-771.62 781.25,-767.31 715.73,-778.09"/>
+</g>
+<!-- sourcefile~stats.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node47" class="node">
+<title>sourcefile~stats.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node47"><a xlink:href="../sourcefile/stats.f90.html" xlink:title="stats.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1042.03,-755.23 985.51,-755.23 985.51,-730.96 1042.03,-730.96 1042.03,-755.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1013.77" y="-739.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">stats.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~checkpoint_manager.f90&#45;&gt;sourcefile~stats.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge162" class="edge">
+<title>sourcefile~checkpoint_manager.f90&#45;&gt;sourcefile~stats.f90</title>
+<path fill="none" stroke="#f300ff" stroke-dasharray="5,2" d="M1126.32,-770.55C1102.8,-764.76 1075.34,-758 1053.55,-752.64"/>
+<polygon fill="#f300ff" stroke="#f300ff" points="1054.42,-749.25 1043.88,-750.25 1052.75,-756.04 1054.42,-749.25"/>
+</g>
+<!-- sourcefile~checkpoint_manager.f90&#45;&gt;sourcefile~checkpoint_state.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge168" class="edge">
+<title>sourcefile~checkpoint_manager.f90&#45;&gt;sourcefile~checkpoint_state.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M865.13,-778.09C845.27,-776.15 798.12,-789.94 762.05,-801.86"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="761.06,-798.5 752.7,-804.99 763.29,-805.13 761.06,-798.5"/>
+</g>
+<!-- sourcefile~diagnostics.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge47" class="edge">
+<title>sourcefile~diagnostics.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M400.22,-1077.46C367.39,-1058.62 307.09,-1024.08 285.17,-1012.09"/>
+</g>
+<!-- sourcefile~diagnostics.f90&#45;&gt;sourcefile~les.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge149" class="edge">
+<title>sourcefile~diagnostics.f90&#45;&gt;sourcefile~les.f90</title>
+<path fill="none" stroke="#00ffdd" stroke-dasharray="5,2" d="M376.95,-1096.37C359.34,-1098.81 339.41,-1101.57 322.63,-1103.9"/>
+<polygon fill="#00ffdd" stroke="#00ffdd" points="322.51,-1100.38 313.08,-1105.22 323.47,-1107.32 322.51,-1100.38"/>
+</g>
+<!-- sourcefile~estimate.f90&#45;&gt;sourcefile~memory_estimate.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge86" class="edge">
+<title>sourcefile~estimate.f90&#45;&gt;sourcefile~memory_estimate.f90</title>
+<path fill="none" stroke="#004eff" stroke-dasharray="5,2" d="M1901.82,-414.6C1895.22,-410.46 1887.96,-405.73 1881.51,-401.09 1741.36,-300.36 1701.12,-279.27 1580.22,-156.09 1562.03,-137.56 1564.91,-125.77 1544.22,-110.09 1540.01,-106.9 1535.34,-104.03 1530.52,-101.47"/>
+<polygon fill="#004eff" stroke="#004eff" points="1532.36,-98.47 1521.83,-97.3 1529.33,-104.78 1532.36,-98.47"/>
+</g>
+<!-- sourcefile~estimate.f90&#45;&gt;sourcefile~poisson_fft.f90~3 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge156" class="edge">
+<title>sourcefile~estimate.f90&#45;&gt;sourcefile~poisson_fft.f90~3</title>
+<path fill="none" stroke="#0016ff" stroke-dasharray="5,2" d="M1913.51,-439.5C1904.22,-452.68 1890,-474.41 1881.51,-495.09 1711.58,-908.99 2094.4,-1474.09 1646.98,-1474.09 1646.98,-1474.09 1646.98,-1474.09 1478.96,-1474.09 1293.41,-1474.09 821.97,-1680.6 653.85,-1602.09 631.27,-1591.55 638.37,-1573.23 617.85,-1559.09 530.86,-1499.15 409.65,-1467.72 340.11,-1453.63"/>
+<polygon fill="#0016ff" stroke="#0016ff" points="340.96,-1450.23 330.47,-1451.73 339.6,-1457.1 340.96,-1450.23"/>
+</g>
+<!-- sourcefile~estimate.f90&#45;&gt;sourcefile~context.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge172" class="edge">
+<title>sourcefile~estimate.f90&#45;&gt;sourcefile~context.f90</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1884.11,-427.09C1871.35,-427.09 1857.02,-427.09 1843.74,-427.09"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="1843.93,-423.59 1833.93,-427.09 1843.93,-430.59 1843.93,-423.59"/>
+</g>
+<!-- sourcefile~inflow_planes.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge50" class="edge">
+<title>sourcefile~inflow_planes.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M662.49,-1047.48C633.13,-1046.64 595.64,-1046.67 562.46,-1050.09"/>
+</g>
+<!-- sourcefile~inflow_planes.f90&#45;&gt;sourcefile~io_session.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge144" class="edge">
+<title>sourcefile~inflow_planes.f90&#45;&gt;sourcefile~io_session.f90</title>
+<path fill="none" stroke="#00ff9b" stroke-dasharray="5,2" d="M700.31,-1037.71C687.43,-1025.4 667.92,-1005.59 653.85,-986.09 618.91,-937.69 587.97,-874.4 572.65,-841.02"/>
+<polygon fill="#00ff9b" stroke="#00ff9b" points="575.84,-839.57 568.52,-831.91 569.46,-842.46 575.84,-839.57"/>
+</g>
+<!-- sourcefile~io.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge51" class="edge">
+<title>sourcefile~io.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M421.26,-756.61C416.25,-816.51 388.79,-1068.77 285.17,-1012.09"/>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M283.17,-1012.09C210.25,-972.2 167.66,-697.05 156.35,-613.86"/>
+<polygon fill="#9cff00" stroke="#9cff00" points="159.84,-613.58 155.05,-604.13 152.9,-614.5 159.84,-613.58"/>
+</g>
+<!-- sourcefile~io_base.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node35" class="node">
+<title>sourcefile~io_base.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node35"><a xlink:href="../sourcefile/io_base.f90.html" xlink:title="io_base.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="320.31,-642.23 248.04,-642.23 248.04,-617.96 320.31,-617.96 320.31,-642.23"/>
+<text xml:space="preserve" text-anchor="middle" x="284.17" y="-626.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">io_base.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~io.f90&#45;&gt;sourcefile~io_base.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge130" class="edge">
+<title>sourcefile~io.f90&#45;&gt;sourcefile~io_base.f90</title>
+<path fill="none" stroke="#2cff00" stroke-dasharray="5,2" d="M407.27,-731.67C383.59,-711.97 337.2,-673.38 308.92,-649.85"/>
+<polygon fill="#2cff00" stroke="#2cff00" points="311.17,-647.17 301.24,-643.46 306.69,-652.55 311.17,-647.17"/>
+</g>
+<!-- sourcefile~io.f90~2 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node34" class="node">
+<title>sourcefile~io.f90~2</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node34"><a xlink:href="../sourcefile/io.f90~2.html" xlink:title="io.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="450.19,-602.23 396.19,-602.23 396.19,-577.96 450.19,-577.96 450.19,-602.23"/>
+<text xml:space="preserve" text-anchor="middle" x="423.19" y="-586.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">io.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~io.f90~2&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge52" class="edge">
+<title>sourcefile~io.f90~2&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M402.39,-577.58C375.89,-562.39 327.35,-539.99 285.17,-550.09"/>
+</g>
+<!-- sourcefile~io.f90~2&#45;&gt;sourcefile~io_base.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge131" class="edge">
+<title>sourcefile~io.f90~2&#45;&gt;sourcefile~io_base.f90</title>
+<path fill="none" stroke="#2cff00" stroke-dasharray="5,2" d="M395.78,-597.8C377.56,-603.12 352.87,-610.33 331.44,-616.58"/>
+<polygon fill="#2cff00" stroke="#2cff00" points="330.65,-613.17 322.04,-619.33 332.62,-619.89 330.65,-613.17"/>
+</g>
+<!-- sourcefile~io_base.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge53" class="edge">
+<title>sourcefile~io_base.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M247.68,-619.16C233.66,-614.84 217.31,-609.81 202.2,-605.16"/>
+<polygon fill="#9cff00" stroke="#9cff00" points="203.5,-601.89 192.91,-602.3 201.44,-608.58 203.5,-601.89"/>
+</g>
+<!-- sourcefile~io_field_utils.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge98" class="edge">
+<title>sourcefile~io_field_utils.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M983.16,-650.54C974.45,-646.54 965.03,-641.9 956.64,-637.09 939.74,-627.41 937.45,-621.93 920.64,-612.09 915.7,-609.2 910.39,-606.34 905.1,-603.63"/>
+<polygon fill="#6200ff" stroke="#6200ff" points="906.92,-600.63 896.41,-599.33 903.81,-606.9 906.92,-600.63"/>
+</g>
+<!-- sourcefile~io_field_utils.f90&#45;&gt;sourcefile~io_base.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge132" class="edge">
+<title>sourcefile~io_field_utils.f90&#45;&gt;sourcefile~io_base.f90</title>
+<path fill="none" stroke="#2cff00" stroke-dasharray="5,2" d="M978.64,-650.47C949.49,-640.65 906.2,-628.33 867.13,-626.09"/>
+</g>
+<!-- sourcefile~io_manager.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge99" class="edge">
+<title>sourcefile~io_manager.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1285.44,-691.27C1248.24,-681.7 1199.04,-668.89 1179.29,-663.09"/>
+</g>
+<!-- sourcefile~io_manager.f90&#45;&gt;sourcefile~checkpoint_manager.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge120" class="edge">
+<title>sourcefile~io_manager.f90&#45;&gt;sourcefile~checkpoint_manager.f90</title>
+<path fill="none" stroke="#ff4200" stroke-dasharray="5,2" d="M1315.1,-715.66C1299,-727.44 1273.57,-745.02 1249.68,-757.09 1243.04,-760.45 1235.86,-763.6 1228.71,-766.47"/>
+<polygon fill="#ff4200" stroke="#ff4200" points="1227.81,-763.07 1219.74,-769.93 1230.33,-769.6 1227.81,-763.07"/>
+</g>
+<!-- sourcefile~snapshot_manager.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node46" class="node">
+<title>sourcefile~snapshot_manager.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node46"><a xlink:href="../sourcefile/snapshot_manager.f90.html" xlink:title="snapshot_manager.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1244.43,-715.23 1112.16,-715.23 1112.16,-690.96 1244.43,-690.96 1244.43,-715.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1178.29" y="-699.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">snapshot_manager.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~io_manager.f90&#45;&gt;sourcefile~snapshot_manager.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge161" class="edge">
+<title>sourcefile~io_manager.f90&#45;&gt;sourcefile~snapshot_manager.f90</title>
+<path fill="none" stroke="#b100ff" stroke-dasharray="5,2" d="M1285.55,-703.09C1276.2,-703.09 1266.12,-703.09 1256.03,-703.09"/>
+<polygon fill="#b100ff" stroke="#b100ff" points="1256.18,-699.59 1246.18,-703.09 1256.18,-706.59 1256.18,-699.59"/>
+</g>
+<!-- sourcefile~io_manager.f90&#45;&gt;sourcefile~stats.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge163" class="edge">
+<title>sourcefile~io_manager.f90&#45;&gt;sourcefile~stats.f90</title>
+<path fill="none" stroke="#f300ff" stroke-dasharray="5,2" d="M1288.15,-715.71C1275.8,-718.88 1262.29,-721.98 1249.68,-724.09 1181.37,-735.51 1100.7,-740.14 1053.87,-741.96"/>
+<polygon fill="#f300ff" stroke="#f300ff" points="1053.83,-738.46 1043.96,-742.32 1054.08,-745.45 1053.83,-738.46"/>
+</g>
+<!-- sourcefile~io_manager.f90&#45;&gt;sourcefile~checkpoint_state.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge169" class="edge">
+<title>sourcefile~io_manager.f90&#45;&gt;sourcefile~checkpoint_state.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1326,-715.63C1314.99,-738.19 1288.38,-785.04 1249.68,-804.09 1170.52,-843.07 913.98,-831.83 787.53,-823.5"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="787.8,-820.01 777.59,-822.83 787.33,-826.99 787.8,-820.01"/>
+</g>
+<!-- sourcefile~io_session.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge54" class="edge">
+<title>sourcefile~io_session.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M422.19,-1012.09C361.3,-1012.39 338.6,-1041.32 285.17,-1012.09"/>
+</g>
+<!-- sourcefile~io_session.f90&#45;&gt;sourcefile~io.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge128" class="edge">
+<title>sourcefile~io_session.f90&#45;&gt;sourcefile~io.f90</title>
+<path fill="none" stroke="#b1ff00" stroke-dasharray="5,2" d="M537.35,-805.54C515.42,-793.63 482.24,-775.61 457.47,-762.16"/>
+<polygon fill="#b1ff00" stroke="#b1ff00" points="459.21,-759.13 448.75,-757.43 455.87,-765.28 459.21,-759.13"/>
+</g>
+<!-- sourcefile~io_session.f90&#45;&gt;sourcefile~io_base.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge133" class="edge">
+<title>sourcefile~io_session.f90&#45;&gt;sourcefile~io_base.f90</title>
+<path fill="none" stroke="#2cff00" stroke-dasharray="5,2" d="M558.1,-830.49C549.16,-873.2 513.3,-1011.65 424.19,-1012.09"/>
+<path fill="none" stroke="#2cff00" stroke-dasharray="5,2" d="M422.19,-1012.09C345.63,-1012.47 300.31,-736.86 288.37,-653.62"/>
+<polygon fill="#2cff00" stroke="#2cff00" points="291.86,-653.3 287,-643.88 284.92,-654.27 291.86,-653.3"/>
+</g>
+<!-- sourcefile~les.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge55" class="edge">
+<title>sourcefile~les.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M272.15,-1096.58C259.19,-1081.14 238.04,-1053.54 227.04,-1026.09 167.35,-877.13 155.96,-680.75 153.79,-613.7"/>
+<polygon fill="#9cff00" stroke="#9cff00" points="157.29,-613.8 153.52,-603.9 150.3,-614 157.29,-613.8"/>
+</g>
+<!-- sourcefile~memcheck.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node40" class="node">
+<title>sourcefile~memcheck.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node40"><a xlink:href="../sourcefile/memcheck.f90.html" xlink:title="memcheck.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="2286.84,-214.23 2195.82,-214.23 2195.82,-189.96 2286.84,-189.96 2286.84,-214.23"/>
+<text xml:space="preserve" text-anchor="middle" x="2241.33" y="-198.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">memcheck.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~memcheck.f90&#45;&gt;sourcefile~memory_estimate.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge87" class="edge">
+<title>sourcefile~memcheck.f90&#45;&gt;sourcefile~memory_estimate.f90</title>
+<path fill="none" stroke="#004eff" stroke-dasharray="5,2" d="M2195.52,-190.37C2176.09,-186.19 2152.98,-182.42 2131.81,-182.09"/>
+<path fill="none" stroke="#004eff" stroke-dasharray="5,2" d="M2129.81,-182.09C2075.18,-181.24 2089.41,-105.3 2034.79,-104.09"/>
+<path fill="none" stroke="#004eff" stroke-dasharray="5,2" d="M2032.79,-104.09C1981.86,-102.96 1975.59,-142.25 1924.64,-142.09"/>
+<path fill="none" stroke="#004eff" stroke-dasharray="5,2" d="M1922.64,-142.09C1790.53,-141.69 1638.05,-116 1551.22,-98.95"/>
+<polygon fill="#004eff" stroke="#004eff" points="1551.91,-95.51 1541.42,-97 1550.54,-102.38 1551.91,-95.51"/>
+</g>
+<!-- sourcefile~memcheck.f90&#45;&gt;sourcefile~build.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge119" class="edge">
+<title>sourcefile~memcheck.f90&#45;&gt;sourcefile~build.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M2195.56,-210.34C2187.48,-211.83 2179.11,-213.37 2171.2,-214.83"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="2170.71,-211.36 2161.51,-216.62 2171.98,-218.25 2170.71,-211.36"/>
+</g>
+<!-- sourcefile~memcheck.f90&#45;&gt;sourcefile~estimate.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge123" class="edge">
+<title>sourcefile~memcheck.f90&#45;&gt;sourcefile~estimate.f90</title>
+<path fill="none" stroke="#ffc700" stroke-dasharray="5,2" d="M2129.81,-182.09C2114.95,-179.78 2112.44,-190.46 2101.8,-201.09 2025.74,-277.06 2043.06,-326.37 1965.78,-401.09 1963.25,-403.54 1960.45,-405.88 1957.55,-408.08"/>
+<polygon fill="#ffc700" stroke="#ffc700" points="1955.56,-405.19 1949.31,-413.75 1959.53,-410.96 1955.56,-405.19"/>
+</g>
+<!-- sourcefile~memcheck.f90&#45;&gt;sourcefile~report.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge160" class="edge">
+<title>sourcefile~memcheck.f90&#45;&gt;sourcefile~report.f90</title>
+<path fill="none" stroke="#6e00ff" stroke-dasharray="5,2" d="M2129.81,-182.09C2112.89,-179.46 2094.07,-178.96 2077.67,-179.3"/>
+<polygon fill="#6e00ff" stroke="#6e00ff" points="2077.61,-175.8 2067.73,-179.63 2077.84,-182.8 2077.61,-175.8"/>
+</g>
+<!-- sourcefile~memcheck.f90&#45;&gt;sourcefile~context.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge173" class="edge">
+<title>sourcefile~memcheck.f90&#45;&gt;sourcefile~context.f90</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M2032.79,-104.09C1995.62,-100.37 1854.5,-331.6 1810.69,-405.02"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="1807.83,-402.98 1805.72,-413.36 1813.84,-406.56 1807.83,-402.98"/>
+</g>
+<!-- sourcefile~memcheck_device.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node41" class="node">
+<title>sourcefile~memcheck_device.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node41"><a xlink:href="../sourcefile/memcheck_device.f90.html" xlink:title="memcheck_device.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1711.74,-439.23 1580.22,-439.23 1580.22,-414.96 1711.74,-414.96 1711.74,-439.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1645.98" y="-423.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">memcheck_device.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~memcheck_device.f90&#45;&gt;sourcefile~base_case.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge75" class="edge">
+<title>sourcefile~memcheck_device.f90&#45;&gt;sourcefile~base_case.f90</title>
+<path fill="none" stroke="#00ff4e" stroke-dasharray="5,2" d="M1597.52,-439.66C1591.5,-442.06 1585.59,-444.86 1580.22,-448.09 1561.11,-459.61 1562.88,-470.85 1544.22,-483.09 1539.38,-486.27 1534.09,-489.18 1528.7,-491.8"/>
+<polygon fill="#00ff4e" stroke="#00ff4e" points="1527.34,-488.58 1519.66,-495.89 1530.22,-494.96 1527.34,-488.58"/>
+</g>
+<!-- sourcefile~memcheck_device.f90&#45;&gt;sourcefile~memory_estimate.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge88" class="edge">
+<title>sourcefile~memcheck_device.f90&#45;&gt;sourcefile~memory_estimate.f90</title>
+<path fill="none" stroke="#004eff" stroke-dasharray="5,2" d="M1590.75,-414.48C1586.87,-412.15 1583.29,-409.37 1580.22,-406.09 1535.2,-357.87 1563.29,-325.25 1544.22,-262.09 1527.18,-205.64 1502.87,-140.68 1489.91,-107.01"/>
+<polygon fill="#004eff" stroke="#004eff" points="1493.25,-105.94 1486.37,-97.88 1486.72,-108.47 1493.25,-105.94"/>
+</g>
+<!-- sourcefile~memcheck_device.f90&#45;&gt;sourcefile~poisson_fft.f90~3 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge157" class="edge">
+<title>sourcefile~memcheck_device.f90&#45;&gt;sourcefile~poisson_fft.f90~3</title>
+<path fill="none" stroke="#0016ff" stroke-dasharray="5,2" d="M1589.16,-439.69C1585.79,-442.04 1582.74,-444.81 1580.22,-448.09 1491.17,-563.78 1609.1,-973.3 1544.22,-1104.09 1489.64,-1214.12 1456.51,-1283.09 1333.69,-1283.09 1333.69,-1283.09 1333.69,-1283.09 1012.77,-1283.09 851.46,-1283.09 811.42,-1302.53 653.85,-1337.09 592.73,-1350.5 422.93,-1401.8 336.76,-1428.2"/>
+<polygon fill="#0016ff" stroke="#0016ff" points="335.91,-1424.8 327.37,-1431.08 337.96,-1431.49 335.91,-1424.8"/>
+</g>
+<!-- sourcefile~monitoring.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge100" class="edge">
+<title>sourcefile~monitoring.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1307.76,-365.49C1300.5,-369.55 1292.61,-374.27 1285.68,-379.09 1234.86,-414.48 1238.17,-449.86 1179.29,-469.09"/>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1177.29,-469.09C1159.62,-474.87 1033.15,-506.26 1014.77,-509.09"/>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1012.77,-509.09C966,-516.31 918.83,-546.37 891.33,-566.73"/>
+<polygon fill="#6200ff" stroke="#6200ff" points="889.51,-563.72 883.66,-572.56 893.74,-569.29 889.51,-563.72"/>
+</g>
+<!-- sourcefile~poisson_fft.f90~3&#45;&gt;sourcefile~allocator.f90~3 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge33" class="edge">
+<title>sourcefile~poisson_fft.f90~3&#45;&gt;sourcefile~allocator.f90~3</title>
+<path fill="none" stroke="#ffeb00" stroke-dasharray="5,2" d="M240.28,-1431.54C228.05,-1427.97 214.64,-1424.04 202.08,-1420.37"/>
+<polygon fill="#ffeb00" stroke="#ffeb00" points="203.35,-1417.09 192.77,-1417.64 201.39,-1423.81 203.35,-1417.09"/>
+</g>
+<!-- sourcefile~postprocess.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge101" class="edge">
+<title>sourcefile~postprocess.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1130.42,-505.32C1097.8,-503.62 1053.4,-503.13 1014.77,-509.09"/>
+</g>
+<!-- sourcefile~report.f90&#45;&gt;sourcefile~memory_estimate.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge89" class="edge">
+<title>sourcefile~report.f90&#45;&gt;sourcefile~memory_estimate.f90</title>
+<path fill="none" stroke="#004eff" stroke-dasharray="5,2" d="M2012.08,-169.48C1990.91,-157.79 1956.67,-142.19 1924.64,-142.09"/>
+</g>
+<!-- sourcefile~report.f90&#45;&gt;sourcefile~estimate.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge124" class="edge">
+<title>sourcefile~report.f90&#45;&gt;sourcefile~estimate.f90</title>
+<path fill="none" stroke="#ffc700" stroke-dasharray="5,2" d="M2013.64,-194.63C2009.12,-198.45 2004.76,-203 2001.78,-208.09 1957.76,-283.43 2014.74,-328.87 1965.78,-401.09 1964.2,-403.42 1962.34,-405.58 1960.3,-407.57"/>
+<polygon fill="#ffc700" stroke="#ffc700" points="1958.49,-404.54 1952.89,-413.54 1962.88,-409.99 1958.49,-404.54"/>
+</g>
+<!-- sourcefile~report.f90&#45;&gt;sourcefile~memcheck_device.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge152" class="edge">
+<title>sourcefile~report.f90&#45;&gt;sourcefile~memcheck_device.f90</title>
+<path fill="none" stroke="#009bff" stroke-dasharray="5,2" d="M2026.64,-194.48C2005.06,-237.87 1933.55,-380.78 1924.64,-387.09"/>
+<path fill="none" stroke="#009bff" stroke-dasharray="5,2" d="M1922.64,-387.09C1890.76,-409.71 1786.36,-399.98 1747.74,-406.09 1736.69,-407.84 1725.01,-409.99 1713.68,-412.24"/>
+<polygon fill="#009bff" stroke="#009bff" points="1713.09,-408.79 1703.98,-414.21 1714.48,-415.65 1713.09,-408.79"/>
+</g>
+<!-- sourcefile~report.f90&#45;&gt;sourcefile~context.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge174" class="edge">
+<title>sourcefile~report.f90&#45;&gt;sourcefile~context.f90</title>
+<path fill="none" stroke="#00ffff" stroke-dasharray="5,2" d="M1922.64,-387.09C1909.61,-396.34 1873.32,-407.46 1843.18,-415.63"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="1842.63,-412.15 1833.87,-418.11 1844.43,-418.92 1842.63,-412.15"/>
+</g>
+<!-- sourcefile~snapshot_manager.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge102" class="edge">
+<title>sourcefile~snapshot_manager.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1134.63,-690.58C1125.14,-686.93 1115.39,-682.44 1106.91,-677.09 1088.03,-665.19 1089.95,-653.73 1070.91,-642.09 1048.44,-628.35 1040.06,-630.46 1014.77,-623.09"/>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1012.77,-623.09C977.95,-612.94 937.99,-602.9 908.75,-595.85"/>
+<polygon fill="#6200ff" stroke="#6200ff" points="909.72,-592.48 899.17,-593.56 908.08,-599.29 909.72,-592.48"/>
+</g>
+<!-- sourcefile~snapshot_manager.f90&#45;&gt;sourcefile~io.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge129" class="edge">
+<title>sourcefile~snapshot_manager.f90&#45;&gt;sourcefile~io.f90</title>
+<path fill="none" stroke="#b1ff00" stroke-dasharray="5,2" d="M1111.94,-703.23C1049.17,-703.28 951.67,-703.14 867.13,-702.09"/>
+<path fill="none" stroke="#b1ff00" stroke-dasharray="5,2" d="M865.13,-702.09C796.62,-701.24 783.36,-675.11 715.73,-664.09"/>
+</g>
+<!-- sourcefile~snapshot_manager.f90&#45;&gt;sourcefile~io_base.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge134" class="edge">
+<title>sourcefile~snapshot_manager.f90&#45;&gt;sourcefile~io_base.f90</title>
+<path fill="none" stroke="#2cff00" stroke-dasharray="5,2" d="M1012.77,-623.09C950.62,-604.97 931.77,-629.8 867.13,-626.09"/>
+<path fill="none" stroke="#2cff00" stroke-dasharray="5,2" d="M865.13,-626.09C667.11,-614.73 430.43,-623.22 331.85,-627.74"/>
+<polygon fill="#2cff00" stroke="#2cff00" points="331.86,-624.24 322.03,-628.2 332.18,-631.23 331.86,-624.24"/>
+</g>
+<!-- sourcefile~snapshot_manager.f90&#45;&gt;sourcefile~io_field_utils.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge136" class="edge">
+<title>sourcefile~snapshot_manager.f90&#45;&gt;sourcefile~io_field_utils.f90</title>
+<path fill="none" stroke="#00ff16" stroke-dasharray="5,2" d="M1126.32,-690.55C1109.6,-686.43 1090.87,-681.82 1073.62,-677.57"/>
+<polygon fill="#00ff16" stroke="#00ff16" points="1074.54,-674.2 1063.99,-675.21 1072.87,-680.99 1074.54,-674.2"/>
+</g>
+<!-- sourcefile~snapshot_manager.f90&#45;&gt;sourcefile~io_session.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge145" class="edge">
+<title>sourcefile~snapshot_manager.f90&#45;&gt;sourcefile~io_session.f90</title>
+<path fill="none" stroke="#00ff9b" stroke-dasharray="5,2" d="M865.13,-702.09C756.69,-694.94 639.61,-764.6 588.64,-799.24"/>
+<polygon fill="#00ff9b" stroke="#00ff9b" points="586.83,-796.24 580.6,-804.81 590.81,-802 586.83,-796.24"/>
+</g>
+<!-- sourcefile~stats.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge103" class="edge">
+<title>sourcefile~stats.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M998.62,-730.5C986.46,-719.18 968.99,-701.68 956.64,-684.09 936.08,-654.81 946.08,-637.25 920.64,-612.09 916.8,-608.3 912.3,-604.97 907.57,-602.07"/>
+<polygon fill="#6200ff" stroke="#6200ff" points="909.46,-599.12 899,-597.45 906.14,-605.28 909.46,-599.12"/>
+</g>
+<!-- sourcefile~stats.f90&#45;&gt;sourcefile~io_session.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge146" class="edge">
+<title>sourcefile~stats.f90&#45;&gt;sourcefile~io_session.f90</title>
+<path fill="none" stroke="#00ff9b" stroke-dasharray="5,2" d="M985.13,-745C932.39,-748.93 813.89,-759.21 715.73,-778.09"/>
+<path fill="none" stroke="#00ff9b" stroke-dasharray="5,2" d="M713.73,-778.09C679.51,-783.73 641.79,-793.69 612.58,-802.27"/>
+<polygon fill="#00ff9b" stroke="#00ff9b" points="611.86,-798.83 603.28,-805.04 613.86,-805.54 611.86,-798.83"/>
+</g>
+<!-- sourcefile~tdsops_setup.f90&#45;&gt;sourcefile~backend.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge59" class="edge">
+<title>sourcefile~tdsops_setup.f90&#45;&gt;sourcefile~backend.f90</title>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M534.11,-1022.61C500.11,-1037.95 443.07,-1060.68 424.19,-1050.09"/>
+<path fill="none" stroke="#9cff00" stroke-dasharray="5,2" d="M422.19,-1050.09C367.08,-1019.18 340.62,-1042.42 285.17,-1012.09"/>
+</g>
+<!-- sourcefile~turbine_setup.f90&#45;&gt;sourcefile~adm.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge30" class="edge">
+<title>sourcefile~turbine_setup.f90&#45;&gt;sourcefile~adm.f90</title>
+<path fill="none" stroke="#ff7500" stroke-dasharray="5,2" d="M1454.68,-1095.57C1404.41,-1120.09 1284.81,-1171.64 1179.29,-1165.09"/>
+<path fill="none" stroke="#ff7500" stroke-dasharray="5,2" d="M1177.29,-1165.09C1122.79,-1165.68 1120.24,-1127.27 1070.91,-1104.09 1065,-1101.31 1058.61,-1098.63 1052.33,-1096.17"/>
+<polygon fill="#ff7500" stroke="#ff7500" points="1053.99,-1093.06 1043.4,-1092.79 1051.51,-1099.61 1053.99,-1093.06"/>
+</g>
+<!-- sourcefile~turbine_setup.f90&#45;&gt;sourcefile~alm.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge35" class="edge">
+<title>sourcefile~turbine_setup.f90&#45;&gt;sourcefile~alm.f90</title>
+<path fill="none" stroke="#d7ff00" stroke-dasharray="5,2" d="M1177.29,-1165.09C1133.24,-1165.57 1084.36,-1179.51 1051.82,-1190.8"/>
+<polygon fill="#d7ff00" stroke="#d7ff00" points="1050.7,-1187.49 1042.46,-1194.15 1053.05,-1194.08 1050.7,-1187.49"/>
+</g>
+<!-- sourcefile~turbine_setup.f90&#45;&gt;sourcefile~solver.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge105" class="edge">
+<title>sourcefile~turbine_setup.f90&#45;&gt;sourcefile~solver.f90</title>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1475.27,-1070.64C1465.11,-1036.11 1436.09,-936.14 1415.7,-852.09 1397.49,-777.04 1437.34,-733.5 1379.7,-682.09 1312.93,-622.54 1265.13,-688.31 1179.29,-663.09"/>
+<path fill="none" stroke="#6200ff" stroke-dasharray="5,2" d="M1177.29,-663.09C1145.68,-653.47 1135.73,-655.27 1106.91,-639.09 1088.75,-628.89 1090.06,-617.27 1070.91,-609.09 1018.38,-586.66 951.67,-583.31 909.17,-583.94"/>
+<polygon fill="#6200ff" stroke="#6200ff" points="909.29,-580.43 899.37,-584.17 909.45,-587.43 909.29,-580.43"/>
+</g>
+<!-- sourcefile~turbine_setup.f90&#45;&gt;sourcefile~turbine_dummy.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge110" class="edge">
+<title>sourcefile~turbine_setup.f90&#45;&gt;sourcefile~turbine_dummy.f90</title>
+<path fill="none" stroke="#ff00eb" stroke-dasharray="5,2" d="M1177.29,-1165.09C1135.14,-1165.55 1088.56,-1152.64 1056.11,-1141.37"/>
+<polygon fill="#ff00eb" stroke="#ff00eb" points="1057.7,-1138.22 1047.1,-1138.14 1055.34,-1144.81 1057.7,-1138.22"/>
+</g>
+<!-- sourcefile~turbine_setup.f90&#45;&gt;sourcefile~turbine_model.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge115" class="edge">
+<title>sourcefile~turbine_setup.f90&#45;&gt;sourcefile~turbine_model.f90</title>
+<path fill="none" stroke="#ff00b0" stroke-dasharray="5,2" d="M1177.29,-1165.09C1105.07,-1165.88 1083.1,-1188.52 1014.77,-1165.09"/>
+<path fill="none" stroke="#ff00b0" stroke-dasharray="5,2" d="M1012.77,-1165.09C987.36,-1156.37 957.94,-1155.07 932.23,-1156.52"/>
+<polygon fill="#ff00b0" stroke="#ff00b0" points="932.31,-1153 922.59,-1157.22 932.82,-1159.99 932.31,-1153"/>
+</g>
+<!-- sourcefile~turbine_setup.f90&#45;&gt;sourcefile~io_manager.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge138" class="edge">
+<title>sourcefile~turbine_setup.f90&#45;&gt;sourcefile~io_manager.f90</title>
+<path fill="none" stroke="#00ff58" stroke-dasharray="5,2" d="M1474.29,-1070.88C1453.59,-1016.73 1369.9,-797.81 1342.45,-726.02"/>
+<polygon fill="#00ff58" stroke="#00ff58" points="1345.8,-724.95 1338.95,-716.86 1339.26,-727.45 1345.8,-724.95"/>
+</g>
+<!-- sourcefile~xcompact.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_node50" class="node">
+<title>sourcefile~xcompact.f90</title>
+<g id="a_sourcefile~~allocator.f90~2~~AfferentGraph_node50"><a xlink:href="../sourcefile/xcompact.f90.html" xlink:title="xcompact.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="1965.78,-600.23 1881.51,-600.23 1881.51,-575.96 1965.78,-575.96 1965.78,-600.23"/>
+<text xml:space="preserve" text-anchor="middle" x="1923.64" y="-584.49" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">xcompact.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~xcompact.f90&#45;&gt;sourcefile~base_case.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge78" class="edge">
+<title>sourcefile~xcompact.f90&#45;&gt;sourcefile~base_case.f90</title>
+<path fill="none" stroke="#00ff4e" stroke-dasharray="5,2" d="M1881.26,-594.92C1814.66,-603.98 1681,-614.13 1580.22,-570.09 1559.77,-561.16 1562.88,-547.33 1544.22,-535.09 1539.38,-531.92 1534.09,-529.01 1528.7,-526.38"/>
+<polygon fill="#00ff4e" stroke="#00ff4e" points="1530.22,-523.23 1519.66,-522.3 1527.34,-529.6 1530.22,-523.23"/>
+</g>
+<!-- sourcefile~xcompact.f90&#45;&gt;sourcefile~case_factory.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge80" class="edge">
+<title>sourcefile~xcompact.f90&#45;&gt;sourcefile~case_factory.f90</title>
+<path fill="none" stroke="#00ff89" stroke-dasharray="5,2" d="M1882.4,-575.54C1871.69,-572.2 1859.98,-568.54 1848.78,-565.05"/>
+<polygon fill="#00ff89" stroke="#00ff89" points="1849.83,-561.71 1839.24,-562.07 1847.74,-568.39 1849.83,-561.71"/>
+</g>
+<!-- sourcefile~xcompact.f90&#45;&gt;sourcefile~setup.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge92" class="edge">
+<title>sourcefile~xcompact.f90&#45;&gt;sourcefile~setup.f90</title>
+<path fill="none" stroke="#2700ff" stroke-dasharray="5,2" d="M1905.55,-600.45C1896.66,-607.93 1886.62,-618.29 1881.51,-630.09 1843.61,-717.66 1910.29,-1418.03 1845.51,-1488.09 1785.17,-1553.35 1735.86,-1512.09 1646.98,-1512.09 1646.98,-1512.09 1646.98,-1512.09 865.13,-1512.09 770.62,-1512.09 746.08,-1508.72 653.85,-1488.09 636.85,-1484.29 618.58,-1478.46 602.87,-1472.88"/>
+<polygon fill="#2700ff" stroke="#2700ff" points="604.48,-1469.74 593.88,-1469.6 602.08,-1476.31 604.48,-1469.74"/>
+</g>
+<!-- sourcefile~checkpoint_state.f90&#45;&gt;sourcefile~io_session.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge142" class="edge">
+<title>sourcefile~checkpoint_state.f90&#45;&gt;sourcefile~io_session.f90</title>
+<path fill="none" stroke="#00ff9b" stroke-dasharray="5,2" d="M653.51,-818.09C641.15,-818.09 628.22,-818.09 616.1,-818.09"/>
+<polygon fill="#00ff9b" stroke="#00ff9b" points="616.3,-814.59 606.3,-818.09 616.3,-821.59 616.3,-814.59"/>
+</g>
+<!-- sourcefile~context.f90&#45;&gt;sourcefile~io.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge127" class="edge">
+<title>sourcefile~context.f90&#45;&gt;sourcefile~io.f90</title>
+<path fill="none" stroke="#b1ff00" stroke-dasharray="5,2" d="M1790.17,-439.56C1775.95,-471.48 1737.08,-554.7 1711.74,-570.09 1424.54,-744.58 1268.56,-484.05 956.64,-609.09 937.04,-616.95 939.97,-631.6 920.64,-640.09 836.69,-676.96 806.23,-678.83 715.73,-664.09"/>
+<path fill="none" stroke="#b1ff00" stroke-dasharray="5,2" d="M713.73,-664.09C617.79,-649.24 508.26,-698.3 455.65,-726.17"/>
+<polygon fill="#b1ff00" stroke="#b1ff00" points="454.07,-723.04 446.94,-730.88 457.4,-729.2 454.07,-723.04"/>
+</g>
+<!-- sourcefile~context.f90&#45;&gt;sourcefile~memcheck_device.f90 -->
+<g id="sourcefile~~allocator.f90~2~~AfferentGraph_edge151" class="edge">
+<title>sourcefile~context.f90&#45;&gt;sourcefile~memcheck_device.f90</title>
+<path fill="none" stroke="#009bff" stroke-dasharray="5,2" d="M1760.77,-427.09C1749.56,-427.09 1736.65,-427.09 1723.65,-427.09"/>
+<polygon fill="#009bff" stroke="#009bff" points="1723.75,-423.59 1713.75,-427.09 1723.75,-430.59 1723.75,-423.59"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var pansourcefileallocatorf902AfferentGraph = svgPanZoom('#sourcefileallocatorf902AfferentGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#AfferentGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="AfferentGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="200pt" height="32pt"
+ viewBox="0.00 0.00 200.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 195.52,-28.27 195.52,4 -4,4"/>
+<!-- Source File -->
+<g id="node1" class="node">
+<title>Source File</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Source File</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="191.52,-24.27 87.75,-24.27 87.75,0 191.52,0 191.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="139.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a file to a file which it depends on. A file
+is dependent upon another if the latter must be compiled before the former
+can be.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+<br>
+      <section>
+        <h2><span class="anchor" id="src"></span>Source Code</h2>
+        <div class="hl codehilite"><pre><span></span><a id="ln-1" name="ln-1" href="#ln-1"></a><span class="k">module </span><span class="n">m_allocator</span>
+<a id="ln-2" name="ln-2" href="#ln-2"></a><span class="w">  </span><span class="k">use </span><span class="n">m_common</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">DIR_X</span><span class="p">,</span><span class="w"> </span><span class="n">DIR_Y</span><span class="p">,</span><span class="w"> </span><span class="n">DIR_Z</span><span class="p">,</span><span class="w"> </span><span class="n">DIR_C</span><span class="p">,</span><span class="w"> </span><span class="n">NULL_LOC</span>
+<a id="ln-3" name="ln-3" href="#ln-3"></a><span class="w">  </span><span class="k">use </span><span class="n">m_field</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">field_t</span>
+<a id="ln-4" name="ln-4" href="#ln-4"></a>
+<a id="ln-5" name="ln-5" href="#ln-5"></a><span class="w">  </span><span class="k">implicit none</span>
+<a id="ln-6" name="ln-6" href="#ln-6"></a>
+<a id="ln-7" name="ln-7" href="#ln-7"></a><span class="k">  type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">allocator_t</span>
+<a id="ln-8" name="ln-8" href="#ln-8"></a><span class="w">     </span><span class="c">!! An instance of type allocator_t is responsible for the</span>
+<a id="ln-9" name="ln-9" href="#ln-9"></a><span class="w">     </span><span class="c">!! maintenance of a linked list of instances of equal size</span>
+<a id="ln-10" name="ln-10" href="#ln-10"></a><span class="w">     </span><span class="c">!! [[m_allocator(module):field_t(type)]] objects:</span>
+<a id="ln-11" name="ln-11" href="#ln-11"></a><span class="w">     </span><span class="c">!!</span>
+<a id="ln-12" name="ln-12" href="#ln-12"></a><span class="w">     </span><span class="c">!! ```</span>
+<a id="ln-13" name="ln-13" href="#ln-13"></a><span class="w">     </span><span class="c">!!       ---- ---- ----     ---- ---- ----</span>
+<a id="ln-14" name="ln-14" href="#ln-14"></a><span class="w">     </span><span class="c">!! ...--&gt;|id=1|data|next|--&gt;|id=0|data|next|--&gt;null()</span>
+<a id="ln-15" name="ln-15" href="#ln-15"></a><span class="w">     </span><span class="c">!!       ---- ---- ----     ---- ---- ----</span>
+<a id="ln-16" name="ln-16" href="#ln-16"></a><span class="w">     </span><span class="c">!! ```</span>
+<a id="ln-17" name="ln-17" href="#ln-17"></a><span class="w">     </span><span class="c">!!</span>
+<a id="ln-18" name="ln-18" href="#ln-18"></a><span class="w">     </span><span class="c">!! the last block's `next` pointer being non associated.</span>
+<a id="ln-19" name="ln-19" href="#ln-19"></a><span class="w">     </span><span class="c">!!</span>
+<a id="ln-20" name="ln-20" href="#ln-20"></a><span class="w">     </span><span class="c">!! User code can request access to a memory block by using the</span>
+<a id="ln-21" name="ln-21" href="#ln-21"></a><span class="w">     </span><span class="c">!! type bound procedure</span>
+<a id="ln-22" name="ln-22" href="#ln-22"></a><span class="w">     </span><span class="c">!! [[m_allocator(module):get_block(function)]].  If the list is</span>
+<a id="ln-23" name="ln-23" href="#ln-23"></a><span class="w">     </span><span class="c">!! not empty, a pointer to the first block on the list is</span>
+<a id="ln-24" name="ln-24" href="#ln-24"></a><span class="w">     </span><span class="c">!! returned and the block is detached from the list.  If the list</span>
+<a id="ln-25" name="ln-25" href="#ln-25"></a><span class="w">     </span><span class="c">!! is empty (i.e. all initially allocated blocks are currently</span>
+<a id="ln-26" name="ln-26" href="#ln-26"></a><span class="w">     </span><span class="c">!! referenced to) then a new block is allocated before a pointer</span>
+<a id="ln-27" name="ln-27" href="#ln-27"></a><span class="w">     </span><span class="c">!! to it is returned.</span>
+<a id="ln-28" name="ln-28" href="#ln-28"></a><span class="w">     </span><span class="c">!!</span>
+<a id="ln-29" name="ln-29" href="#ln-29"></a><span class="w">     </span><span class="c">!! In order to reuse memory it is important that user code</span>
+<a id="ln-30" name="ln-30" href="#ln-30"></a><span class="w">     </span><span class="c">!! release blocks when they are not needed anymore.  This is done</span>
+<a id="ln-31" name="ln-31" href="#ln-31"></a><span class="w">     </span><span class="c">!! by calling the type bound procedure</span>
+<a id="ln-32" name="ln-32" href="#ln-32"></a><span class="w">     </span><span class="c">!! [[m_allocator(module):release_block(subroutine)]].  The</span>
+<a id="ln-33" name="ln-33" href="#ln-33"></a><span class="w">     </span><span class="c">!! released block is then pushed in front of the block list.</span>
+<a id="ln-34" name="ln-34" href="#ln-34"></a>
+<a id="ln-35" name="ln-35" href="#ln-35"></a><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ngrid</span><span class="p">,</span><span class="w"> </span><span class="n">sz</span>
+<a id="ln-36" name="ln-36" href="#ln-36"></a><span class="w">    </span><span class="c">!&gt; The id for the next allocated block.  This counter is</span>
+<a id="ln-37" name="ln-37" href="#ln-37"></a><span class="w">    </span><span class="c">!&gt; incremented each time a new block is allocated.</span>
+<a id="ln-38" name="ln-38" href="#ln-38"></a><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">next_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<a id="ln-39" name="ln-39" href="#ln-39"></a><span class="w">    </span><span class="c">!&gt; padded dimensions and n_groups in all 'dir's</span>
+<a id="ln-40" name="ln-40" href="#ln-40"></a><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dims_padded_dir</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
+<a id="ln-41" name="ln-41" href="#ln-41"></a><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_groups_dir</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<a id="ln-42" name="ln-42" href="#ln-42"></a><span class="w">    </span><span class="c">!&gt; The pointer to the first block on the list.  Non associated if</span>
+<a id="ln-43" name="ln-43" href="#ln-43"></a><span class="w">    </span><span class="c">!&gt; the list is empty</span>
+<a id="ln-44" name="ln-44" href="#ln-44"></a><span class="w">    </span><span class="c">! TODO: Rename first to head</span>
+<a id="ln-45" name="ln-45" href="#ln-45"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">field_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+<a id="ln-46" name="ln-46" href="#ln-46"></a><span class="w">  </span><span class="k">contains</span>
+<a id="ln-47" name="ln-47" href="#ln-47"></a><span class="k">    procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">get_block</span>
+<a id="ln-48" name="ln-48" href="#ln-48"></a><span class="w">    </span><span class="k">procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">release_block</span>
+<a id="ln-49" name="ln-49" href="#ln-49"></a><span class="w">    </span><span class="k">procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">create_block</span>
+<a id="ln-50" name="ln-50" href="#ln-50"></a><span class="w">    </span><span class="k">procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">get_block_ids</span>
+<a id="ln-51" name="ln-51" href="#ln-51"></a><span class="w">    </span><span class="k">procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">destroy</span>
+<a id="ln-52" name="ln-52" href="#ln-52"></a><span class="w">    </span><span class="k">procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">get_padded_dims</span>
+<a id="ln-53" name="ln-53" href="#ln-53"></a><span class="w">    </span><span class="k">procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">get_n_groups</span>
+<a id="ln-54" name="ln-54" href="#ln-54"></a><span class="w">  </span><span class="k">end type </span><span class="n">allocator_t</span>
+<a id="ln-55" name="ln-55" href="#ln-55"></a>
+<a id="ln-56" name="ln-56" href="#ln-56"></a><span class="w">  </span><span class="k">interface </span><span class="n">allocator_t</span>
+<a id="ln-57" name="ln-57" href="#ln-57"></a><span class="w">    </span><span class="k">module procedure </span><span class="n">allocator_init</span>
+<a id="ln-58" name="ln-58" href="#ln-58"></a><span class="w">  </span><span class="k">end interface </span><span class="n">allocator_t</span>
+<a id="ln-59" name="ln-59" href="#ln-59"></a>
+<a id="ln-60" name="ln-60" href="#ln-60"></a><span class="k">contains</span>
+<a id="ln-61" name="ln-61" href="#ln-61"></a>
+<a id="ln-62" name="ln-62" href="#ln-62"></a><span class="k">  pure </span><span class="kt">integer </span><span class="k">function </span><span class="n">padded_dim</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">sz</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">n_padded</span><span class="p">)</span>
+<a id="ln-63" name="ln-63" href="#ln-63"></a><span class="w">    </span><span class="c">!! Smallest multiple of sz that is &gt;= n. Used for the x/y padding in</span>
+<a id="ln-64" name="ln-64" href="#ln-64"></a><span class="w">    </span><span class="c">!! allocator_init; z is never padded so is not covered here.</span>
+<a id="ln-65" name="ln-65" href="#ln-65"></a><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">sz</span>
+<a id="ln-66" name="ln-66" href="#ln-66"></a>
+<a id="ln-67" name="ln-67" href="#ln-67"></a><span class="w">    </span><span class="n">n_padded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">sz</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sz</span>
+<a id="ln-68" name="ln-68" href="#ln-68"></a><span class="w">  </span><span class="k">end function </span><span class="n">padded_dim</span>
+<a id="ln-69" name="ln-69" href="#ln-69"></a>
+<a id="ln-70" name="ln-70" href="#ln-70"></a><span class="w">  </span><span class="k">function </span><span class="n">allocator_init</span><span class="p">(</span><span class="n">dims</span><span class="p">,</span><span class="w"> </span><span class="n">sz</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">allocator</span><span class="p">)</span>
+<a id="ln-71" name="ln-71" href="#ln-71"></a><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dims</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">sz</span>
+<a id="ln-72" name="ln-72" href="#ln-72"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">allocator_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">allocator</span>
+<a id="ln-73" name="ln-73" href="#ln-73"></a>
+<a id="ln-74" name="ln-74" href="#ln-74"></a><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nx</span><span class="p">,</span><span class="w"> </span><span class="n">ny</span><span class="p">,</span><span class="w"> </span><span class="n">nz</span><span class="p">,</span><span class="w"> </span><span class="n">nx_padded</span><span class="p">,</span><span class="w"> </span><span class="n">ny_padded</span><span class="p">,</span><span class="w"> </span><span class="n">nz_padded</span>
+<a id="ln-75" name="ln-75" href="#ln-75"></a>
+<a id="ln-76" name="ln-76" href="#ln-76"></a><span class="w">    </span><span class="n">nx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dims</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="n">ny</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dims</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="n">nz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dims</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<a id="ln-77" name="ln-77" href="#ln-77"></a>
+<a id="ln-78" name="ln-78" href="#ln-78"></a><span class="w">    </span><span class="c">! Apply padding based on sz</span>
+<a id="ln-79" name="ln-79" href="#ln-79"></a><span class="w">    </span><span class="n">nx_padded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">padded_dim</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span><span class="w"> </span><span class="n">sz</span><span class="p">)</span>
+<a id="ln-80" name="ln-80" href="#ln-80"></a><span class="w">    </span><span class="n">ny_padded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">padded_dim</span><span class="p">(</span><span class="n">ny</span><span class="p">,</span><span class="w"> </span><span class="n">sz</span><span class="p">)</span>
+<a id="ln-81" name="ln-81" href="#ln-81"></a><span class="w">    </span><span class="c">! Current reorder functions do not require a padding in z-direction.</span>
+<a id="ln-82" name="ln-82" href="#ln-82"></a><span class="w">    </span><span class="n">nz_padded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nz</span>
+<a id="ln-83" name="ln-83" href="#ln-83"></a>
+<a id="ln-84" name="ln-84" href="#ln-84"></a><span class="w">    </span><span class="n">allocator</span><span class="p">%</span><span class="n">ngrid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nx_padded</span><span class="o">*</span><span class="n">ny_padded</span><span class="o">*</span><span class="n">nz_padded</span>
+<a id="ln-85" name="ln-85" href="#ln-85"></a><span class="w">    </span><span class="n">allocator</span><span class="p">%</span><span class="n">sz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sz</span>
+<a id="ln-86" name="ln-86" href="#ln-86"></a>
+<a id="ln-87" name="ln-87" href="#ln-87"></a><span class="w">    </span><span class="n">allocator</span><span class="p">%</span><span class="n">n_groups_dir</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">ny_padded</span><span class="o">*</span><span class="n">nz_padded</span><span class="o">/</span><span class="n">sz</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-88" name="ln-88" href="#ln-88"></a><span class="w">                                   </span><span class="n">nx_padded</span><span class="o">*</span><span class="n">nz_padded</span><span class="o">/</span><span class="n">sz</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-89" name="ln-89" href="#ln-89"></a><span class="w">                                   </span><span class="n">nx_padded</span><span class="o">*</span><span class="n">ny_padded</span><span class="o">/</span><span class="n">sz</span><span class="p">]</span>
+<a id="ln-90" name="ln-90" href="#ln-90"></a>
+<a id="ln-91" name="ln-91" href="#ln-91"></a><span class="w">    </span><span class="n">allocator</span><span class="p">%</span><span class="n">dims_padded_dir</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">sz</span><span class="p">,</span><span class="w"> </span><span class="n">nx_padded</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-92" name="ln-92" href="#ln-92"></a><span class="w">                                       </span><span class="n">allocator</span><span class="p">%</span><span class="n">n_groups_dir</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+<a id="ln-93" name="ln-93" href="#ln-93"></a><span class="w">    </span><span class="n">allocator</span><span class="p">%</span><span class="n">dims_padded_dir</span><span class="p">(:,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">sz</span><span class="p">,</span><span class="w"> </span><span class="n">ny_padded</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-94" name="ln-94" href="#ln-94"></a><span class="w">                                       </span><span class="n">allocator</span><span class="p">%</span><span class="n">n_groups_dir</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+<a id="ln-95" name="ln-95" href="#ln-95"></a><span class="w">    </span><span class="n">allocator</span><span class="p">%</span><span class="n">dims_padded_dir</span><span class="p">(:,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">sz</span><span class="p">,</span><span class="w"> </span><span class="n">nz_padded</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-96" name="ln-96" href="#ln-96"></a><span class="w">                                       </span><span class="n">allocator</span><span class="p">%</span><span class="n">n_groups_dir</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<a id="ln-97" name="ln-97" href="#ln-97"></a><span class="w">    </span><span class="n">allocator</span><span class="p">%</span><span class="n">dims_padded_dir</span><span class="p">(:,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">nx_padded</span><span class="p">,</span><span class="w"> </span><span class="n">ny_padded</span><span class="p">,</span><span class="w"> </span><span class="n">nz_padded</span><span class="p">]</span>
+<a id="ln-98" name="ln-98" href="#ln-98"></a>
+<a id="ln-99" name="ln-99" href="#ln-99"></a><span class="w">  </span><span class="k">end function </span><span class="n">allocator_init</span>
+<a id="ln-100" name="ln-100" href="#ln-100"></a>
+<a id="ln-101" name="ln-101" href="#ln-101"></a><span class="w">  </span><span class="k">function </span><span class="n">create_block</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">next</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">ptr</span><span class="p">)</span>
+<a id="ln-102" name="ln-102" href="#ln-102"></a><span class="w">    </span><span class="c">!! Allocate memory for a new block and return a pointer to a new</span>
+<a id="ln-103" name="ln-103" href="#ln-103"></a><span class="w">    </span><span class="c">!! [[m_allocator(module):field_t(type)]] object.</span>
+<a id="ln-104" name="ln-104" href="#ln-104"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">allocator_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+<a id="ln-105" name="ln-105" href="#ln-105"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">field_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">next</span>
+<a id="ln-106" name="ln-106" href="#ln-106"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">field_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">newblock</span>
+<a id="ln-107" name="ln-107" href="#ln-107"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">field_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ptr</span>
+<a id="ln-108" name="ln-108" href="#ln-108"></a><span class="w">    </span><span class="n">self</span><span class="p">%</span><span class="n">next_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">next_id</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<a id="ln-109" name="ln-109" href="#ln-109"></a><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">newblock</span><span class="p">)</span>
+<a id="ln-110" name="ln-110" href="#ln-110"></a><span class="w">    </span><span class="c">! `next` is passed on as the polymorphic pointer it is, the way</span>
+<a id="ln-111" name="ln-111" href="#ln-111"></a><span class="w">    </span><span class="c">! create_block_omptgt does.  It is the head of the block list, so it is</span>
+<a id="ln-112" name="ln-112" href="#ln-112"></a><span class="w">    </span><span class="c">! null for the very first block, which SELECT TYPE cannot be given.</span>
+<a id="ln-113" name="ln-113" href="#ln-113"></a><span class="w">    </span><span class="n">newblock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">field_t</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">ngrid</span><span class="p">,</span><span class="w"> </span><span class="n">next</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="o">=</span><span class="n">self</span><span class="p">%</span><span class="n">next_id</span><span class="p">)</span>
+<a id="ln-114" name="ln-114" href="#ln-114"></a><span class="w">    </span><span class="n">ptr</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">newblock</span>
+<a id="ln-115" name="ln-115" href="#ln-115"></a><span class="w">  </span><span class="k">end function </span><span class="n">create_block</span>
+<a id="ln-116" name="ln-116" href="#ln-116"></a>
+<a id="ln-117" name="ln-117" href="#ln-117"></a><span class="w">  </span><span class="k">function </span><span class="n">get_block</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">dir</span><span class="p">,</span><span class="w"> </span><span class="n">data_loc</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+<a id="ln-118" name="ln-118" href="#ln-118"></a><span class="w">    </span><span class="c">!! Return a pointer to the first available memory block, i.e. the</span>
+<a id="ln-119" name="ln-119" href="#ln-119"></a><span class="w">    </span><span class="c">!! current head of the block list.  If the list is empty, allocate</span>
+<a id="ln-120" name="ln-120" href="#ln-120"></a><span class="w">    </span><span class="c">!! a new block with [[m_allocator(module):create_block(function)]]</span>
+<a id="ln-121" name="ln-121" href="#ln-121"></a><span class="w">    </span><span class="c">!! first.</span>
+<a id="ln-122" name="ln-122" href="#ln-122"></a><span class="w">    </span><span class="c">!!</span>
+<a id="ln-123" name="ln-123" href="#ln-123"></a><span class="w">    </span><span class="c">!! Example</span>
+<a id="ln-124" name="ln-124" href="#ln-124"></a><span class="w">    </span><span class="c">!! ```</span>
+<a id="ln-125" name="ln-125" href="#ln-125"></a><span class="w">    </span><span class="c">!! f%data =&gt; get_block()</span>
+<a id="ln-126" name="ln-126" href="#ln-126"></a><span class="w">    </span><span class="c">!! ```</span>
+<a id="ln-127" name="ln-127" href="#ln-127"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">allocator_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+<a id="ln-128" name="ln-128" href="#ln-128"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">field_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">handle</span>
+<a id="ln-129" name="ln-129" href="#ln-129"></a><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dir</span>
+<a id="ln-130" name="ln-130" href="#ln-130"></a><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">data_loc</span>
+<a id="ln-131" name="ln-131" href="#ln-131"></a><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dims</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<a id="ln-132" name="ln-132" href="#ln-132"></a><span class="w">    </span><span class="c">! If the list is empty, allocate a new block before returning a</span>
+<a id="ln-133" name="ln-133" href="#ln-133"></a><span class="w">    </span><span class="c">! pointer to it.</span>
+<a id="ln-134" name="ln-134" href="#ln-134"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">first</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<a id="ln-135" name="ln-135" href="#ln-135"></a><span class="w">      </span><span class="c">! Construct a field_t. This effectively allocates</span>
+<a id="ln-136" name="ln-136" href="#ln-136"></a><span class="w">      </span><span class="c">! storage space.</span>
+<a id="ln-137" name="ln-137" href="#ln-137"></a><span class="w">      </span><span class="n">self</span><span class="p">%</span><span class="n">first</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">create_block</span><span class="p">(</span><span class="n">next</span><span class="o">=</span><span class="n">self</span><span class="p">%</span><span class="n">first</span><span class="p">)</span>
+<a id="ln-138" name="ln-138" href="#ln-138"></a><span class="w">    </span><span class="k">end if</span>
+<a id="ln-139" name="ln-139" href="#ln-139"></a><span class="k">    </span><span class="n">handle</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">first</span>
+<a id="ln-140" name="ln-140" href="#ln-140"></a><span class="w">    </span><span class="n">self</span><span class="p">%</span><span class="n">first</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">first</span><span class="p">%</span><span class="n">next</span><span class="w"> </span><span class="c">! 2nd block becomes head block</span>
+<a id="ln-141" name="ln-141" href="#ln-141"></a><span class="w">    </span><span class="n">handle</span><span class="p">%</span><span class="n">next</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span><span class="w"> </span><span class="c">! Detach ex-head block from the block list</span>
+<a id="ln-142" name="ln-142" href="#ln-142"></a>
+<a id="ln-143" name="ln-143" href="#ln-143"></a><span class="w">    </span><span class="c">! Store direction info in the field type.</span>
+<a id="ln-144" name="ln-144" href="#ln-144"></a><span class="w">    </span><span class="n">handle</span><span class="p">%</span><span class="n">dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dir</span>
+<a id="ln-145" name="ln-145" href="#ln-145"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">data_loc</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<a id="ln-146" name="ln-146" href="#ln-146"></a><span class="k">      </span><span class="n">handle</span><span class="p">%</span><span class="n">data_loc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data_loc</span>
+<a id="ln-147" name="ln-147" href="#ln-147"></a><span class="w">    </span><span class="k">else</span>
+<a id="ln-148" name="ln-148" href="#ln-148"></a><span class="k">      </span><span class="n">handle</span><span class="p">%</span><span class="n">data_loc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NULL_LOC</span>
+<a id="ln-149" name="ln-149" href="#ln-149"></a><span class="w">    </span><span class="k">end if</span>
+<a id="ln-150" name="ln-150" href="#ln-150"></a>
+<a id="ln-151" name="ln-151" href="#ln-151"></a><span class="w">    </span><span class="c">! Set dims based on direction</span>
+<a id="ln-152" name="ln-152" href="#ln-152"></a><span class="w">    </span><span class="n">dims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">dims_padded_dir</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">dir</span><span class="p">)</span>
+<a id="ln-153" name="ln-153" href="#ln-153"></a>
+<a id="ln-154" name="ln-154" href="#ln-154"></a><span class="w">    </span><span class="c">! Apply bounds remapping based on requested direction</span>
+<a id="ln-155" name="ln-155" href="#ln-155"></a><span class="w">    </span><span class="k">call </span><span class="n">handle</span><span class="p">%</span><span class="n">set_shape</span><span class="p">(</span><span class="n">dims</span><span class="p">)</span>
+<a id="ln-156" name="ln-156" href="#ln-156"></a>
+<a id="ln-157" name="ln-157" href="#ln-157"></a><span class="w">  </span><span class="k">end function </span><span class="n">get_block</span>
+<a id="ln-158" name="ln-158" href="#ln-158"></a>
+<a id="ln-159" name="ln-159" href="#ln-159"></a><span class="w">  </span><span class="k">subroutine </span><span class="n">release_block</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">handle</span><span class="p">)</span>
+<a id="ln-160" name="ln-160" href="#ln-160"></a><span class="w">    </span><span class="c">!! Release memory block pointed to by HANDLE to the block list.</span>
+<a id="ln-161" name="ln-161" href="#ln-161"></a><span class="w">    </span><span class="c">!! It is pushed to the front of the block list, in other words it</span>
+<a id="ln-162" name="ln-162" href="#ln-162"></a><span class="w">    </span><span class="c">!! is made the head block.</span>
+<a id="ln-163" name="ln-163" href="#ln-163"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">allocator_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+<a id="ln-164" name="ln-164" href="#ln-164"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">field_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">handle</span>
+<a id="ln-165" name="ln-165" href="#ln-165"></a><span class="w">    </span><span class="n">handle</span><span class="p">%</span><span class="n">next</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">first</span>
+<a id="ln-166" name="ln-166" href="#ln-166"></a><span class="w">    </span><span class="n">self</span><span class="p">%</span><span class="n">first</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">handle</span>
+<a id="ln-167" name="ln-167" href="#ln-167"></a><span class="w">  </span><span class="k">end subroutine </span><span class="n">release_block</span>
+<a id="ln-168" name="ln-168" href="#ln-168"></a>
+<a id="ln-169" name="ln-169" href="#ln-169"></a><span class="w">  </span><span class="k">subroutine </span><span class="n">destroy</span><span class="p">(</span><span class="n">self</span><span class="p">)</span>
+<a id="ln-170" name="ln-170" href="#ln-170"></a><span class="w">    </span><span class="c">!! Go through the block list from head to tail, deallocating each</span>
+<a id="ln-171" name="ln-171" href="#ln-171"></a><span class="w">    </span><span class="c">!! memory block in turn.  Deallocation of a</span>
+<a id="ln-172" name="ln-172" href="#ln-172"></a><span class="w">    </span><span class="c">!! [[m_allocator(module):field_t(type)]] object does not free its</span>
+<a id="ln-173" name="ln-173" href="#ln-173"></a><span class="w">    </span><span class="c">!! storage, so [[field_t(type):free_data(bound)]] releases it first.</span>
+<a id="ln-174" name="ln-174" href="#ln-174"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">allocator_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+<a id="ln-175" name="ln-175" href="#ln-175"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">field_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">current</span>
+<a id="ln-176" name="ln-176" href="#ln-176"></a><span class="w">    </span><span class="k">do</span>
+<a id="ln-177" name="ln-177" href="#ln-177"></a><span class="k">      if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">first</span><span class="p">))</span><span class="w"> </span><span class="k">exit</span>
+<a id="ln-178" name="ln-178" href="#ln-178"></a><span class="k">      </span><span class="n">current</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">first</span>
+<a id="ln-179" name="ln-179" href="#ln-179"></a><span class="w">      </span><span class="n">self</span><span class="p">%</span><span class="n">first</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">first</span><span class="p">%</span><span class="n">next</span>
+<a id="ln-180" name="ln-180" href="#ln-180"></a><span class="w">      </span><span class="k">call </span><span class="n">current</span><span class="p">%</span><span class="n">free_data</span><span class="p">()</span>
+<a id="ln-181" name="ln-181" href="#ln-181"></a><span class="w">      </span><span class="k">deallocate</span><span class="w"> </span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+<a id="ln-182" name="ln-182" href="#ln-182"></a><span class="w">      </span><span class="n">self</span><span class="p">%</span><span class="n">next_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">next_id</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<a id="ln-183" name="ln-183" href="#ln-183"></a><span class="w">    </span><span class="k">end do</span>
+<a id="ln-184" name="ln-184" href="#ln-184"></a><span class="k">  end subroutine </span><span class="n">destroy</span>
+<a id="ln-185" name="ln-185" href="#ln-185"></a>
+<a id="ln-186" name="ln-186" href="#ln-186"></a><span class="w">  </span><span class="k">function </span><span class="n">get_block_ids</span><span class="p">(</span><span class="n">self</span><span class="p">)</span>
+<a id="ln-187" name="ln-187" href="#ln-187"></a><span class="w">    </span><span class="c">!! Utility function that returns an array made of the `id` of the</span>
+<a id="ln-188" name="ln-188" href="#ln-188"></a><span class="w">    </span><span class="c">!! block currently in the block list.  Return the array [0] if</span>
+<a id="ln-189" name="ln-189" href="#ln-189"></a><span class="w">    </span><span class="c">!! block list is empty.</span>
+<a id="ln-190" name="ln-190" href="#ln-190"></a><span class="w">    </span><span class="c">! TODO: Block indices should start at 1 or return [-1] in case of</span>
+<a id="ln-191" name="ln-191" href="#ln-191"></a><span class="w">    </span><span class="c">! empty block list.</span>
+<a id="ln-192" name="ln-192" href="#ln-192"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">allocator_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+<a id="ln-193" name="ln-193" href="#ln-193"></a><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">get_block_ids</span><span class="p">(:)</span>
+<a id="ln-194" name="ln-194" href="#ln-194"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">field_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">current</span>
+<a id="ln-195" name="ln-195" href="#ln-195"></a><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+<a id="ln-196" name="ln-196" href="#ln-196"></a>
+<a id="ln-197" name="ln-197" href="#ln-197"></a><span class="w">    </span><span class="n">current</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">first</span>
+<a id="ln-198" name="ln-198" href="#ln-198"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">current</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<a id="ln-199" name="ln-199" href="#ln-199"></a><span class="k">      </span><span class="n">get_block_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="ln-200" name="ln-200" href="#ln-200"></a><span class="w">    </span><span class="k">else</span>
+<a id="ln-201" name="ln-201" href="#ln-201"></a><span class="k">      </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current</span><span class="p">%</span><span class="n">id</span>
+<a id="ln-202" name="ln-202" href="#ln-202"></a><span class="w">      </span><span class="n">get_block_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">current</span><span class="p">%</span><span class="n">id</span><span class="p">]</span>
+<a id="ln-203" name="ln-203" href="#ln-203"></a><span class="w">      </span><span class="k">do</span>
+<a id="ln-204" name="ln-204" href="#ln-204"></a><span class="k">        if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">current</span><span class="p">%</span><span class="n">next</span><span class="p">))</span><span class="w"> </span><span class="k">exit</span>
+<a id="ln-205" name="ln-205" href="#ln-205"></a><span class="k">        </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current</span><span class="p">%</span><span class="n">next</span><span class="p">%</span><span class="n">id</span>
+<a id="ln-206" name="ln-206" href="#ln-206"></a><span class="w">        </span><span class="n">get_block_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">get_block_ids</span><span class="p">,</span><span class="w"> </span><span class="n">current</span><span class="p">%</span><span class="n">next</span><span class="p">%</span><span class="n">id</span><span class="p">]</span>
+<a id="ln-207" name="ln-207" href="#ln-207"></a><span class="w">        </span><span class="n">current</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">current</span><span class="p">%</span><span class="n">next</span>
+<a id="ln-208" name="ln-208" href="#ln-208"></a><span class="w">      </span><span class="k">end do</span>
+<a id="ln-209" name="ln-209" href="#ln-209"></a><span class="k">    end if</span>
+<a id="ln-210" name="ln-210" href="#ln-210"></a><span class="k">  end function </span><span class="n">get_block_ids</span>
+<a id="ln-211" name="ln-211" href="#ln-211"></a>
+<a id="ln-212" name="ln-212" href="#ln-212"></a><span class="w">  </span><span class="k">function </span><span class="n">get_padded_dims</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">dir</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">dims</span><span class="p">)</span>
+<a id="ln-213" name="ln-213" href="#ln-213"></a><span class="w">    </span><span class="k">implicit none</span>
+<a id="ln-214" name="ln-214" href="#ln-214"></a>
+<a id="ln-215" name="ln-215" href="#ln-215"></a><span class="k">    class</span><span class="p">(</span><span class="n">allocator_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+<a id="ln-216" name="ln-216" href="#ln-216"></a><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dir</span>
+<a id="ln-217" name="ln-217" href="#ln-217"></a><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dims</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<a id="ln-218" name="ln-218" href="#ln-218"></a>
+<a id="ln-219" name="ln-219" href="#ln-219"></a><span class="w">    </span><span class="n">dims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">dims_padded_dir</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">dir</span><span class="p">)</span>
+<a id="ln-220" name="ln-220" href="#ln-220"></a><span class="w">  </span><span class="k">end function </span><span class="n">get_padded_dims</span>
+<a id="ln-221" name="ln-221" href="#ln-221"></a>
+<a id="ln-222" name="ln-222" href="#ln-222"></a><span class="w">  </span><span class="k">function </span><span class="n">get_n_groups</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">dir</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">n_groups</span><span class="p">)</span>
+<a id="ln-223" name="ln-223" href="#ln-223"></a><span class="w">    </span><span class="k">implicit none</span>
+<a id="ln-224" name="ln-224" href="#ln-224"></a>
+<a id="ln-225" name="ln-225" href="#ln-225"></a><span class="k">    class</span><span class="p">(</span><span class="n">allocator_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+<a id="ln-226" name="ln-226" href="#ln-226"></a><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dir</span>
+<a id="ln-227" name="ln-227" href="#ln-227"></a><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_groups</span>
+<a id="ln-228" name="ln-228" href="#ln-228"></a>
+<a id="ln-229" name="ln-229" href="#ln-229"></a><span class="w">    </span><span class="n">n_groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_groups_dir</span><span class="p">(</span><span class="n">dir</span><span class="p">)</span>
+<a id="ln-230" name="ln-230" href="#ln-230"></a><span class="w">  </span><span class="k">end function </span><span class="n">get_n_groups</span>
+<a id="ln-231" name="ln-231" href="#ln-231"></a>
+<a id="ln-232" name="ln-232" href="#ln-232"></a><span class="k">end module </span><span class="n">m_allocator</span>
+</pre></div>
+
+      </section>
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              x3d2
+ was developed by Xcompact3d Team<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>
